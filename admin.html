@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بررسی پیشنهادها | چگونش</title>
+<link rel="stylesheet" href="/admin.css">
+<header><strong>✳ چگونش</strong><span>مدیریت پیشنهادها</span><button hidden id="logout">خروج</button></header>
+<p id="alert" role="status"></p>
+<form id="gate" hidden>
+<small>مدیریت محلی چگونش</small>
+<h1 id="gateTitle"></h1>
+<p id="intro"></p>
+<label>رمز مدیریت<input id="pass" autocomplete="current-password" type="password" dir="ltr" required minlength="12" maxlength="200"></label>
+<label id="repeat">تکرار رمز<input id="second" type="password" dir="ltr" autocomplete="new-password"></label>
+<button class="primary" id="enter">ورود</button>
+</form>
+<main hidden>
+<div class="top"><h1>صندوق پیشنهادها</h1><button id="refresh">به‌روزرسانی ↻</button></div>
+<nav></nav>
+<div class="columns">
+<aside><input id="query" type="search" aria-label="جست‌وجو" placeholder="جست‌وجو در درس و پیشنهاد"><div id="rows"></div></aside>
+<section id="empty"><div>✳</div><h2>پیشنهادی پیدا نشد</h2><p>پیشنهادهای تازه بعد از ثبت در درس اینجا نمایش داده می‌شن.</p><a target="_blank" rel="noopener" href="http://127.0.0.1:4173/">دیدن درس‌ها ←</a></section>
+<section id="card" hidden>
+<div class="top"><small id="meta"></small><a target="_blank" rel="noopener" id="source">دیدن درس ←</a></div>
+<h2 id="title"></h2>
+<div class="compare"><article><h3>متن درس هنگام ثبت</h3><div id="original"></div></article>
+<article><h3>پیشنهاد اصلی</h3><div id="message" dir="auto"></div></article></div>
+<details id="changed"><summary>متن درس تغییر کرده • دیدن نسخهٔ فعلی</summary><div id="current"></div></details>
+<label for="draft">نسخهٔ ویرایش‌شدهٔ پیشنهاد</label>
+<textarea id="draft" rows="6" maxlength="5000" dir="auto"></textarea>
+<p id="help"></p>
+<div id="actions"><button id="save">ذخیرهٔ پیش‌نویس</button><button id="approve" class="primary">تأیید پیشنهاد</button><button id="reject">رد پیشنهاد</button></div>
+</section>
+</div></main>
+<dialog><h2 id="decision"></h2><p id="effects"></p><button id="back">بازگشت</button> <button class="primary" id="commit">ثبت تصمیم</button></dialog>
+<script src="/admin.js"></script></html>

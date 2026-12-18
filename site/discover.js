@@ -1,0 +1,36 @@
+(()=>{
+ const oldSections=['yalda','stories','sensor','parts','history','materials','world','lab','iris','studio','questions','quiz','ccd']
+ if(oldSections.includes(location.hash.slice(1))||/^#material\d+$/.test(location.hash)){
+   location.replace('camera.html'+location.hash)
+   return
+ }
+ const q=s=>document.querySelector(s)
+ const cards=[...document.querySelectorAll('.topic')]
+ const search=q('#search'),buttons=[...document.querySelectorAll('#filters button')]
+ const normalized=t=>t.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c\u064b-\u065f]/g,'')
+ let chosen=0
+ function filter(){
+   const term=normalized(search.value)
+   let n=0
+   for(const c of cards){
+     c.hidden=!!((chosen&&buttons[chosen].textContent!==c.dataset.cat)||!normalized(c.dataset.terms+c.dataset.cat+c.querySelector('h3').textContent).includes(term))
+     if(!c.hidden)n++
+   }
+   q('#matches').textContent=n?(term?n.toLocaleString('fa')+' نتیجه':''):'چیزی پیدا نشد. یک کلمهٔ دیگه رو امتحان کن.'
+   q('#clearSearch').hidden=!!n
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',chosen===i))
+   q('#surprise').disabled=!n
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{chosen=i;filter()})
+ q('#clearSearch').onclick=()=>{search.value='';chosen=0;filter();search.focus()}
+ search.oninput=filter
+ q('#lookup').onsubmit=e=>{e.preventDefault();q('#explore').scrollIntoView();(q('.topic:not([hidden])')||q('#clearSearch')).focus({preventScroll:true})}
+ q('#surprise').onclick=()=>{
+   const visible=cards.filter(c=>!c.hidden)
+   const unearned=visible.filter(c=>!c.classList.contains('known'))
+   const pool=unearned.length?unearned:visible
+   pool[Math.floor(Math.random()*pool.length)]?.click()
+ }
+ for(const s of ['#lookup','#filters','#surprise'])q(s).hidden=false
+ filter()
+})()

@@ -1,0 +1,51 @@
+#home #tree{display:grid;grid-template-columns:minmax(0,1fr) 338px;direction:ltr;margin:24px 0;padding:0;scroll-margin:12px;align-items:start}
+.gardenScene,.gardenDesk,#tree #contributor{direction:rtl}
+.gardenScene{background:#102753 url(garden.webp) center/100% 100% no-repeat;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;color:white;min-height:530px;align-self:stretch}
+#orchard{width:min(100%,610px);aspect-ratio:1;position:relative;cursor:grab;user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#orchard:active{cursor:grabbing}
+#orchard canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.gardenHeader,.gardenTools{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;gap:12px;top:12px;text-shadow:0 2px 5px #071331}
+#tree .gardenHeader h2{color:#fff;font-size:clamp(18px,2vw,23px)}
+#tree #stat{color:#ffdf8b;font-weight:700;font-size:14px}
+.gardenTools{top:auto;bottom:10px;border-radius:7px;background:#031f32de;padding:3px;gap:5px;font-size:13px}
+.gardenTools button{background:#123c4e;color:#fbf5df;border:1px solid #ffffff42;min-width:38px;padding:0;font:22px/1 Arial}
+#stopGarden{font-size:15px}
+.gardenTools button:hover{color:#ffe06a}
+.bud{position:absolute;display:grid;place-items:center;width:clamp(39px,5vw,58px);aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--depth));border-radius:50%;background:linear-gradient(130deg,#fffece,#f6ad35 50%,#bd6627);box-shadow:0 3px 7px #102343aa,inset 0 0 0 1px #fff7cb;touch-action:pan-y}
+.bud:before{content:'';position:absolute;border-radius:50%;border:2px solid #ffd877;width:15%;height:15%;bottom:97%}
+.bud .picture{width:88%;aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:none}
+.bud .picture .pic{width:100%}
+.bud>span{position:absolute;top:95%;font-size:12px;color:white;background:#062334ed;white-space:nowrap;padding:0 7px;border-radius:6px;pointer-events:none}
+.bud.earned{box-shadow:0 0 12px 4px #ffd555,inset 0 0 0 3px #fff2b0}
+.bud.earned:after{content:'✓';position:absolute;right:-4px;top:-6px;border-radius:70% 5%;color:#132e25;background:#aff461;font-weight:900;padding:0 5px;line-height:1.5}
+.bud:hover,.bud:focus-visible{z-index:10!important;outline:3px solid #fff8b8;filter:brightness(1.12)}
+.gardenDesk{padding:18px;min-width:0}
+#gardenTabs{display:flex;gap:8px;margin-bottom:16px}
+#gardenTabs button{font-size:15px;flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px}
+#tree #showShop svg{width:21px;float:none}
+#showShop[aria-pressed=false]{background:#ffde81;color:#56300e;border-color:#f7bc4c}
+.gardenGuide{display:flex;align-items:center;gap:8px}
+.gardenGuide img{width:74px}
+.gardenGuide p,#gardenShop p{font-size:14px;margin:4px 0}
+.gardenDesk small{display:block;color:var(--sub);margin-top:12px;line-height:1.7}
+.gardenGift{font-size:14px;color:var(--accent);font-weight:650}
+#tree #contributor:not(:empty){display:flex}
+#tree #contributor{grid-column:1/-1;margin:0;border-radius:0;padding:10px 18px}
+#tree #contributor>div{flex:1}
+#tree #contributor p{display:inline;margin-inline-start:8px}
+.shopTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+#coins{color:#704016;background:#ffedb1;border-radius:6px;padding:2px 10px;font-size:14px;font-weight:800}
+#stock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#stock button{padding:6px 2px;font-size:13px;display:grid;justify-items:center;gap:3px}
+#stock img{width:58px;height:58px;background:radial-gradient(ellipse,#25668b,#0c2445);border-radius:6px}
+#stock small{margin:0;font-size:12px}
+#shopPreview{margin-top:10px}
+#price{min-height:25px}
+@media(max-width:940px){#home #tree{grid-template-columns:minmax(0,1fr) 300px}.gardenScene{min-height:460px}.gardenDesk{padding:12px}.gardenGuide img{width:54px}}
+@media(max-width:780px){#home #tree{grid-template-columns:100%}.gardenScene{min-height:0;padding:20px 0 28px}.gardenDesk{width:100%;max-width:540px;margin:auto}.gardenHeader{top:6px;gap:8px}.gardenTools{bottom:6px}.bud>span{font-size:11px;padding:0 4px}.gardenTools button{min-height:35px}.gardenDesk small{font-size:12px}}
+@media(max-width:420px){.gardenScene{padding:30px 0 40px}.bud{width:38px}.gardenScene{background-size:125% 100%}#stock img{width:44px;height:44px}}
+@media(prefers-reduced-motion:no-preference){.bud.earned:after{animation:sprout .65s ease-out both}@keyframes sprout{from{transform:scale(0) rotate(-60deg)}70%{transform:scale(1.3)}to{transform:scale(1)}}}
+#orchard.stillGarden{cursor:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px;padding:55px 10px 42px;justify-items:center;align-items:center;aspect-ratio:auto}
+#orchard.stillGarden .bud{position:relative;transform:none}
+#orchard.stillGarden canvas{display:none}
+

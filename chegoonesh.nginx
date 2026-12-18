@@ -1,0 +1,30 @@
+limit_req_zone $binary_remote_addr zone=chegoonesh_api:10m rate=5r/s;
+server {
+ listen 80;
+ server_name chegoonesh.ir chegunesh.ir chegonesh.ir;
+ location /.well-known/acme-challenge/ { root /var/www/chegoonesh-acme; }
+ location / { return 308 https://chegoonesh.ir$request_uri; }
+}
+server {
+ listen 443 ssl;
+ server_name chegoonesh.ir chegunesh.ir chegonesh.ir;
+ ssl_certificate /etc/letsencrypt/live/chegoonesh.ir/fullchain.pem;
+ ssl_certificate_key /etc/letsencrypt/live/chegoonesh.ir/privkey.pem;
+ if ($host != chegoonesh.ir) { return 308 https://chegoonesh.ir$request_uri; }
+ root /opt/chegoonesh/dist;
+ index index.html;
+ add_header X-Content-Type-Options nosniff always;
+ add_header X-Frame-Options SAMEORIGIN always;
+ add_header Referrer-Policy same-origin always;
+ gzip on;
+ gzip_types application/javascript text/javascript text/css;
+ location ~ ^/(account|suggestions|rewards)$ {
+   limit_req zone=chegoonesh_api burst=20 nodelay;
+   limit_req_status 429;
+   client_max_body_size 16k;
+   proxy_set_header Host $host;
+   proxy_set_header X-Real-IP $remote_addr;
+   proxy_pass http://127.0.0.1:14173;
+ }
+ location / { try_files $uri $uri/ =404; }
+}

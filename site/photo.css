@@ -1,0 +1,82 @@
+main.cameraPage>.firstShot{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:0 3%;border:1px solid var(--line);border-radius:7px;background:var(--muted);max-width:none;padding:14px}
+.finder,.firstFrame{position:relative;min-width:0}
+.finder{display:grid;gap:5px;align-items:center}
+.finder:has(.firstFrame:not([hidden])){grid-template-columns:1fr 1fr}
+.capture{display:block;width:100%;border-radius:6px;background:var(--viewer)}
+.finder b{position:absolute;bottom:8%;left:7%;background:#11233ee0;color:white;border-radius:5px;font-size:14px;padding:2px 9px}
+.finder:has(.firstFrame:not([hidden]))>b{left:54%;bottom:8%}
+.shootControls{padding:4px 0 4px 12px;min-width:0}
+.shootControls h2{margin:5px 0}
+.shootControls p,.invite p{font-size:15px;margin:6px 0 12px}
+#speed{margin:0;display:flex;gap:6px;flex-wrap:wrap}
+#speed legend{font-size:13px;font-weight:650}
+#speed button{flex:1;font-size:17px;font-weight:800}
+#speed span{display:block;font-size:12px;font-weight:450}
+#speed button[aria-pressed=true]{background:var(--primary);color:white}
+#result{color:var(--accent);min-height:1.85em}
+.shotActions,.invite{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.shotActions>*{font-size:14px}
+.shotActions .more{color:var(--accent)}
+.firstShot details{grid-column:1/-1;border:0;padding:10px 0 0;font-size:14px}
+#inside{padding-block:14px 26px}
+.cameraPage .chapters{grid-template-columns:repeat(5,1fr);gap:7px}
+.cameraPage .chapters a{padding:7px 10px}
+.cameraPage .chapters img{width:44px;height:44px}
+.cameraPage #pieces button{display:flex;align-items:center;gap:4px;padding:3px}
+#pieces .pic,.allParts{width:29px;flex:none;margin:0}
+.allParts{height:29px;background:radial-gradient(circle,currentColor 3px,transparent 4px) center/50% 50%}
+#answers button{unicode-bidi:isolate}
+.invite{margin-top:16px;background:var(--tint);border-radius:7px;padding:14px}
+.invite img{width:84px}
+.invite div{flex:1 1 230px}
+.invite p{margin:0}
+@media(max-width:1050px){
+ .cameraPage .chapters{grid-template-columns:repeat(3,1fr)}
+ .cameraPage #pieces button{font-size:12px}
+}
+@media(max-width:800px){
+ main.cameraPage>.firstShot{grid-template-columns:100%;padding:10px}
+ .shootControls{padding:8px 1px 0}
+ .shootControls p{font-size:14px;margin:4px 0 8px}
+ .shootControls h2{margin:1px 0}
+ .cameraPage .intro p{display:block;grid-column:1/-1}
+ .cameraPage .chapters{grid-template-columns:repeat(2,1fr)}
+ .cameraPage .chapters a{gap:5px;padding:6px;font-size:13px}
+ .cameraPage .chapters img{width:34px;height:34px}
+ #pieces .pic,.allParts{width:26px;height:26px}
+ .cameraPage #pieces button{flex-direction:column;justify-content:center;gap:1px;line-height:1.35}
+ .shotActions>*{padding-inline:8px;font-size:13px}
+ .invite img{width:57px}
+ .finder b{font-size:12px;padding:1px 5px}
+ #speed button{padding:4px}
+}
+@media(max-width:480px){
+ .finder:has(.firstFrame:not([hidden])){grid-template-columns:100%}
+ .finder:has(.firstFrame:not([hidden]))>b{bottom:54%;left:7%}
+}
+.portrait,.birthday{position:relative;overflow:hidden;border-radius:6px;aspect-ratio:16/9;isolation:isolate}
+.photoLayers,.targetBoxes,.photoLayers img{position:absolute;inset:0;width:100%;height:100%}
+.photoLayers img+img{filter:blur(4px);mask-image:linear-gradient(transparent 61%,black 73%)}
+.near .photoLayers img+img{mask-image:linear-gradient(black 52%,transparent 70%)}
+.cropped .photoLayers{clip-path:inset(0 26%)}
+.portrait.cropped{background:#102030}
+.targetBoxes button{position:absolute;left:0;right:0;width:100%;border:none;top:0;height:65%;background:transparent;padding:0}
+.targetBoxes button+button{top:65%;height:35%}
+.targetBoxes button:focus-visible{outline-offset:-5px}
+.targetBoxes button[aria-pressed=true]:before{content:"";position:absolute;inset:15% 42%;border:2px solid white;box-shadow:0 0 0 1px #14223d99;border-radius:6px}
+.targetBoxes button:first-child:before{inset:13% 40% 30%}
+#photoControls fieldset{display:flex;align-items:center;gap:5px;margin:6px 0}
+#photoControls legend{float:right;width:58px;font-size:14px;font-weight:650}
+#photoControls fieldset button{flex:1;padding:7px 3px}
+#photoControls .more,.firstShot details a{color:var(--accent);font-size:14px}
+#focusHint{font-size:14px;min-height:3.7em}
+.birthday img{display:block;width:100%;transform:scale(2.4);transform-origin:50% 8%;filter:blur(2.5px)}
+.birthday svg{position:absolute;width:43%;bottom:-2%;left:28.5%}
+.birthday.faceFocus img{filter:none}
+.birthday.faceFocus svg{filter:blur(2.5px)}
+#colors button{margin-block:3px}
+#colors button:nth-child(1)[aria-pressed=true]{background:#a11e39;color:white}
+#colors button:nth-child(2)[aria-pressed=true]{background:#126d50;color:white}
+#colors button:nth-child(3)[aria-pressed=true]{background:#1f52bd;color:white}
+@media(max-width:420px){#photoControls fieldset button{font-size:12px}#photoControls legend{width:44px}}
+
