@@ -1,3 +1,11 @@
+.flightDeck{max-width:650px;margin:auto}
+.flightDeck canvas{display:block;width:100%;height:auto;aspect-ratio:15/8;cursor:grab;touch-action:pan-y;background:radial-gradient(ellipse at 46% 32%,#32647e,#102841 75%);border-radius:6px}
+.flightDeck canvas:active{cursor:grabbing}
+.flightBar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.flightBar input{flex:1;min-width:64px;width:90px}
+.flightBar button{padding:6px 9px;font-size:13px}
+.flightDeck.flat :is(canvas,small,input,button:not(:last-of-type)),.airExperiment.inFlight .airDrawing{display:none}
+.flightBar select{max-width:90px;font:inherit;font-size:13px;padding:5px}
 .aviationIcon{background-image:url(flight-icons.webp)}
 .airRoutes,.airExperiment [role=group]{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px auto}
 .airRoutes a,.airExperiment button[aria-pressed=true]{background:var(--tint);color:var(--accent);border-radius:6px;padding:6px 10px}

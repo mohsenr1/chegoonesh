@@ -42,7 +42,7 @@ export function flight(){
  return head('هواپیما چگونه پرواز می‌کند؟ از بال و موتور تا رادار و هواشناسی','بال‌ها رو حرکت بده، اندازهٔ هواپیماها رو مقایسه کن و ببین گرما، باد و یخ چه اثری روی پرواز دارن.')+`
 <main id="aviation"><section class="hero"><div class="intro"><small>حمل‌ونقل　 /　 پرواز</small><h1>هواپیما <em>چطور پرواز می‌کنه؟</em></h1>
 <p>ملخ هوا رو عقب می‌فرسته. بال‌ها هوا رو به پایین منحرف می‌کنن. ببین هر کدوم چه نیرویی به هواپیما می‌دن.</p>
-<a class="cta" href="#paper-flight">پرواز کاغذی ←</a><a class="more" href="#tunnel">آزمایش بال</a><a class="more" href="wing.html">ساخت بال</a></div>
+<a class="cta" href="#paper-flight">پرواز کاغذی ←</a></div>
 <div class="workshop"><div class="viewer">
 <div id="airCanvas"><img id="poster" src="sky.webp" alt="هواپیمای تک‌موتوره با دو بال، ملخ جلویی، چرخ‌ها و دم"></div>
 <div id="tools" hidden><button id="less" aria-label="کوچک‌نمایی">−</button><button id="more" aria-label="بزرگ‌نمایی">+</button><button id="rotate" aria-label="چرخش">↻</button><button id="topView">از بالا</button><button id="split">نمای بازشده</button><button id="reset">بازنشانی</button></div></div>
@@ -53,7 +53,7 @@ export function flight(){
 <div id="airDeck" hidden><button class="primary" id="runFlight">پخش</button><input id="airTime" dir="ltr" aria-label="زمان حرکت" type="range" min="0" max="1000" value="0"></div></div>
 <small class="note">مدل آموزشی یک هواپیمای خیالیه. برای دیدن حرکت‌ها، زاویه‌ها بزرگ‌تر و سرعت ملخ کمتر نشون داده شده.</small>
 </section>
-<div class="chapters">${[['#tunnel',13,'تونل باد'],['#materials',3,'جنس قطعات'],['wing.html',9,'کارگاه بال'],['#world',14,'نقشهٔ ساخت'],['#glider',15,'تاریخ پرواز'],['#quiz',12,'چالش']].map(([href,i,title])=>'<a href="'+href+'">'+icon(i)+title+'</a>').join('')}</div>
+<div class="chapters">${[['#tunnel',13,'آزمایش بال'],['#materials',3,'جنس قطعات'],['wing.html',9,'کارگاه بال'],['#world',14,'نقشهٔ ساخت'],['#glider',15,'تاریخ پرواز'],['#quiz',12,'چالش']].map(([href,i,title])=>'<a href="'+href+'">'+icon(i)+title+'</a>').join('')}</div>
 ${routes}${glide}
 <section class="reader" id="tunnel">${heading(1,'چرا یک بال می‌تونه وزن هواپیما رو نگه داره؟')}
 <p>وقتی بال در هوا حرکت می‌کنه، فشار هوا در بخش‌های مختلف سطحش فرق می‌کنه. در پرواز افقی معمولی، فشار روی بال به‌طور میانگین کمتر از زیرشه. بخش رو به بالای این نیرو وزن هواپیما رو جبران می‌کنه و در جریان پشت بال هم ردِ هوایی رو می‌بینیم که به پایین منحرف شده.</p>

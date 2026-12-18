@@ -4,6 +4,8 @@
 
 ## Local implementation record
 
+The seven studies now use original procedural Three.js scenes in [flight-3d.js](../flight-3d.js), bundled with aircraft.js. The 33 SVG states remain available as diagrams. Motion is illustrative, not a performance simulation. The flight check covers rotation, switching views, playback and the single wing experiment navigation label. Independent science and Persian review remain open.
+
 [Study source](../flight-studies.mjs) includes seven original inline SVG badges and 33 illustrated states authored for this project. No manufacturer artwork was copied. The existing model and four historical illustrations remain. The [enhancement](../site/flight-studies.js) selects stills instead of simulating flight; the first button restores each starting view. All frames remain visible without JS. The temperature question is practice only. The existing flight leaf, wing link and contribution anchors stay intact. New graph connection: flight → airflow → wind. Glossary and source notes follow below.
 
 The [flight verification](../verify-flight.mjs) passed locally at 1280 and 375 px and without scripts. Reviewed the fleet and radar phone captures, distinct historical images on both layouts and the globe against Europe and North Africa. The optional continuous simulations, interactive route map and individual part shortcuts remain storyboard ideas. Next: independent aviation and Persian review, screen reader testing and supervised family comprehension review. No shared handbook rule changed.

@@ -1,3 +1,4 @@
+import {startLabs} from './flight-3d.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 const V=T.Vector3,pi=Math.PI,orange=0xff6317,white=0xffeed3,navy=0x142c4c,rubber=0x202935,metal=0xa9bbc9,glass=0x11608a
@@ -169,6 +170,7 @@ const captions=[
  'قطعات به ترتیب نمونه‌ای سر جاشون می‌رن. برای دیدن هر مرحله، نوار زمان رو بکش.'
 ]
 const centers=partList.map(p=>new T.Box3().setFromObject(p).getCenter(new V()))
+startLabs({model,spinner,rudder,moving})
 function render(){
  const w=mount.clientWidth,h=mount.clientHeight
  if(!w||!h)return
