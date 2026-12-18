@@ -7,11 +7,11 @@
 .flightDeck.flat :is(canvas,small,input,button:not(:last-of-type)),.airExperiment.inFlight .airDrawing{display:none}
 .flightBar select{max-width:90px;font:inherit;font-size:13px;padding:5px}
 .aviationIcon{background-image:url(flight-icons.webp)}
-.airRoutes,.airExperiment [role=group]{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px auto}
-.airRoutes a,.airExperiment button[aria-pressed=true]{background:var(--tint);color:var(--accent);border-radius:6px;padding:6px 10px}
+.airExperiment [role=group]{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px auto}
+.airExperiment button[aria-pressed=true]{background:var(--tint);color:var(--accent);border-radius:6px;padding:6px 10px}
 .airExperiment button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
 .airBadge{width:38px;height:38px;vertical-align:middle;margin-inline-end:8px}
-.airRoutes .airBadge{width:26px;height:26px}
+
 .airStudy{max-width:860px;margin-inline:auto}
 .airExperiment figure{margin:0 auto 16px;max-width:650px}
 .airDrawing{display:block;width:100%;background:linear-gradient(150deg,#193e55,#102737);border-radius:6px}
@@ -68,3 +68,19 @@
  #aviation #pieces button{padding:4px 0}
 }
 @media(max-width:355px){#aviation #tools button{font-size:11px;padding:3px}}
+
+#flightPaths{max-width:920px;margin:24px auto;scroll-margin-top:70px}
+#flightPaths>.flightPath{border:1px solid var(--line);border-radius:6px;margin-block:10px;padding:0}
+.flightPath>summary{padding:14px;cursor:pointer;font-weight:700}
+.flightPath[open]>summary{background:var(--tint);color:var(--accent)}
+.flightPath .reader{margin-block:18px}
+.backToPaths{display:block;color:var(--accent);padding:14px}
+#aviation :is(.airExperiment,#windInputs,#linkedLab,#cargo) button{min-height:40px}
+#aviation #linkedLab,#aviation #cargo{margin-block:14px}
+#aviation #linkedLab button,#aviation #cargo button{margin-block:4px}
+#aviation .airDrawing text,#aviation .balanceFigure text{font-family:Vazirmatn,sans-serif}
+#aviation .windlab svg{overflow:hidden}
+#aviation .airStudy{scroll-margin-top:70px}
+#aviation .airExperiment [role=group] button{font-size:14px}
+#aviation .airExperiment [role=group] button:not([aria-pressed=true]){padding:6px 10px}
+@media(max-width:480px){#aviation .flightBar button{padding-inline:7px}}

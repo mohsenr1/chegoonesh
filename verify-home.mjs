@@ -1,3 +1,5 @@
+import {topics,groupSize} from './knowledge/registry.mjs'
+const visible=topics.slice(0,groupSize)
 import {chromium} from 'playwright-core'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
@@ -14,15 +16,15 @@ try{
  await p.evaluate(()=>document.fonts.ready)
  await p.screenshot({path:join(tmpdir(),'home'+width+'.jpg')})
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
- assert.equal(await p.locator('.topic').count(),10)
+ assert.deepEqual(await p.locator('.topic').evaluateAll(cards=>cards.map(card=>card.dataset.topic)),visible.map(topic=>topic.id))
  await p.goto(base+'index.html#tree')
  await p.waitForSelector('#showShop:visible')
  const seen=new Set()
- for(let step=0;step<10;step++){
+ for(let step=0;step<visible.length;step++){
    for(const name of await p.locator('.bud:visible').allTextContents())seen.add(name)
    await p.click('#turnRight')
  }
- assert.equal(seen.size,10)
+ assert.equal(seen.size,visible.length)
  await p.click('#showShop')
  await p.click('[data-item=lamp]')
  await p.waitForFunction(()=>Array.from(document.querySelectorAll('#stock img')).every(image=>image.naturalWidth))
@@ -86,8 +88,8 @@ try{
  assert(await p.isChecked('[value="experience"]'))
  await p.keyboard.press('Escape')
  await p.goto(base)
- await p.click('#filters button:nth-child(3)')
- assert.equal(await p.locator('.topic:visible').count(),3)
+ await p.locator('#filters').getByText('انرژی',{exact:true}).click()
+ assert.equal(await p.locator('.topic:visible').count(),visible.filter(topic=>topic.cat==='انرژی').length)
  await p.click('#filters button:first-child')
  await p.fill('#search','چرخ دنده')
  assert.equal(await p.locator('.topic:visible').count(),1)
@@ -100,7 +102,7 @@ try{
  await p.waitForURL(base+'index.html#tree')
  assert.equal(await p.innerText('#count'),'۱')
  if(width===1280){
- for(const path of ['train','flight','wind','light','lens','diesel','watch','fridge']){
+ for(const path of topics.map(topic=>topic.id).filter(id=>!['gear','camera'].includes(id))){
  await p.goto(base+path+'.html')
  const solution=+await p.getAttribute('#quiz','data-solution')
  await p.locator('.responses button').nth(1-solution).click()
@@ -109,8 +111,8 @@ try{
  await p.goto(base+'camera.html')
  await p.click('#answers button:last-child')
  await p.goto(base)
- assert.equal(await p.innerText('#count'),'۱۰')
- assert.equal(await p.locator('.plant .earned').count(),10)
+ assert.equal(await p.innerText('#count'),topics.length.toLocaleString('fa'))
+ assert.equal(await p.locator('.plant .earned').count(),visible.length)
  }
  assert.deepEqual(errors,[])
  console.log(width,'passed')

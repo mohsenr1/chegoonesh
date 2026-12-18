@@ -21,6 +21,8 @@ Exit when a learner can follow the mechanism and predict an outcome from the sto
 
 ## 2 · Static publishing foundation
 
+- [x] Add the local topic registry, staged export checks, paginated garden, 1,000-topic fixture and automated verification workflow. See [architecture](docs/architecture.md#lesson-registry).
+
 - [ ] Establish version control, reproducible tooling, topic schema, graph validation and local asset inventory. Record actual commands in AGENTS.md.
 - [ ] Produce a representative RTL article with semantic HTML, reusable modules, discovery metadata and image fallbacks. Set measured device and asset budgets.
 - [ ] Test a clean export on a plain static host without third-party requests. Check keyboard navigation, disabled scripts, narrow screens and broken media.
@@ -61,6 +63,7 @@ Exit when a new session can find the right materials, produce a second reviewed 
 
 - [x] Add local airplane forces, refrigerator heat flow and mechanical watch demonstrations.
 - [x] Verify the [expanded airplane lesson](docs/flight-plan.md) locally on desktop, phone and with scripts disabled.
+- [x] Rebuild the [airplane lesson](docs/flight-review/README.md) locally with linked wing and flight experiments, illustrated weather comparisons, revised models and turboprop motion checks.
 - [ ] Review flight science, Persian wording and the new workshops with families before publication.
 - [ ] Create subject hubs and useful supporting lessons. Connect published pages, validate sitemap, redirects, canonical host and metadata.
 - [ ] Prepare hosting, backups, rollback, accessible feedback and privacy-conscious measurement. Separate publication from local development.

@@ -58,3 +58,7 @@ Owner requested a live deployment. Keep static delivery and isolated local previ
 The owner requested search visibility for the deployed collection. The 12 public URLs in [search.mjs](../search.mjs) supersede earlier noindex prototype notes for those pages. This change does not constitute independent editorial or scientific review. Keep new drafts out of the release list. Google Search Console accepted the [sitemap](https://chegoonesh.ir/sitemap.xml) with 12 discovered pages. Discovery does not guarantee indexing.
 
 GA4 property 570286789 under iSupportive.com uses stream 16565530207 (G-MTWNNXB3FS). Enhanced measurement is disabled. The footer offers an adult opt-in for this tab, with no tag on preview, admin or offline pages. No advertising signals, account identifiers, query strings or referrers are configured for reporting. Expect partial traffic counts and limited attribution. This self-declaration is not verified parental consent. Revisit privacy and guardian review before expanding measurement.
+
+## 2026-12-18 · Registry and staged static releases — local implementation
+
+Use per-topic records and explicit release flags instead of maintaining a second URL list. Preserve the ten original leaf IDs, twelve URLs and legacy progress keys. Cap homepage groups at twelve to bound tree complexity, with global search and static pagination. Revisit grouping and index size after phone measurements. The service requires the generated ID manifest from the same release. See [architecture](architecture.md#lesson-registry). No database migration.

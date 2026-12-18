@@ -1,7 +1,7 @@
 (async()=>{
  const user=await window.accountReady
  const signed=!!user.current
- const ids=JSON.parse(document.getElementById('count').dataset.ids)
+ const ids=window.chegooneshTopics
  const key=id=>id==='camera'?'chegoonesh.camera.focus.v1':'chegoonesh.'+id+'.v1'
  const session=new Set(user.leaves||[])
  const el=id=>document.getElementById(id)
@@ -15,19 +15,20 @@
    el('count').textContent=count.toLocaleString('fa')
    if(!el('growth'))return
    let next
-   for(const id of ids){
+   for(const link of document.querySelectorAll("[data-achievement]")){
+     const id=link.dataset.achievement
      const known=has(id)
      document.querySelector('[data-leaf="'+id+'"]').classList.toggle('earned',known)
      document.querySelector('[data-topic="'+id+'"]').classList.toggle('known',known)
-     const link=document.querySelector('[data-achievement="'+id+'"]')
      link.querySelector('span').textContent=known?'برگ گرفتی ✓':'کشف کن'
      if(!known&&!next)next=link
    }
    el('growth').value=count
    el('gardenGreeting').textContent=count===ids.length?'همهٔ شاخه‌ها شکوفه دادن!':count?'باغت داره شکوفه می‌ده!':'باغت منتظر اولین برگه!'
    el('stat').textContent=count.toLocaleString('fa')+' برگ از '+ids.length.toLocaleString('fa')
-   el('nextLeaf').href=next?.href||'#explore'
-   el('nextLeaf').textContent=next?'چالش '+next.firstChild.textContent+' ←':'همهٔ برگ‌ها رو گرفتی! مرور درس‌ها'
+   const remaining=ids.find(id=>!has(id))
+   el('nextLeaf').href=next?.href||(remaining?remaining+'.html#quiz':'#explore')
+   el('nextLeaf').textContent=next?'چالش '+next.firstChild.textContent+' ←':remaining?'چالش بعدی':'همهٔ برگ‌ها رو گرفتی! مرور درس‌ها'
    if(signed)el('device').textContent='پیشرفتت توی حساب خودت ذخیره می‌شه.'
    if(unavailable)el('device').textContent='مرورگر اجازهٔ ذخیرهٔ پیشرفت رو نداده.'
  }

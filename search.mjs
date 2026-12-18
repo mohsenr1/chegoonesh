@@ -1,17 +1,7 @@
+import {pages} from './knowledge/registry.mjs'
 import {writeFileSync} from 'node:fs'
 const base='https://chegoonesh.ir/'
-// Explicit release list. Future drafts retain their source noindex directive.
-const releases={
- index:'چگونش | دانشنامهٔ تعاملی علوم برای کودکان و نوجوانان',
- camera:null,lens:null,flight:null,wing:null,
- fridge:'یخچال چگونه کار می‌کند؟ مسیر گرما و چرخهٔ سرمایش',
- diesel:'موتور دیزل تراکتور چگونه کار می‌کند؟ اشتعال بدون شمع',
- gear:'چرخ‌دنده چگونه کار می‌کند؟ آزمایش سرعت و جهت چرخش',
- light:'مدار الکتریکی ساده چگونه کار می‌کند؟ آزمایش چراغ‌قوه',
- train:'چرا قطار برای توقف به مسافت زیادی نیاز دارد؟',
- watch:'ساعت مکانیکی چگونه کار می‌کند؟ از کوک تا تیک‌تاک',
- wind:'توربین بادی چگونه برق تولید می‌کند؟'
-}
+const releases=Object.fromEntries([...pages].map(([id,page])=>[id,page.seo]))
 const url=id=>base+(id==='index'?'':id+'.html')
 const published=new Set()
 export function optimize(html,file){
@@ -36,9 +26,9 @@ export function optimize(html,file){
  published.add(id)
  return html.replace('<meta name="robots" content="noindex">',meta)
 }
-export function discovery(){
+export function discovery(directory){
  if(published.size!==Object.keys(releases).length)throw Error('Missing public page')
- writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
- writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+ writeFileSync(directory+'/robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
+ writeFileSync(directory+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   [...published].sort().map(id=>'  <url><loc>'+url(id)+'</loc></url>').join('\n')+'\n</urlset>\n')
 }

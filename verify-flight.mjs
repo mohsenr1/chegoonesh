@@ -2,7 +2,8 @@ import {chromium} from 'playwright-core'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import assert from 'node:assert/strict'
-import {Box3,Vector3} from 'three'
+import {makeScene} from './flight-3d.js'
+import {Box3,Vector3,Group} from 'three'
 import {makePlane} from './flight-fleet.mjs'
 import {aircraft} from './fleet-data.mjs'
 for(const [index,[name,length,span,count]] of aircraft.entries()){
@@ -10,8 +11,84 @@ for(const [index,[name,length,span,count]] of aircraft.entries()){
  const bounds=new Box3().setFromObject(body,true).getSize(new Vector3())
  assert(Math.abs(bounds.x-span)<.001&&Math.abs(bounds.z-length)<.001,name)
  assert.equal(body.children.filter(part=>part.name==='nacelle').length,count,name)
+ for(const prop of props){
+  const reach=angle=>{
+   prop.rotation.z=angle
+   return prop.children[0].getWorldPosition(new Vector3()).distanceTo(prop.getWorldPosition(new Vector3()))
+  }
+  assert(Math.abs(reach(0)-reach(Math.PI/2))<1e-8)
+ }
  assert.deepEqual(props.map(prop=>prop.children.length),[[2],[],[6,6],[]][index])
 }
+// Inspect actual moving geometry, including the cylinder axis in parent space.
+const engine=new Group()
+const drive=makeScene('power',1,engine)
+for(const time of [0,.08,.25,.5,.75,1]){
+ drive(time)
+ engine.updateMatrixWorld(true)
+ const rotor=engine.getObjectByName('propeller')
+ const [first,turbine]=engine.getObjectsByProperty('name','turbine')
+ assert.equal(first.rotation.x,engine.getObjectByName('compressor').rotation.x)
+ assert.equal(first.rotation.x,engine.getObjectByName('compressorShaft').rotation.x)
+ assert.equal(turbine.rotation.x,engine.getObjectByName('powerShaft').rotation.x)
+ if(time>0)assert.notEqual(first.rotation.x,turbine.rotation.x)
+ const gear=engine.getObjectByName('outputGear')
+ assert.equal(turbine.rotation.x,engine.getObjectByName('pinion').rotation.x)
+ assert(Math.abs(turbine.rotation.x+3*rotor.rotation.x)<1e-8)
+ assert(Math.abs(gear.rotation.x-rotor.rotation.x-Math.PI/30)<1e-8)
+ const axis=new Vector3(0,1,0).applyQuaternion(turbine.children[0].quaternion).applyQuaternion(turbine.quaternion)
+ assert(Math.abs(axis.x)>.99999)
+}
+const engineBlock=new Group()
+const pistonDrive=makeScene('power',0,engineBlock)
+const getParts=name=>engineBlock.getObjectsByProperty('name',name)
+const pins=getParts('crankPin'),rods=getParts('connectingRod'),pistons=getParts('piston')
+assert.equal(pins.length,4)
+for(let frame=0;frame<=48;frame++){
+ pistonDrive(frame/48)
+ pins.forEach((pin,i)=>{
+  const wrist=pistons[i].position.clone().add(new Vector3(0,.32,0))
+  const half=new Vector3(0,.425,0).applyQuaternion(rods[i].quaternion)
+  assert(rods[i].position.clone().add(half).distanceTo(wrist)<1e-6)
+  assert(rods[i].position.clone().sub(half).distanceTo(pin.position)<1e-6)
+ })
+}
+const fanView=new Group()
+const fanDrive=makeScene('power',2,fanView)
+fanDrive(.25)
+const spools=fanView.getObjectsByProperty('name','turbine')
+assert.equal(spools.length,2)
+assert.equal(spools[1].rotation.x,fanView.getObjectByName('propeller').rotation.x)
+assert(spools[1].rotation.x<spools[0].rotation.x)
+for(const assembly of [fanView,engine]){
+ const stators=assembly.getObjectsByProperty('name','stator')
+ assert.equal(stators.length,5)
+ for(const row of stators)assert.equal(row.rotation.x,0)
+}
+const lip=fanView.getObjectByName('fixedInlet').geometry.parameters
+for(const blade of fanView.getObjectsByProperty('name','blade')){
+ const points=blade.geometry.attributes.position
+ for(let i=0;i<points.count;i++)assert(Math.hypot(points.getY(i),points.getZ(i))<lip.radius-lip.tube)
+}
+const glideEnds=[0,1,2].map(mode=>{
+ const view=new Group(),step=makeScene('paper-flight',mode,view)
+ const dart=view.children[0].children[0]
+ step(0)
+ const start=dart.position.clone()
+ step(1)
+ assert(dart.position.y<start.y)
+ return [start,dart.position.clone()]
+})
+for(const i of [1,2])assert(glideEnds[i][0].distanceTo(glideEnds[i-1][1])<.00001)
+function targets(mode){
+ const view=new Group()
+ makeScene('radar',mode,view)(.5)
+ const cells=view.getObjectsByProperty('name','precipitation')
+ assert.deepEqual(cells.map(cell=>cell.visible),[true,mode===5])
+ return cells.map(cell=>cell.position.toArray())
+}
+assert.equal(targets(4).length,2)
+assert.deepEqual(targets(4),targets(5))
 const browser=await chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader']})
 const base='http://127.0.0.1:4173/'
 try{
@@ -43,15 +120,38 @@ try{
  await p.click('#runFlight');await p.waitForTimeout(300);await p.click('#runFlight')
  assert(+await p.inputValue('#airTime')>500)
  await p.click('#reset')
+ await p.click('#slowWing')
+ assert.match(await p.innerText('#liftRead'),/۶۴٪/)
+ assert.match(await p.innerText('#linkResult'),/پایین/)
+ await p.click('#restoreFlight')
+ assert.match(await p.innerText('#linkResult'),/افقی/)
+ await p.locator('#cargo').locator('..').locator('summary').first().click()
+ await p.locator('#cargo>button').last().click()
+ await p.locator('#cargo div button').last().click()
+ assert.match(await p.innerText('#cargo p'),/آفرین/)
+ const routes=await p.locator('[data-route]').evaluateAll(nodes=>nodes.map(path=>{
+ const length=path.getTotalLength(),end=path.getPointAtLength(length)
+ return [length,end.x,end.y]
+ }))
+ assert(routes[1][0]>routes[0][0])
+ assert.deepEqual(routes[1].slice(1),routes[0].slice(1))
  await p.locator('#angleAir').press('End')
  assert.match(await p.innerText('#liftRead'),/جدا/)
  await p.click('#resetAir')
  await p.selectOption('#vertical',{index:1});await p.selectOption('#horizontal',{index:1})
  assert.match(await p.innerText('#checkForces'),/صفر/)
+ await p.locator('a[href="#power"]').first().click()
+ assert(await p.isVisible('#power h2'))
+ await p.evaluate(()=>document.querySelectorAll('.flightPath').forEach(path=>path.open=true))
  await p.locator('#world h2').scrollIntoViewIfNeeded()
  await p.locator('#world .strip button').last().click()
  await shot('airworld','#world .screen')
  await p.locator('#glider h2').scrollIntoViewIfNeeded()
+ const glider=p.locator('#glider canvas')
+ await glider.waitFor({state:'visible'})
+ const level=await glider.screenshot()
+ await p.locator('#glider .strip button').nth(2).click()
+ assert(!level.equals(await glider.screenshot()))
  await shot('early','#glider')
  await p.locator('#glider a[href="#motion"]').click()
  await p.waitForURL(base+'flight.html#motion')
@@ -65,6 +165,11 @@ try{
  assert.equal((await panel.locator('figure:visible b').innerText()).trim(),await button.innerText()+' •')
  }
  await buttons.first().click()
+ if(await panel.evaluate(node=>node.closest('section').id==='weather')){
+  assert.equal(await panel.locator('figure').count(),8)
+  await shot('weather','#weather')
+  continue
+ }
  const deck=panel.locator('.flightDeck')
  await deck.locator('canvas').waitFor({state:'visible'})
  const snapshot=()=>deck.locator('canvas').evaluate(canvas=>canvas.toDataURL())
@@ -79,6 +184,15 @@ try{
  await p.locator('#power .flightBar button').first().click()
  await p.waitForFunction(()=>Number(document.querySelector('#power .flightBar input').value)!==500)
  await p.locator('#power .flightBar button').first().click()
+ await p.locator('#power [role=group] button').nth(1).click()
+ const gearTime=p.locator('#power .flightBar input')
+ await gearTime.press('End')
+ await gearTime.press('ArrowLeft')
+ await p.locator('#power .flightBar button').first().click()
+ await p.waitForFunction(()=>document.querySelector('#power .flightBar input').value==='1000')
+ await p.waitForTimeout(150)
+ assert.equal(await gearTime.inputValue(),'1000')
+ await shot('turboprop','#power .flightDeck')
  assert.equal(await p.locator('#fleet figure:visible [data-engine]').count(),5)
  await shot('fleet','#fleet')
  await p.click('#temperature .airExperiment button:nth-child(2)')
@@ -109,10 +223,27 @@ try{
  console.log(width,'passed')
  await p.close()
  }
+ const basic=await browser.newPage({viewport:{width:320,height:740}})
+ const errors=[]
+ basic.on('pageerror',err=>errors.push(err.message))
+ await basic.addInitScript(()=>{
+  const get=HTMLCanvasElement.prototype.getContext
+  HTMLCanvasElement.prototype.getContext=function(type,...args){
+   return type.startsWith('webgl')?null:get.call(this,type,...args)
+  }
+ })
+ await basic.goto(base+'flight.html#turboprop')
+ assert(await basic.isVisible('#poster'))
+ assert(await basic.isVisible('#turboprop svg'))
+ await basic.click('#slowWing')
+ assert.match(await basic.innerText('#liftRead'),/۶۴٪/)
+ assert.deepEqual(errors,[])
+ await basic.close()
+ console.log('320 without WebGL passed')
  const p=await browser.newPage({javaScriptEnabled:false})
  await p.goto(base+'flight.html')
  assert(await p.isVisible('#poster'))
- assert.equal(await p.locator('.airExperiment figure:visible').count(),33)
+ assert.equal(await p.locator('.airExperiment figure:visible').count(),34)
  assert.equal(await p.locator('.catalog article').count(),12)
  console.log('static passed')
 }finally{await browser.close()}

@@ -4,7 +4,7 @@ import {mkdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {randomBytes,scrypt,timingSafeEqual} from 'node:crypto'
 import {promisify} from 'node:util'
-import {topics} from './catalog.mjs'
+import {topicIds} from './services/topics.mjs'
 
 const derive=promisify(scrypt)
 const token=()=>randomBytes(32).toString('hex')
@@ -92,7 +92,7 @@ export function accountService(dir,origin,pool){
    }
    if(action==='earn'){
      if(data.current!==active.id)return fail(409,'حساب تغییر کرده. صفحه رو تازه کن.')
-     if(!topics.some(topic=>topic.id===data.topic))return fail(400,'درس ناشناخته است.')
+     if(!topicIds.has(data.topic))return fail(400,'درس ناشناخته است.')
      await query('INSERT INTO leaf(owner,topic) VALUES($1,$2) ON CONFLICT DO NOTHING',active.id,data.topic)
      return send(200)
    }

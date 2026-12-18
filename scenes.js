@@ -201,7 +201,7 @@ function wingWorkshop(root){
  }
  box(root,dark,-3.93,0,0,.25,1.1,3.4)
  for(let i=0;i<5;i++){
-   const arrow=new T.ArrowHelper(new V(0,1,0),new V(-2.6+i*1.5,-1.69,0),1.2,0xffcb50,.26,.18)
+   const arrow=new T.ArrowHelper(new V(0,1,0),new V(-2.6+i*1.5,-2.05,1.3),1.2,0xffcb50,.26,.18)
    layers[3].add(arrow)
  }
  return {width:9.6,height:5.2,update(t){
@@ -224,7 +224,10 @@ function wingWorkshop(root){
     h.rotation.x=.71*Math.sin(clamp((t-.62)/.18)*pi)
   })
   layers[3].visible=t>.8
-  layers[3].children.forEach(a=>a.setLength(1.3+deflect(a.position.x),.25,.17))
+  layers[3].children.forEach(a=>{
+    a.position.y=-2.05+deflect(a.position.x)
+    a.setLength(1.5,.32,.27)
+   })
  }}
 }
 const isFlight=!!document.getElementById('aviation')
@@ -292,7 +295,7 @@ function earlyGlider(parent){
  for(const h of [-.57,.57]){
    const fabric=new T.PlaneGeometry(7.85,1.52,40,8)
    fabric.rotateX(-pi/2)
-   const m=obj(body,silk,fabric,0,h,0)
+   const m=obj(body,fabric,silk,0,h,0)
    m.material.side=T.DoubleSide
    cloth.push(fabric)
    for(let i=-12;i<=12;i++){
@@ -322,12 +325,12 @@ function earlyGlider(parent){
  }
  box(body,silk,0,-.12,2.23,2.36,.06,.47)
  const arrows=[-1,1].map(s=>{
-   const vector=new T.ArrowHelper(new V(0,1,0),new V(s*3,.83,0),.7,0x68f7f6,.18,.11)
+   const vector=new T.ArrowHelper(new V(0,1,0),new V(s*3,.83,0),.7,0x68f7f6,.25,.19)
    body.add(vector);return vector
  })
  return {width:9.6,height:6,update(t){
-  const twist=clamp((t-.12)*4)*(1-clamp((t-.67)*4))
-  const bank=clamp((t-.4)*3.5)*(1-clamp((t-.82)*6))
+  const twist=clamp((t-.12)*4)*(1-clamp((t-.55)*4))
+  const bank=clamp((t-.4)*3.5)
   body.rotation.z=.24*bank
   const angle=x=>twist*.42*Math.sign(x)*clamp((Math.abs(x)-2.15)/1.77)
   for(const rib of ribs)rib.rotation.x=-angle(rib.position.x)
@@ -340,7 +343,7 @@ function earlyGlider(parent){
    }
    a.needsUpdate=true;fabric.computeVertexNormals()
   }
-  arrows.forEach((v,i)=>v.setLength(.66+(i?1:-1)*twist*.39,.15,.105))
+  arrows.forEach((v,i)=>v.setLength(.79+(i?1:-1)*twist*.45,.24,.21))
  }}
 }
 const scripts={

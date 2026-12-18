@@ -1,4 +1,4 @@
-import {routes,glide,studies} from './flight-studies.mjs'
+import {studies} from './flight-studies.mjs'
 import {question,topics} from './catalog.mjs'
 const parts=[
  ['بدنه','ورق آلیاژ آلومینیوم و قاب‌های داخلی','بدنه جای سرنشین‌هاست و بال و دم رو به هم وصل می‌کنه. قاب‌های حلقه‌ای شکل مقطع رو حفظ می‌کنن.','ورق نازک به‌تنهایی راحت خم می‌شه. وقتی به قاب‌ها و تقویت‌کننده‌های طولی وصل بشه، بخشی از بار رو هم تحمل می‌کنه.'],
@@ -39,10 +39,10 @@ const map=`<section class="reader" id="world">${heading(13,'از معدن تا �
 
 export function flight(){
  const t=topics.find(t=>t.id==='flight')
- return head('هواپیما چگونه پرواز می‌کند؟ از بال و موتور تا رادار و هواشناسی','بال‌ها رو حرکت بده، اندازهٔ هواپیماها رو مقایسه کن و ببین گرما، باد و یخ چه اثری روی پرواز دارن.')+`
+ return head('هواپیما چگونه پرواز می‌کند؟ از بال و موتور تا رادار و هواشناسی','سرعت هوا رو تغییر بده، مسیر پرواز رو پیش‌بینی کن و ببین گرما، باد و یخ چه اثری روی پرواز دارن.')+`
 <main id="aviation"><section class="hero"><div class="intro"><small>حمل‌ونقل　 /　 پرواز</small><h1>هواپیما <em>چطور پرواز می‌کنه؟</em></h1>
-<p>ملخ هوا رو عقب می‌فرسته. بال‌ها هوا رو به پایین منحرف می‌کنن. ببین هر کدوم چه نیرویی به هواپیما می‌دن.</p>
-<a class="cta" href="#paper-flight">پرواز کاغذی ←</a></div>
+<p>نیکا از خاله‌اش پرسید «ملخ هواپیما رو جلو می‌بره. پس چی نمی‌ذاره بیفته؟»</p>
+<a class="cta" href="#tunnel">بال رو از نزدیک ببین ←</a>　<a href="#power">ملخ چه کار می‌کنه؟</a></div>
 <div class="workshop"><div class="viewer">
 <div id="airCanvas"><img id="poster" src="sky.webp" alt="هواپیمای تک‌موتوره با دو بال، ملخ جلویی، چرخ‌ها و دم"></div>
 <div id="tools" hidden><button id="less" aria-label="کوچک‌نمایی">−</button><button id="more" aria-label="بزرگ‌نمایی">+</button><button id="rotate" aria-label="چرخش">↻</button><button id="topView">از بالا</button><button id="split">نمای بازشده</button><button id="reset">بازنشانی</button></div></div>
@@ -54,26 +54,45 @@ export function flight(){
 <small class="note">مدل آموزشی یک هواپیمای خیالیه. برای دیدن حرکت‌ها، زاویه‌ها بزرگ‌تر و سرعت ملخ کمتر نشون داده شده.</small>
 </section>
 <div class="chapters">${[['#tunnel',13,'آزمایش بال'],['#materials',3,'جنس قطعات'],['wing.html',9,'کارگاه بال'],['#world',14,'نقشهٔ ساخت'],['#glider',15,'تاریخ پرواز'],['#quiz',12,'چالش']].map(([href,i,title])=>'<a href="'+href+'">'+icon(i)+title+'</a>').join('')}</div>
-${routes}${glide}
+
 <section class="reader" id="tunnel">${heading(1,'چرا یک بال می‌تونه وزن هواپیما رو نگه داره؟')}
 <p>وقتی بال در هوا حرکت می‌کنه، فشار هوا در بخش‌های مختلف سطحش فرق می‌کنه. در پرواز افقی معمولی، فشار روی بال به‌طور میانگین کمتر از زیرشه. بخش رو به بالای این نیرو وزن هواپیما رو جبران می‌کنه و در جریان پشت بال هم ردِ هوایی رو می‌بینیم که به پایین منحرف شده.</p>
+<p>اول حدس بزن. اگه سرعت هوا نسبت به همین بال یک‌پنجم کم بشه و زاویه تغییر نکنه، پیکان بَرا چقدر کوتاه‌تر می‌شه؟ خط‌چین روشن کنار پیکان، بَرای شروع رو نشون می‌ده.</p>
 <div class="windlab">
-<svg viewBox="0 0 540 264" role="img" aria-label="مقطع بال در جریان هوا و پیکان نیروی برا">
-<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path fill="#fcb553" d="M0 0L6 3L0 6Z"/></marker></defs>
-<g id="flow" fill="none" stroke="#88d5ff" stroke-width="2">${[-88,-60,-34,-10,14,40,67,92].map(y=>'<path d="M0 '+(126+y)+' H540"/>').join('')}</g>
-<g id="foil"><path d="M145 135C150 76 331 110 409 141C302 130 152 176 145 135" fill="#ff8644" stroke="#ffdab6" stroke-width="3"/><path d="M145 135L409 141" stroke="#723218" stroke-dasharray="6 4" stroke-width="2"/></g>
-<path id="forceUp" d="M257 92V38" marker-end="url(#arrow)" stroke="#fcb553" stroke-width="5"/>
-<g fill="#fff" font-size="16" font-family="Vazirmatn"><text x="231" y="33">بَرا</text><text x="112" y="25">هوا →</text></g></svg>
-<div id="windInputs" hidden><label>سرعت نسبی هوا<input id="speedAir" min="50" max="150" value="100" step="5" type="range" dir="ltr"><output id="vRead"></output></label>
+<svg viewBox="0 -22 540 302" dir="ltr" role="img" aria-label="مقطع بال در جریان هوا و پیکان نیروی برا">
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="3" viewBox="0 0 6 6" orient="auto"><path fill="#fcb553" d="M0 0L6 3L0 6Z"/></marker></defs>
+<g id="flow" fill="none" stroke="#88d5ff" stroke-width="2">${[32,51,70,89,177,200,224,246].map((y,i)=>'<path d="M0 '+y+' Q210 '+(i<4?y-40:y+32)+' 540 '+(y+14)+'"/>').join('')}</g>
+<g id="wake" opacity="0" stroke="#ffac59" fill="none" stroke-width="3"><path d="M253 72c28-27 79-2 49 14s-32-14-13-12M335 74c44-29 86 13 54 28s-36-17-15-16M417 98q33-27 70 3"/></g>
+<path stroke="#bce6ed" stroke-dasharray="4 5" d="M75 135H460"/><g id="foil" transform="rotate(6 257 135)"><path d="M145 135C150 76 331 110 409 135C302 130 152 176 145 135" fill="#ff8644" stroke="#ffdab6" stroke-width="3"/><path d="M145 135L409 135" stroke="#723218" stroke-dasharray="6 4" stroke-width="2"/></g>
+<path stroke="#fff" stroke-dasharray="4 3" stroke-width="2" d="M275 98V70h-8"/>
+<path id="forceUp" d="M257 98V70" marker-end="url(#arrow)" stroke="#fcb553" stroke-width="5"/>
+<g fill="#fff" font-size="19" font-family="Vazirmatn"><text x="298" y="12">بَرا</text><text x="62" y="19">هوا →</text></g></svg>
+<div id="windInputs" hidden><button id="slowWing">سرعت رو به ۸۰٪ برسون</button> <label>سرعت نسبی هوا<input id="speedAir" min="50" max="150" value="100" step="5" type="range" dir="ltr"><output id="vRead"></output></label>
 <label>زاویهٔ حمله<input id="angleAir" min="0" max="20" value="6" type="range" dir="ltr"><output id="aRead"></output></label>
 <p id="liftRead" role="status"></p><button id="stopAir">مکث جریان</button> <button id="resetAir">شروع دوباره</button></div>
 </div>
-<p>زاویهٔ حمله یعنی زاویهٔ خط بین لبهٔ جلو و عقب بال با جریان هوای ورودی. در این آزمایش سرعت رو از ۵۰ به ۱۰۰ درصد برسون و زاویه رو ثابت بذار. با ثابت موندن بقیهٔ عامل‌ها، برا چهار برابر می‌شه. حالا زاویه رو زیاد کن. چرا رشد برا ادامه پیدا نمی‌کنه؟</p>
+<details><summary>نتیجهٔ آزمایش سرعت چی شد؟</summary><p>با همین بال و زاویه، در ۸۰٪ سرعت شروع فقط ۶۴٪ بَرای اول باقی می‌مونه. چرا؟ چون سرعت دو بار در حساب بَرا ضرب می‌شه. حالا با همون سرعت، فقط زاویه رو تغییر بده.</p></details>
+<p>خط‌چین داخل بال، دو لبه رو به هم وصل می‌کنه. زاویهٔ حمله یعنی زاویهٔ خط بین لبهٔ جلو و عقب بال با جریان هوای ورودی. در این آزمایش سرعت رو از ۵۰ به ۱۰۰ درصد برسون و زاویه رو ثابت بذار. با ثابت موندن بقیهٔ عامل‌ها، برا چهار برابر می‌شه. در این نمونه اوج بَرا رو ۱۲ درجه فرض کردیم. برای بال‌های دیگه ممکنه فرق کنه.</p>
 <details><summary>واماندگی یعنی چی؟</summary><p>بعد از یک زاویهٔ مشخص، بخش بزرگی از جریان از روی سطح جدا می‌شه و ضریب برا افت می‌کنه. این پدیده به اسم واماندگی شناخته می‌شه. حتی با موتور روشن هم می‌تونه اتفاق بیفته. در این مثال نقطهٔ اوج رو ۱۲ درجه گذاشتیم. این زاویه برای همهٔ بال‌ها یکسان نیست.</p></details>
 <details><summary>دقیق‌تر ببین • فرمول برا</summary><p><bdi dir="ltr">L = ½ ρ V² S Cₗ</bdi> یعنی برا به چگالی هوا، مربع سرعت نسبی، مساحت مرجع بال و ضریب برا بستگی داره. نمودار ما چگالی و مساحت رو ثابت گرفته. ضریب برا و خطوط جریان برای فهم رابطه‌ها ساده‌سازی شدن. دو ذرهٔ هوا که از بالا و پایین بال می‌گذرن، مجبور نیستن هم‌زمان به انتهای بال برسن.</p></details>
 <p class="refs">${nasa('lift-3','ناسا، برا')} · ${nasa('lift-equation-2','معادلهٔ برا')} · ${ref('https://aircrafticing.grc.nasa.gov/1_3_2_2.html','جدا شدن جریان')}</p></section>
 <section class="reader" id="balance">${heading(12,'چهار نیرو، یک پرواز متعادل')}
 <p>${t.lead}</p>
+<p>از پرواز افقی شروع می‌کنیم. اینجا فقط لحظهٔ اول رو می‌بینیم. رانش و پسا برابرن. پیکان زرد جهت نیروی خالص رو نشون می‌ده. خط نقطه‌چین مسیر قبلیه و خط زرد نشون می‌ده مسیر به کدوم طرف خم می‌شه.</p>
+<svg class="balanceFigure" viewBox="0 0 360 132" dir="ltr" role="img" aria-label="مسیر از سمت چپ شروع می‌شود. در سرعت هشتاد درصد با همان زاویه، برا کمتر از وزن می‌شود و مسیر رو به پایین خم می‌شود.">
+<path stroke="#6892a9" d="M0 26H360M0 106H360M90 0V132M180 0V132M270 0V132" opacity=".45"/>
+<path d="M10 66H350" stroke="white" stroke-dasharray="4 5"/>
+<path id="netArrow" stroke="#ffce71" stroke-width="3" marker-end="url(#arrow)" d="M135 66v13"/>
+<path id="trajectory" stroke="#ffc26c" stroke-width="3" fill="none" d="M98 66Q222 66 346 73.56"/>
+<path fill="#ff833d" d="M23 60L14 44H24L42 58H76Q94 59 101 67L85 72H27Z"/><path fill="#fff" d="M57 64L38 79H52L75 64M73 60H81L90 65H73Z"/>
+<path stroke="#61e2ef" id="linkedLift" stroke-width="4" d="M56 57v-8.96" marker-end="url(#arrow)"/><path stroke="#ff965a" stroke-width="4" d="M56 78v14" marker-end="url(#arrow)"/>
+<text fill="#94efff" x="9" y="20">بَرا</text><text fill="#ffb57d" x="9" y="118">وزن</text></svg>
+<div id="linkedLab" hidden><p id="linkResult" role="status"></p><button id="compareSlow">سرعت ۸۰٪</button> <button id="restoreFlight">پرواز متعادل</button> <a href="#tunnel">برگشت به بال</a></div>
+<details><summary>${icon(12)}اگه یه بسته به بار هواپیما اضافه کنیم چی؟</summary>
+<p>این بار سرعت و بَرا مثل پرواز متعادل اولن، ولی وزن بیشتر شده. مسیر به کدوم طرف خم می‌شه؟</p>
+<div id="cargo" hidden><button>بالا</button> <button>مستقیم</button> <button>پایین</button><div hidden><button>چون بَرا کم شده</button> <button>چون وزن بیشتر شده</button></div><p role="status"></p></div>
+<details><summary>پاسخ و دلیل</summary>مسیر به پایین خم می‌شه، چون وزن از بَرای ثابت بیشتر شده. سرعت عمودی در یک لحظه عوض نمی‌شه.</details></details>
+<h3>حالا خودت چهار نیرو رو تنظیم کن</h3><p>این تمرین مستقله. دو منو رو عوض کن تا پیکان‌های روبه‌رو هم‌اندازه بشن.</p>
 <svg class="balanceFigure" viewBox="0 0 520 254" role="img" aria-label="برا به بالا، وزن به پایین، رانش به جلو و پسا به عقب">
 <g transform="translate(24 -8)"><path d="M100 121L71 77H95L139 110H315Q369 110 390 136L354 149H111Z" fill="#ff873b"/><path d="M204 129L150 169H190L275 129M325 117L351 128H323" fill="#fff"/></g>
 <g stroke="#ffb553" stroke-width="4" marker-end="url(#arrow)"><path id="upArrow" d="M260 102V46"/><path d="M260 148V204"/><path id="engineArrow" d="M415 121H473"/><path d="M105 121H47"/></g>
@@ -84,7 +103,11 @@ ${routes}${glide}
 <p id="checkForces" role="status"></p></div>
 <p>پسا همون مقاومتیه که هوا در برابر حرکت ایجاد می‌کنه. هواپیما برای ادامهٔ پرواز مستقیم با سرعت ثابت به نیروی خالص رو به جلو نیاز نداره. رانش فقط باید پسا رو جبران کنه.</p>
 <p class="refs">${nasa('four-forces-on-an-airplane','چهار نیرو')} · ${nasa('propeller-thrust','ملخ و رانش')}</p></section>
+${question(t).replace('<h2>','<h2>'+icon(12))}
+
+<div id="flightPaths">
 ${studies}
+<details open class="flightPath"><summary>${icon(9)}ساخت هواپیما • از معدن تا مونتاژ</summary>
 <section class="reader" id="materials">${heading(9,'هر قطعه چه کاری انجام می‌ده؟')}
 <p>جنس‌های زیر نمونه‌هایی از طراحی‌های مختلفن. یک هواپیما لزوماً از همهٔ این مواد استفاده نمی‌کنه.</p>
 <div class="catalog">${parts.map(([name,material,role,why],i)=>`<article id="part-${i}">${icon(i)}<h3>${name}</h3><strong>${material}</strong><p>${role}</p><details><summary>بیشتر بدونم</summary><p>${why}</p></details><button class="findPart" hidden>دیدن در مدل</button></article>`).join('')}</div>
@@ -94,6 +117,8 @@ ${studies}
 <p>در مونتاژ نهایی بال و دم به بدنه متصل می‌شن. موتور، چرخ‌ها، سیم‌کشی و ابزارها سر جاشون قرار می‌گیرن. گروه آزمون هم‌راستایی قطعات، حرکت سکان‌ها و عملکرد سامانه‌ها رو بررسی می‌کنه. آزمون‌های سازه‌ای روی نمونه‌های مخصوص با بررسی‌های هر هواپیمای تولیدی فرق دارن.</p>
 <a class="cta" href="wing.html">ورود به کارگاه سه‌بعدی ساخت بال ←</a></section>
 ${map}
+</details>
+<details open class="flightPath"><summary>${icon(15)}تاریخ پرواز • از بالون تا هواپیمای مسافری</summary>
 <section class="reader" id="glider">${heading(8,'قبل از شهپر، چطور بال‌ها رو کج می‌کردن؟')}
 <p>در گلایدر سال ۱۹۰۲، برادران رایت با سیم‌ها نوک بال‌ها رو در جهت‌های مخالف می‌پیچوندن. این کار بین دو بال اختلاف برا می‌ساخت. اینجا فقط اثر این اختلاف روی حرکت غلتشی رو می‌بینی. برای مقایسه، به مدل اول برگرد و «کج شدن بال‌ها» رو انتخاب کن.</p>
 <p class="refs">${nasa('aircraft-control-1902-glider','کنترل گلایدر ۱۹۰۲')} · <a href="#motion">مقایسه با شهپر امروزی ↑</a></p></section>
@@ -101,7 +126,7 @@ ${map}
 <p class="artnote">این تصویرها بازسازی هنری هستن. شکل دستگاه‌ها و چهره‌ها ممکنه با نمونه‌های واقعی فرق داشته باشه.</p>
 ${stories.map(([title,alt,paragraph,url,source],i)=>`<article class="story" id="era-${i}"><h3>${title}</h3><div class="painting"><img src="flight-history.webp" loading="lazy" decoding="async" alt="${alt}" style="top:${-1-101*Math.floor(i/2)}%;left:${-1-101*(i%2)}%"></div><p>${paragraph} <span class="refs">${ref(url,source)}</span></p></article>`).join('')}
 <p class="refs">${nasa('aircraft-control-1902-glider','آزمایش‌های کنترل گلایدر رایت‌ها')}</p></section>
-${question(t).replace('<h2>','<h2>'+icon(12))}
+</details></div>
 <section id="next" class="reader">${heading(2,'بعدش چی رو کشف کنیم؟')}<a class="cta" href="wind.html">چرا باد پره‌های توربین رو می‌چرخونه؟ ←</a>　<a href="camera.html#lab">چرا ملخ توی عکس تار می‌شه؟ ←</a></section>
 </main><script src="flight-lab.js"></script><script src="flight-studies.js"></script><script defer src="aircraft.js"></script><script defer src="scenes.js"></script></html>`
 }

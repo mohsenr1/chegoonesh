@@ -18,4 +18,8 @@ A Persian interactive encyclopedia where children look inside machines, change h
 The central test is whether a learner can predict what will happen in a new situation and explain why. Search brings learners in. A growing tree helps them remember what they learned and choose their next question.
 [Open the local Persian admin panel](http://127.0.0.1:4174/) while the preview is running. Set an owner password on first use. [Review workflow](docs/publishing.md#reader-contributions). Standalone pages only offer offline export.
 
-After building, run `node verify-search.mjs` with the preview running. After deploying, run `node verify-search.mjs --live` to compare public files with dist. Update the explicit release list and test count together. See [search and analytics](docs/decisions.md#2026-12-16--search-discovery-and-optional-analytics).
+After building, run `node verify-search.mjs` with the preview running. After deploying, run `node verify-search.mjs --live` to compare public files with dist. The registry derives release routes and verification counts from approved lesson records. See [search and analytics](docs/decisions.md#2026-12-16--search-discovery-and-optional-analytics).
+
+## Adding lessons and testing
+
+Use Node 24 and Microsoft Edge. Run `npm ci`, then `npm test` for a staged build, architecture checks and the browser suite. Close an older preview before testing server changes. Use `npm run preview` after building for manual checks. See [the registry workflow](docs/architecture.md#lesson-registry) and [scaling review](docs/scaling.md).

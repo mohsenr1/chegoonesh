@@ -164,5 +164,7 @@
 #findStep button{margin:3px 0}
 #findStep [role=status]{font-weight:600;color:var(--ink)}
 @media(max-width:540px){.cyclePage h1 .workIcon{width:52px;height:52px}.cyclePage h1{display:flex;align-items:center;font-size:20px}}
+.libraryPages,#otherResults:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+.libraryPages a,#otherResults a{padding:7px 10px;color:var(--accent);background:var(--tint);border-radius:6px}
 
 

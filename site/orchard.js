@@ -84,7 +84,7 @@ export function orchard(art,recent){
  })
  const lamps=new Three.Group()
  world.add(lamps)
- for(let index=0;index<5;index++){
+ for(let index=0;index<5&&index*2<anchors.length;index++){
    const lantern=new Three.Group()
    const anchor=anchors[index*2]
    lantern.position.copy(anchor)

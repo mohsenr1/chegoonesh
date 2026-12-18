@@ -1,3 +1,4 @@
+import {pages} from './knowledge/registry.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {parseHTML} from 'linkedom'
@@ -25,7 +26,7 @@ for(const url of urls){
  titles.add(d.querySelector('title').textContent)
 }
 assert.equal(titles.size,urls.length)
-assert.equal(urls.length,12)
+assert.deepEqual(urls.slice().sort(),[...pages.keys()].map(id=>origin+'/'+(id==='index'?'':id+'.html')).sort())
 await check('/measurement.js')
 await check('/google9bdd87789698d499.html')
 console.log(base,urls.length,'canonical pages match dist')

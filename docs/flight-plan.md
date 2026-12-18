@@ -1,8 +1,10 @@
 # Airplane · research and revision plan
 
+See the [visual audit and redesign record](flight-review/README.md) for the current local revision. The earlier implementation record and evidence register below describe the first expansion.
+
 18 December 2026 · Milestone 5 · Local implementation, not deployed. Independent review pending.
 
-## Local implementation record
+## First expansion · historical implementation record
 
 The seven studies now use original procedural Three.js scenes in [flight-3d.js](../flight-3d.js), bundled with aircraft.js. The 33 SVG states remain available as diagrams. Motion is illustrative, not a performance simulation. The flight check covers rotation, switching views, playback and the single wing experiment navigation label. Independent science and Persian review remain open.
 

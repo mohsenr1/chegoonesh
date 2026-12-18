@@ -71,8 +71,12 @@ export function makePlane(index){
   oval(white,across,up,along-.075,size*.31,size*.31,.016)
   if(count===1||count===2){
    const hub=new Three.Group()
-   body.add(hub)
-   hub.position.set(across,up,along-.08)
+   // Undo the body's unequal X/Y scale before spinning a rigid propeller.
+   const bearing=new Three.Group()
+   body.add(bearing)
+   bearing.position.set(across,up,along-.08)
+   bearing.scale.x=length/span
+   bearing.add(hub)
    props.push(hub)
    const blades=index===0?2:6
    for(let blade=0;blade<blades;blade++){

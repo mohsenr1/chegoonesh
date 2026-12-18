@@ -3,7 +3,13 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 const V=T.Vector3,pi=Math.PI,orange=0xff6317,white=0xffeed3,navy=0x142c4c,rubber=0x202935,metal=0xa9bbc9,glass=0x11608a
 const $=id=>document.getElementById(id)
-const mount=$('airCanvas'),renderer=new T.WebGLRenderer({antialias:true,alpha:true})
+const mount=$('airCanvas')
+const surface=document.createElement('canvas')
+const gl=surface.getContext('webgl2',{antialias:true,alpha:true})
+if(gl)startAircraft()
+
+function startAircraft(){
+const renderer=new T.WebGLRenderer({canvas:surface,context:gl,antialias:true,alpha:true})
 const scene=new T.Scene(),camera=new T.OrthographicCamera(-8,8,4,-4,.1,90)
 camera.position.z=32
 renderer.setPixelRatio(Math.min(2,devicePixelRatio))
@@ -161,9 +167,9 @@ const buttons=Array.from($('pieces').children),modes=Array.from($('motion').quer
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),canvas=renderer.domElement
 let yaw=-.74,pitch=.38,zoom=1,selected=-1,split=0,mode=0,progress=0,raf,playing=false,transition
 const captions=[
- 'بدنه رو بکش تا بچرخه. روی قطعه بزن یا از فهرست پیداش کن.',
+ 'پیکان‌های آبی جهت بَرای بال‌ها رو نشون می‌دن و پیکان طلایی جهت رانش ملخ رو. برای دیدن هر قطعه روش بزن.',
  'موتور محور رو می‌چرخونه. ملخ هوا رو به عقب می‌رونه و هواپیما به جلو رانده می‌شه.',
- 'شهپرها خلاف هم حرکت می‌کنن. جایی که شهپر بالا می‌ره، برا کمتر می‌شه و اون بال پایین می‌آد.',
+ 'شهپر راست بالا می‌ره و بَرای بال راست کمتر می‌شه. بال راست پایین میاد. در پایان، شهپرها به وسط برمی‌گردن ولی بال‌ها هنوز کج‌ان.',
  'سکان افقی بالا می‌ره. در این طرح، نیروی رو به پایینِ دم بیشتر می‌شه و دماغه بالا می‌آد.',
  'سکان عمودی جریان هوا رو به یک طرف می‌فرسته. دم به طرف مقابل می‌ره و جهت دماغه عوض می‌شه.',
  'بالچه‌های نزدیک بدنه با هم پایین می‌رن. در یک سرعت و زاویهٔ مناسب، برا و پسا هر دو بیشتر می‌شن.',
@@ -171,18 +177,32 @@ const captions=[
 ]
 const centers=partList.map(p=>new T.Box3().setFromObject(p).getCenter(new V()))
 startLabs({model,spinner,rudder,moving})
+// Keep force cues outside the cloned aircraft used by the other studies.
+const cues=group(orbit)
+function cue(origin,direction,color,length){
+ const arrow=new T.ArrowHelper(new V(...direction),new V(...origin),length,color,.38,.28)
+ cues.add(arrow)
+ const stem=new T.Mesh(new T.CylinderGeometry(.037,.037,length-.32,10),new T.MeshBasicMaterial({color}))
+ stem.position.y=(length-.32)/2
+ arrow.add(stem)
+}
+for(const side of [-1,1])cue([.96,.14,side*3.1],[0,1,0],0x40e9ff,1.66)
+cue([3.8,0,0],[1,0,0],0xffb03a,1.62)
+
 function render(){
  const w=mount.clientWidth,h=mount.clientHeight
  if(!w||!h)return
- const k=Math.sin(progress*pi),rollAngle=mode===2?k*.43:0
+ const f=Math.min(1,progress*1.6)
+ const k=f*f*(3-2*f),rollAngle=mode===2?k*.43:0
  const spread=mode===6?1-progress:split
+ cues.visible=selected<0&&!spread&&(mode===0||mode===1)
  orbit.rotation.set(pitch,yaw,0,'XYZ')
  model.rotation.set(rollAngle,mode===4?-.5*k:0,mode===3?.24*k:0)
  model.position.set(0,0,0)
  spinner.rotation.x=.39+(mode===1?progress*14*pi:0)
  rudder.rotation.y=mode===4?.42*k:0
  for(const {a,side,flap,elevator} of moving){
-   a.rotation.z=-side*rollAngle
+   a.rotation.z=mode===2?-side*.52*Math.sin(f*pi):0
    elevator.rotation.z=mode===3?-.52*k:0
    flap.rotation.z=mode===5?.73*k:0
  }
@@ -200,6 +220,9 @@ function render(){
    const size=bounds.getSize(new V())
    half=Math.max(size.y,size.x*h/w,.2)*.66
  }
+ if(mode===2||mode===5)half=Math.max(half,3.8,6.35*h/w)
+ if(mode===4)half=Math.max(half,5.25,5.8*h/w)
+ if(cues.visible)half=Math.max(half,6.1*h/w)
  half/=zoom
  Object.assign(camera,{top:half,bottom:-half,left:-half*w/h,right:half*w/h})
  camera.updateProjectionMatrix();renderer.render(scene,camera)
@@ -222,6 +245,14 @@ function update(){
   $('description').textContent=card.querySelector('p').textContent
   const link=document.createElement('a');link.className='materialLink';link.textContent=card.querySelector('strong').textContent+' ←';link.href='#'+card.id
   $('description').append(link)
+  const target=['materials','tunnel','power','power','materials','weather','controls','controls','controls','materials','radar','controls'][selected]
+  if(target!=='materials'){
+   const learn=document.createElement('a')
+   learn.href='#'+target
+   learn.className='materialLink'
+   learn.textContent='آزمایش مرتبط ←'
+   $('description').append(learn)
+  }
  }
  render()
 }
@@ -248,8 +279,8 @@ function play(){
 }
 modes.forEach((b,i)=>b.onclick=()=>{
  stop();selected=-1;split=0;mode=i+1;zoom=1
- pitch=mode===2?.62:mode===4?.94:.28
- yaw=mode===2?1.93:mode===1?-1:mode===3?-.2:mode===5?2.36:-.55
+ pitch=mode===2?.14:mode===4?pi/2:.28
+ yaw=mode===2||mode===4?pi/2:mode===1?-.61:mode===3?0:mode===5?1.83:-.55
  progress=reduce.matches?.5:0
  update()
  if(!reduce.matches)play()
@@ -302,3 +333,5 @@ document.querySelectorAll('.findPart').forEach((b,i)=>{
  b.hidden=false
  b.onclick=()=>{select(i);mount.scrollIntoView({block:'center'});buttons[i+1].focus({preventScroll:true})}
 })
+
+}
