@@ -1,0 +1,44 @@
+name: Deploy Chegoonesh
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: chegoonesh-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build and package hosted files
+        run: |
+          npm ci
+          node build.mjs
+          test -s dist/index.html
+          echo "$GITHUB_SHA" > dist/revision.txt
+          npm ci --omit=dev --ignore-scripts
+          files=(dist site/decorations.js production.mjs accounts.mjs suggestions.mjs moderation.mjs shell.mjs catalog.mjs workshops.mjs admin.html admin.js admin.css schema.sql package.json package-lock.json node_modules)
+          if test -f services/topics.mjs; then files+=(services/topics.mjs); fi
+          tar --exclude=node_modules/.bin -czf "$RUNNER_TEMP/site.tar.gz" "${files[@]}"
+      - name: Install release and verify public revision
+        env:
+          DEPLOY_KEY: ${{ secrets.CHEGO_DEPLOY_KEY }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/deploy"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          unset DEPLOY_KEY
+          ssh -T -p 2222 -i "$key" -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=deploy/known_hosts chego-upload@185.7.212.225 < "$RUNNER_TEMP/site.tar.gz"
+          curl -fsS --retry 3 --max-time 20 "https://chegoonesh.ir/revision.txt?$GITHUB_SHA" | grep -Fx "$GITHUB_SHA"
