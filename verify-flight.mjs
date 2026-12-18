@@ -2,6 +2,16 @@ import {chromium} from 'playwright-core'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import assert from 'node:assert/strict'
+import {Box3,Vector3} from 'three'
+import {makePlane} from './flight-fleet.mjs'
+import {aircraft} from './fleet-data.mjs'
+for(const [index,[name,length,span,count]] of aircraft.entries()){
+ const {body,props}=makePlane(index)
+ const bounds=new Box3().setFromObject(body,true).getSize(new Vector3())
+ assert(Math.abs(bounds.x-span)<.001&&Math.abs(bounds.z-length)<.001,name)
+ assert.equal(body.children.filter(part=>part.name==='nacelle').length,count,name)
+ assert.deepEqual(props.map(prop=>prop.children.length),[[2],[],[6,6],[]][index])
+}
 const browser=await chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader']})
 const base='http://127.0.0.1:4173/'
 try{

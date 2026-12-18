@@ -1,4 +1,6 @@
 import * as Three from 'three'
+import {makePlane} from './flight-fleet.mjs'
+import {aircraft as fleet} from './fleet-data.mjs'
 
 const tau=Math.PI*2, gold=0xffa339, aqua=0x52e6ee, pearl=0xf5f5e7, ink=0x224567
 const sphere=new Three.SphereGeometry(1,20,12), cube=new Three.BoxGeometry()
@@ -47,7 +49,7 @@ function aircraft(source,parent,size){
   spinner.rotation.x=time*tau*5
   const bank=mode===1||mode===5?amount*.52:0
   clone.rotation.set(bank,mode===3?-amount*.52:0,mode===2?amount*.32:0)
-  rudder.rotation.y=mode===3?-.6*amount:0
+  rudder.rotation.y=mode===3?.42*amount:0
   for(const surface of source.moving){
    copies.get(surface.a).rotation.z=-surface.side*bank
    copies.get(surface.elevator).rotation.z=mode===2?-.55*amount:0
@@ -200,10 +202,13 @@ function makeScene(id,mode,view,source){
    for(let index=0;index<4;index++){
     const left=index-.85
     const piston=put(root,new Three.Group(),left)
-    pistons.push(piston)
+    const rod=box(root,pearl,left,0,.42,.115,.85,.13)
+    const crank=ball(root,gold,left,0,.42,.148,.148,.13)
+    const web=box(root,0x658da6,left,0,.32,.18,.29,.16)
+    pistons.push({piston,rod,crank,web})
     for(let rib=0;rib<5;rib++)box(root,0x507c9b,left,.56+rib*.21,-.32,.92,.1,.81)
     box(piston,gold,0,.35,.29,.68,.42,.69)
-    box(piston,pearl,0,-.12,.29,.16,.66,.22)
+    ball(piston,ink,0,.32,.65,.076,.076,.04)
    }
   }else{
    for(let index=0;index<9;index++){
@@ -222,7 +227,17 @@ function makeScene(id,mode,view,source){
   return time=>{
    rotor.rotation.x=time*tau*3
    wheels.forEach(wheel=>wheel.rotation.y=time*tau*3)
-   pistons.forEach((piston,index)=>piston.position.y=.55+.34*Math.cos(time*tau*3+index*Math.PI))
+   pistons.forEach(({piston,rod,crank,web},index)=>{
+    const angle=time*tau*3+([1,2].includes(index)?Math.PI:0)
+    const height=.29*Math.cos(angle),depth=.29*Math.sin(angle)
+    const rise=Math.sqrt(.85**2-depth**2)
+    crank.position.set(index-.85,height,depth+.38)
+    web.position.set(index-.85,height/2,depth/2+.38)
+    web.rotation.x=angle
+    piston.position.y=height+rise-.32
+    rod.position.set(index-.85,height+rise/2,.38+depth/2)
+    rod.rotation.x=Math.atan2(-depth,rise)
+   })
    flow.forEach((dot,index)=>dot.position.x=((time*2+index/34)%1-.5)*10)
   }
  }
@@ -248,8 +263,11 @@ function makeScene(id,mode,view,source){
  if(id==='temperature'){
   root.rotation.set(.19,-.39,0)
   const wing=put(root,new Three.Group(),0,-.36)
-  ball(wing,pearl,0,0,0,2.25,.33,1.73)
-  ball(wing,gold,-1.16,0,0,1.18,.35,1.68)
+  const profile=new Three.Shape()
+  profile.moveTo(-2.25,0)
+  profile.bezierCurveTo(-2.21,.64,-.14,.49,2.25,-.08)
+  profile.bezierCurveTo(.28,-.05,-2.17,-.43,-2.25,0)
+  shape(wing,new Three.ExtrudeGeometry(profile,{depth:3.36,bevelEnabled:false}),pearl,0,0,-1.68)
   if(mode===4)for(let index=0;index<26;index++)ball(wing,0x97ecff,-2.15,.21,index/10-1.3,.22,.15+.14*Math.sin(index*12),.16)
   const lift=put(root,new Three.Group(),0,.03)
   box(lift,gold,0,.9,0,.11,1.8,.11)
@@ -267,26 +285,24 @@ function makeScene(id,mode,view,source){
  }
 
  if(id==='fleet'){
-  const pair=mode===2?[[8.3,11,1],[72.7,79.8,4]]:[[20.21,21.38,3],[27.17,27.05,2]]
-  const unit=4.75/pair[1][1]
-  pair.forEach(([length,span,count],index)=>{
+  const pair=mode===2?[0,3]:[1,2]
+  const unit=4.75/fleet[pair[1]][2]
+  const propellers=[]
+  pair.forEach((type,index)=>{
+   const [,length,span]=fleet[type]
+   const {body,props}=makePlane(type)
+   propellers.push(...props)
    const plane=put(root,new Three.Group(),index?2.77:-2.77)
    plane.scale.setScalar(unit)
-   ball(plane,pearl,0,0,0,length*.064,length*.064,length/2)
-   ball(plane,ink,0,length*.035,-length*.38,length*.048,length*.029,length*.061)
-   for(const side of [-1,1]){
-    box(plane,0x8ecdda,side*span*.25,0,0,span*.51,length*.024,length*.145).rotation.y=count>2?-side*.26:0
-    box(plane,gold,side*span*.09,0,length*.38,span*.18,length*.025,length*.09).rotation.y=-side*.22
-   }
-   ball(plane,0x148798,0,length*.08,length*.387,length*.015,length*.13,length*.067)
-   for(const location of [[],[0],[-.21,.21],[-.101,0,.101],[-.32,-.17,.17,.32]][count]){
-    ball(plane,gold,span*location,count===3?(location?.03:.1)*length:-.04*length,length*(count===3?.29:count===1?-.47:-.075),length*.046,length*.046,length*.099)
-   }
-   if(mode===0)box(plane,gold,-span*.52,0,0,.045/unit,.045/unit,length)
-   else box(plane,gold,0,0,-length*.56,span,.045/unit,.045/unit)
+   plane.add(body)
+   if(mode===0)box(plane,gold,-span*.54,0,0,.045/unit,.045/unit,length)
+   else box(plane,gold,0,0,-length*.55,span,.045/unit,.045/unit)
   })
-  root.rotation.x=1.12
-  return time=>root.rotation.x=.92+.65*cycle(time)
+  box(root,aqua,-2.77,0,2.63,10*unit,.05,.05)
+  return time=>{
+   root.rotation.x=.92+(Math.PI/2-.92)*cycle(time)
+   propellers.forEach(prop=>prop.rotation.z=time*tau*4)
+  }
  }
  if(id==='radar'){
   root.rotation.x=.65

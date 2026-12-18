@@ -1,10 +1,5 @@
 const number = value => value.toLocaleString('fa-IR',{maximumFractionDigits:2})
-const aircraft = [
- ['سسنا اسکای‌هاوک',8.3,11,1,'آموزش پرواز','پیستونی با ملخ'],
- ['فالکون ۹۰۰ ال‌ایکس',20.21,21.38,3,'سفر کاری','جت'],
- ['ای‌تی‌آر ۷۲–۶۰۰',27.17,27.05,2,'مسافربری منطقه‌ای','توربوپراپ'],
- ['ایرباس ای۳۸۰',72.7,79.8,4,'مسافربری دوطبقه','جت']
-]
+import {aircraft} from './fleet-data.mjs'
 const symbols={
  'paper-flight':'M3 9L37 3 17 35 14 19ZM14 19L37 3',
  fleet:'M3 10H37V30H3ZM10 10V21M17 10V16M24 10V21M31 10V16',

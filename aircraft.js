@@ -180,7 +180,7 @@ function render(){
  model.rotation.set(rollAngle,mode===4?-.5*k:0,mode===3?.24*k:0)
  model.position.set(0,0,0)
  spinner.rotation.x=.39+(mode===1?progress*14*pi:0)
- rudder.rotation.y=mode===4?-.59*k:0
+ rudder.rotation.y=mode===4?.42*k:0
  for(const {a,side,flap,elevator} of moving){
    a.rotation.z=-side*rollAngle
    elevator.rotation.z=mode===3?-.52*k:0
