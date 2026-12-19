@@ -25,7 +25,7 @@ el('compare').onclick=()=>{
 speeds.forEach((b,i)=>b.onclick=()=>{
  speeds.forEach(x=>x.setAttribute('aria-pressed',x===b))
  el('shutterTag').textContent=b.firstChild.textContent
- el('blur').setAttribute('stdDeviation',[8,3,0][i]+' 0')
+ el('blur').setAttribute('stdDeviation',[8,1.92,0][i]+' 0')
  el('result').textContent=['شاتر بیشتر باز مونده و رد چرخ‌ها کشیده شده.','زمان کمتر شده و رد چرخ‌ها کوتاه‌تره.','چرخ‌ها واضح‌تر شدن! دوچرخه هنوز همون‌قدر تند می‌ره.'][i]
 })
 speeds[0].click()
@@ -45,8 +45,8 @@ const stops=[...el('stops').children]
 stops.forEach((b,i)=>b.onclick=()=>{
  const radius=80/(2**i)
  stops.forEach(x=>x.setAttribute('aria-pressed',x===b))
- el('rays').innerHTML=[-1,-.5,0,.5,1].map(t=>'<path d="M66 99L320 '+(170+t*radius)+'L518 229"/>').join('')
- el('gate').setAttribute('d','M320 54V'+(166-radius)+'M320 286V'+(174+radius))
+ el('rays').innerHTML=[-1,-.5,0,.5,1].map(t=>'<path d="M66 99L320 '+(170+t*radius)+'L518 225"/>').join('')
+ el('gate').setAttribute('d','M320 54V'+(170-radius)+'M320 286V'+(170+radius))
  el('imageArrow').style.opacity=[1,.55,.23][i]
  el('light').textContent=['دریچه کاملاً بازه و بیشترین نور رد می‌شه.','حالا نسبت به حالت اول یک‌چهارم نور رد می‌شه.','دریچه کوچک شده و فقط یک‌شانزدهم نور حالت اول رد می‌شه.'][i]
 })

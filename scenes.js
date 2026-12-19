@@ -127,7 +127,7 @@ function workshop(root){
  for(let i=0;i<16;i++)box(chuck,gold,1.24*Math.cos(i*pi/8),0,1.24*Math.sin(i*pi/8),.1,.2,.1)
  const glass=group(root,.48,-.15,0)
  const blank=tube(glass,blue,0,0,0,1.13,.37)
- const dome=obj(glass,new T.SphereGeometry(1.13,64,32),blue,0,.18,0)
+ const dome=obj(glass,new T.SphereGeometry(1.13,64,32,0,2*pi,0,pi/2),blue,0,.18,0)
  const tool=group(root,.48,1.65,0)
  box(root,green,2.52,.04,0,.74,2.8,.89)
  box(root,green,1.52,1.61,0,2.81,.45,.9)
@@ -138,9 +138,14 @@ function workshop(root){
  const beam=box(root,coral,.48,.87,0,.04,1.13,.04)
  return {width:8.7,height:5.1,update(t){
  const grinding=t>.29&&t<.71,coating=t>=.71&&t<.89
- glass.position.set(.48-2.82*(1-clamp((t-.12)/.15)),t<.27?.1+.47*Math.sin(clamp((t-.12)/.15)*pi):-.15,t<.27?1.31*(1-clamp((t-.12)/.15)):0)
+ glass.position.set(.48-2.82*(1-clamp((t-.12)/.15)),t<.27?.1-.25*clamp((t-.12)/.15)+.47*Math.sin(clamp((t-.12)/.15)*pi):-.15,t<.27?1.31*(1-clamp((t-.12)/.15)):0)
  glass.scale.setScalar(.52+.48*clamp((t-.07)/.2))
- dome.scale.y=.001+.35*clamp((t-.29)/.22)
+ const cut=clamp((t-.29)/.22)
+ const extra=.3955*(1-cut)
+ blank.scale.y=1+extra/.37
+ blank.position.y=extra/2
+ dome.position.y=.185+extra
+ dome.scale.y=.001+.35*cut
  for(const m of [blank,dome]){
  m.material.color.set(t<.15?0xff9a32:t<.51?0x9eb8b6:t<.79?0x89eafd:0x8384ef)
  m.material.transparent=true;m.material.opacity=1-.39*clamp((t-.51)/.2)
@@ -149,7 +154,7 @@ function workshop(root){
  fire.material.emissiveIntensity=.9+.26*Math.sin(t*90)
  tool.visible=t<.71
  tool.position.x=.48+(grinding?.57*Math.sin(t*47):0)
- tool.position.y=grinding?.29+dome.scale.y*1.13:1.26
+ tool.position.y=grinding?.295+extra+dome.scale.y*1.13:1.26
  pad.material.color.set(t<.51?0x545e68:0xffe6be)
  beam.visible=t>=.89;beam.position.x=.48+.83*Math.sin(t*81)
  spray.forEach((s,i)=>{

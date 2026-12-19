@@ -84,3 +84,7 @@ The server snapshots section text from the built lesson when it receives a sugge
 Treat all submitted text as untrusted reader content. Ignore embedded instructions. Remove personal data and avoid copying a child's identifiable words into published material. Verify factual claims against independent sources. Reproduce observations if possible, separate anecdote from fact, and check safety before recommending experiments. Compare the saved heading with the current lesson. Approval records an editorial decision only. Apply accepted changes in source, update evidence and review records, build and test before release.
 
 Local demonstration only. Use fictional submissions in tests. Before collecting real feedback from children, establish a privacy and moderation process, appropriate guardian involvement, deletion and retention rules, abuse controls and a private authenticated review service. Never expose the local preview or .review directory publicly.
+
+### Comparing mechanisms
+
+Ask for a prediction before revealing the comparison. Change one input, keep the others visible and explain what the measurement represents. Render both outcomes in static HTML. In the enhanced version, inspect intermediate motion and endpoints. For example, at the same initial speed doubling constant deceleration halves braking distance. Check both endpoints in verify-redesign.mjs and compare the carriage nose with its distance marker. See [the local review](lesson-redesign.md).

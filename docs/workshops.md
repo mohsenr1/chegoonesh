@@ -16,7 +16,7 @@ Three short Persian lessons for children to explore with a relative. These are n
 
 ## Source review queue
 
-External retrieval did not return usable material. These are research leads only. Record edition or URL, section, access date and reviewer notes before making any public claims or linking to them as evidence.
+See [the revision notes](lesson-redesign.md) for sources consulted for the comparison experiments. The additional leads below still need review. Record edition or URL, section, access date and reviewer notes before making any public claims or linking to them as evidence.
 
 - Compression ignition: U.S. Department of Energy, Alternative Fuels Data Center, diesel vehicle overview. Cross-check all four strokes and crank angles against a four-stroke engineering reference.
 - Heat flow and phase changes: Danfoss refrigeration cycle explainer. Check the closed-room energy balance separately against a thermodynamics text.

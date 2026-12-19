@@ -75,25 +75,41 @@
  const btns=[...lab.querySelectorAll('button')]
  const attr=(name,param,val)=>el(name).setAttribute(param,val)
  const move=(name,val)=>attr(name,'transform',val)
- let last=0,frame
- function animate(i){
+ let last=0,frame,angle=0
+ const pause=document.createElement('button')
+ if(lab.dataset.machine==='wind'){
+   lab.querySelector('.controls').after(pause)
+   pause.onclick=()=>{if(frame){cancelAnimationFrame(frame);frame=null;pause.textContent='ادامه'}else animate(last,true)}
+ }
+ function animate(i,resume=false){
    cancelAnimationFrame(frame)
    const name=lab.dataset.machine
    const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:name==='wind'?2800:name==='train'?900*(i+1):950
-   const start=performance.now(),from=last
+   const start=performance.now(),from=last,origin=angle
+   if(name==='wind'){
+     pause.hidden=!i
+     pause.textContent='مکث'
+     last=i
+   }
    function step(now){
      const k=duration?Math.min(1,Math.max(0,(now-start)/duration)):1
      const v=from+(i-from)*k
      if(name==='gear'){
-       const angle=[0,90,180,360][from]*(1-k)+[0,90,180,360][i]*k
+       angle=origin*(1-k)+[0,90,180,360][i]*k
        move('big','translate(180 135) rotate('+angle+')')
        move('little','translate(324 135) rotate('+(-angle*2)+')')
      }
      if(name==='wind'){
-       move('rotor','translate(238 118) rotate('+i*k*540+')')
+       angle=(origin+i*(now-start)*.12)%360
+       move('rotor','translate(238 118) rotate('+angle+')')
        attr('lamp','fill',['#56697f','#d69c48','#ffef73'][i])
      }
-     if(name==='train')move('carriage','translate('+(60+[50,200,450][i]*.82*(2*k-k*k))+' 0)')
+     if(name==='train'){
+       const distance=[50,200,450][i]*(2*k-k*k)
+       move('carriage','translate('+(60+distance*.82)+' 0)')
+       const fa=n=>n.toLocaleString('fa',{maximumFractionDigits:1})
+       document.getElementById('braking').textContent=fa(10*(i+1)*(1-k))+' متر بر ثانیه • '+fa(distance)+' متر'
+     }
      if(name==='flight'){
        move('plane','translate(0 '+(1-v)*15+')')
        attr('lift','d','M240 110V'+(70-v*30))
@@ -103,7 +119,8 @@
        attr('switchArm','d','M180 70L'+(267+v*13)+' '+(20+50*v))
        attr('lamp','fill',v>.99?'#ffe777':'#62748c')
      }
-     if(k<1)frame=requestAnimationFrame(step)
+     if(name==='wind'?i&&(duration||resume):k<1)frame=requestAnimationFrame(step)
+     else{frame=null;pause.textContent='پخش'}
    }
    step(start);last=i
  }

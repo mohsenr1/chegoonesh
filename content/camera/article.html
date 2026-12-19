@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دوربین عکاسی چگونه کار می‌کند؟ قطعات، حسگر و تاریخچه | چگونش</title>
 <meta name="description" content="روی چهره‌ها و انارهای سفرهٔ یلدا فوکوس کن و با مدل سه‌بعدی، مسیر نور، دریچه و رنگ‌های تصویر را کشف کن.">
-<meta name="robots" content="noindex"><link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="experiments.css">
 <link rel="stylesheet" href="photo.css">
 <header><a href="#" class="logo"><i>✳</i> چگونش</a><nav><a href="#parts">اجزای دوربین</a><a href="#iris">آزمایشگاه</a><a href="#quiz">چالش</a></nav><a class="tree" href="#tree">🌱 درخت من <b id="count">۰</b></a></header>
 <main class="cameraPage">
@@ -10,7 +10,7 @@
 <div class="intro"><small>کارگاه فناوری　 /　 عکاسی</small>
 <h1>دوربین عکاسی <em>چطور کار می‌کنه؟</em></h1>
 <p>لنز نور رو روی حسگر متمرکز می‌کنه. حسگر نور رو به پیام الکتریکی تبدیل می‌کنه و پردازنده از این پیام‌ها عکس می‌سازه.</p>
-<a class="cta" href="#quiz">چالش تولد ←</a> <a class="more" href="#inside">مدل سه‌بعدی ↓</a></div></section>
+<a class="cta" href="#lab">رد دوچرخه رو پیدا کن ←</a> <a class="more" href="#inside">مدل سه‌بعدی ↓</a></div></section>
 <section id="yalda" class="firstShot">
 <div id="portrait" class="portrait">
  <div class="photoLayers">
@@ -58,15 +58,56 @@
 <path d="M160 73H260V37H575V303H260V267H160Z" fill="#153739" stroke="#69918d" stroke-width="3"/>
 <path d="M66 242V99M42 130L66 98L90 130" stroke="#ff9762" stroke-linecap="round" fill="none" stroke-width="12"/>
 <path d="M320 58Q245 170 320 282Q395 170 320 58" fill="#5ed5de" fill-opacity=".4" stroke="#88eeee" stroke-width="3"/>
-<path d="M530 62V278" stroke="#a2e8ad" stroke-width="12"/>
-<path id="imageArrow" d="M518 111V229M501 208L518 230L535 208" stroke="#ff9762" stroke-width="8" fill="none"/>
-<g id="rays" stroke="#ffdf72" fill="none" stroke-width="3"><path d="M66 99L320 90L518 229M66 99L320 170L518 229M66 99L320 250L518 229"/></g>
-<path id="gate" d="M320 54V84M320 286V256" stroke="#f4ede3" stroke-width="14"/>
+<path d="M518 62V278" stroke="#a2e8ad" stroke-width="12"/>
+<path id="imageArrow" d="M518 114V225M501 204L518 225L535 204" stroke="#ff9762" stroke-width="8" fill="none"/>
+<g id="rays" stroke="#ffdf72" fill="none" stroke-width="3"><path d="M66 99L320 90L518 225M66 99L320 170L518 225M66 99L320 250L518 225"/></g>
+<path id="gate" d="M320 54V90M320 286V250" stroke="#f4ede3" stroke-width="14"/>
 <g font-family="Vazirmatn" text-anchor="middle" fill="white" font-size="21"><text x="66" y="286">سوژه</text><text x="320" y="26">لنز</text><text x="530" y="26">حسگر</text></g></svg>
 <div><h3>دیافراگم رو تنظیم کن</h3><p>زمان شاتر ثابته. به فاصلهٔ دو تیغهٔ سفید و نور پیکان روی حسگر نگاه کن.</p>
 <div id="stops" hidden><button>f/2</button> <button>f/4</button> <button>f/8</button></div>
 <p id="light" role="status">هرچه عدد دیافراگم بزرگ‌تر باشه، دریچه کوچک‌تر می‌شه و نور کمتری به حسگر می‌رسه.</p></div></div>
 <details><summary><span aria-hidden="true" class="pic" style="background-position:0% 33.333333333333336%"></span>چرا پیکان روی حسگر وارونه‌ست؟</summary>در این مدل ساده، نور نوک پیکان بعد از گذشتن از لنز در پایین حسگر جمع می‌شه. نور پایین پیکان هم در بالای حسگر جمع می‌شه. برای اینکه مسیرها شلوغ نشن، فقط چند پرتو از نوک پیکان رو کشیدیم. دوربین عکس رو برای نمایش به جهت درست برمی‌گردونه.</details>
+</section>
+<section id="lab" class="firstShot">
+<div class="finder"><svg class="capture" viewBox="0 0 600 340" role="img" aria-label="دوچرخه‌سوار در حرکت کنار درخت‌های ثابت">
+<defs><filter id="trail" x="-50%" width="200%" color-interpolation-filters="sRGB"><feGaussianBlur id="blur" stdDeviation="8 0"/></filter></defs>
+<image href="park.webp" width="600" height="340"/>
+<ellipse cx="300" cy="288" rx="145" ry="12" fill="#6d351d" opacity=".28"/>
+<image href="rider.webp" x="157" y="12" width="286" height="286" filter="url(#trail)"/>
+<path d="M20 56V20H56M544 20H580V56M20 284V320H56M544 320H580V284" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+</svg><b id="shutterTag" dir="ltr">۱/۳۰</b></div>
+<div class="shootControls"><small>آزمایش حرکت　 ·　 زمان نورگیری</small>
+<h2><span aria-hidden="true" class="pic" style="background-position:66.6667% 33.3333%"></span>حرکت رو متوقف کن!</h2>
+<p>درخت‌ها واضح افتادن، اما دوچرخه‌سوار تاره. به نظرت اگه زمان شاتر رو کوتاه کنی چی می‌شه؟</p>
+<fieldset id="speed" hidden><legend>زمان شاتر به ثانیه</legend>
+<button data-n="0">۱/۳۰<span>طولانی</span></button>
+<button data-n="1">۱/۱۲۵<span>متوسط</span></button>
+<button data-n="2">۱/۱۰۰۰<span>کوتاه</span></button></fieldset>
+<p id="result" aria-live="polite">در ۱/۳۰ ثانیه تصویر دوچرخه روی حسگر بیشتر جابه‌جا می‌شه و رد بلندتری می‌ندازه. در ۱/۱۰۰۰ ثانیه ردش خیلی کوتاه‌تره.</p>
+<div class="shotActions"><button id="compare" hidden aria-pressed="false">مقایسه با عکس اول</button><a href="#exposure" class="cta">حرکت پرده‌ها ↓</a></div>
+</div>
+<details><summary><span aria-hidden="true" class="pic" style="background-position:0% 33.333333333333336%"></span>دقیق‌تر بررسی کنیم</summary>شاتر مدت نورگیری رو تعیین می‌کنه. دوربین ثابته و سرعت دوچرخه عوض نمی‌شه. هرچی زمان کوتاه‌تر باشه، تصویر دوچرخه روی حسگر کمتر جابه‌جا می‌شه. اینجا روشنایی عکس‌ها رو یکسان کردیم تا فقط تاری رو ببینی. در دوربین واقعی با دیافراگم و حساسیت ثابت و نور محیط یکسان، زمان کوتاه‌تر عکس رو تیره‌تر هم می‌کنه.</details></section>
+<section class="evidence" id="exposure">
+<h2><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="3" y="6" width="42" height="36" rx="6" fill="#326582"/><path fill="#fcb344" d="M7 17H41V28H7Z"/><path stroke="#bceff2" stroke-width="2" d="M8 12H40M8 33H40M8 37H40"/></svg>پشت شاتر چه خبره؟</h2>
+<p>رها می‌خواد از دوچرخه‌سواری برادرش عکس بگیره. اگه زمان شاتر خیلی کوتاه بشه، لازمه همهٔ حسگر یک‌جا نور ببینه؟ نوار زرد رو دنبال کن.</p>
+<div class="eGrid"><div><svg class="eScene" viewBox="0 0 400 235" role="img" aria-label="دو پرده از بالا به پایین می‌رن. نوار باز بین دو پرده نور رو به حسگر می‌رسونه. خط‌چین، یک ردیف حسگره." dir="ltr">
+<defs><pattern id="photoGrid" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="11" height="11" rx="2" fill="#ffcf66"/></pattern></defs>
+<rect x="19" y="32" width="194" height="148" rx="6" fill="#6990aa"/>
+<rect x="26" y="38" width="180" height="136" fill="url(#photoGrid)"/>
+<rect id="closing" x="26" y="38" width="180" height="51" fill="#375374"/>
+<rect id="opening" x="26" y="123" width="180" height="51" fill="#4d6985"/>
+<path stroke="white" stroke-width="2" stroke-dasharray="4 4" d="M14 106H219"/>
+<g fill="white" text-anchor="middle" font-size="14"><text x="116" y="22">حسگر از روبه‌رو</text><text x="116" y="204" id="rowState">ردیف میانی</text><text x="305" y="32">دریچهٔ لنز</text><text x="305" y="181">نور هر ردیف</text></g>
+<circle cx="305" cy="99" r="52" fill="#0b1c2b" stroke="#90b4c8" stroke-width="6"/><circle id="pupil" cx="305" cy="99" r="38" fill="#ffce69"/>
+<rect x="234" y="196" width="142" height="10" rx="4" fill="#567287"/><rect id="dose" x="234" y="196" width="4.26" height="10" rx="4" fill="#65e6d3"/>
+</svg>
+<div id="curtainTools" hidden><div class="eBar"><button id="curtainPlay">پخش آهسته</button><input id="curtainTime" type="range" dir="ltr" min="0" max="1000" value="500" aria-label="زمان حرکت پرده‌ها"><button id="curtainReset">از اول</button></div>
+<div class="eBar"><label>دریچه <select id="pupilChoice" dir="ltr"><option>f/2</option><option>f/4</option><option>f/8</option></select></label><label>ثانیه <select id="timeChoice" dir="ltr"><option>۱/۳۰</option><option>۱/۱۲۵</option><option>۱/۱۰۰۰</option></select></label></div></div></div>
+<div><p id="doseResult" role="status">با دریچهٔ ثابت، در یک‌هزارم ثانیه هر ردیف فقط ۳ درصد نور یک‌سی‌ام ثانیه رو می‌گیره. رد حرکت هم به همون نسبت کوتاه‌تره.</p>
+<p>پردهٔ اول راه نور رو باز می‌کنه و دومی با کمی تأخیر دنبالش میاد. در زمان‌های خیلی کوتاه، یک شکاف از روی حسگر می‌گذره. هر ردیف به نوبت نور می‌گیره.</p>
+<a href="#lab">نتیجه روی عکس ↑</a>　<a href="#inside" id="shutterModel" hidden>پرده‌ها در مدل سه‌بعدی ↑</a></div></div>
+<details><summary>چطور مقدار نور رو حساب کردیم؟</summary><p>برای این شاتر مکانیکی فرض کردیم هر پرده در ۴ میلی‌ثانیه از روی حسگر رد می‌شه. روشنایی محیط و فاصلهٔ کانونی رو ثابت گرفتیم. نور دریافتی با زمان نورگیری و مساحت دریچه متناسبه. از f/2 به f/4 قطر نصف و مساحت یک‌چهارم می‌شه. نوار آبی، کل نور یک ردیف بعد از پایان نورگیری رو با حالت اول مقایسه می‌کنه. عکس دوچرخه برای مقایسهٔ تاری، روشنایی یکسان داره.</p></details>
+<details><summary>اگر سوژه دو برابر تندتر حرکت کنه چی؟</summary><p>با همون کادر و حرکت جانبی، برای ثابت موندن طول رد، زمان نورگیری رو نصف کن. برای بچه‌ای که سر جاش ایستاده ولی بیرون از فاصلهٔ فوکوسه، کوتاه کردن زمان شاتر مشکل رو حل نمی‌کنه.</p></details>
 </section>
 <section id="studio"><small>۴ از ۵　 ·　 کارگاه رنگ</small><h2><span aria-hidden="true" class="pic" style="background-position:100% 33.333%"></span>این بار خودت عکاس باش</h2>
 <div class="experiment"><div><h3>چرا انار قرمزه؟</h3><p>به دونه‌های انار و شال فیروزه‌ای نگاه کن. اگه سهم قرمز رو از تصویر برداری، کدوم بیشتر عوض می‌شه؟</p>
@@ -85,25 +126,6 @@
 <div class="shotActions"><a class="more" href="#yalda">آزمایش دوباره ↑</a><a class="cta" id="myLeaf" href="index.html#tree" hidden>برگم رو ببین ←</a></div>
 </div></div>
 <div class="invite"><img src="guide.webp" alt=""><div><strong>حالا با هم امتحان کنیم!</strong><p>با یکی از اعضای خانواده نوبتی عکاس بشین. وقتی روی انار فوکوس کردین چه اتفاقی برای صورت‌ها افتاد؟</p></div><a href="index.html#duel" class="cta">مسابقهٔ دونفره</a><button data-suggest="yalda" hidden>تجربهٔ من</button></div></section>
-<section id="lab" class="firstShot">
-<div class="finder"><svg class="capture" viewBox="0 0 600 340" role="img" aria-label="دوچرخه‌سوار در حرکت کنار درخت‌های ثابت">
-<defs><filter id="trail" x="-50%" width="200%" color-interpolation-filters="sRGB"><feGaussianBlur id="blur" stdDeviation="8 0"/></filter></defs>
-<image href="park.webp" width="600" height="340"/>
-<ellipse cx="300" cy="288" rx="145" ry="12" fill="#6d351d" opacity=".28"/>
-<image href="rider.webp" x="157" y="12" width="286" height="286" filter="url(#trail)"/>
-<path d="M20 56V20H56M544 20H580V56M20 284V320H56M544 320H580V284" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
-</svg><b id="shutterTag" dir="ltr">۱/۳۰</b></div>
-<div class="shootControls"><small>آزمایش اختیاری　 ·　 حرکت</small>
-<h2><span aria-hidden="true" class="pic" style="background-position:66.6667% 33.3333%"></span>حرکت رو متوقف کن!</h2>
-<p>درخت‌ها واضح افتادن، اما دوچرخه‌سوار تاره. به نظرت اگه زمان شاتر رو کوتاه کنی چی می‌شه؟</p>
-<fieldset id="speed" hidden><legend>زمان شاتر به ثانیه</legend>
-<button data-n="0">۱/۳۰<span>طولانی</span></button>
-<button data-n="1">۱/۱۲۵<span>متوسط</span></button>
-<button data-n="2">۱/۱۰۰۰<span>کوتاه</span></button></fieldset>
-<p id="result" aria-live="polite">در ۱/۳۰ ثانیه تصویر دوچرخه روی حسگر بیشتر جابه‌جا می‌شه و رد بلندتری می‌ندازه. در ۱/۱۰۰۰ ثانیه ردش خیلی کوتاه‌تره.</p>
-<div class="shotActions"><button id="compare" hidden aria-pressed="false">مقایسه با عکس اول</button><a href="#quiz" class="cta">چالش آخر ←</a></div>
-</div>
-<details><summary><span aria-hidden="true" class="pic" style="background-position:0% 33.333333333333336%"></span>دقیق‌تر بررسی کنیم</summary>شاتر مدت نورگیری رو تعیین می‌کنه. دوربین ثابته و سرعت دوچرخه عوض نمی‌شه. هرچی زمان کوتاه‌تر باشه، تصویر دوچرخه روی حسگر کمتر جابه‌جا می‌شه. اینجا روشنایی عکس‌ها رو یکسان کردیم تا فقط تاری رو ببینی. در دوربین واقعی با دیافراگم و حساسیت ثابت و نور محیط یکسان، زمان کوتاه‌تر عکس رو تیره‌تر هم می‌کنه.</details></section>
 <section class="reader" id="sensor"><small>زیر ذره‌بین</small><h2><span aria-hidden="true" class="pic" style="background-position:100% 33.333333333333336%"></span>داخل یک حسگر CCD چه اتفاقی می‌افته؟</h2><details class="deeper"><summary><span aria-hidden="true" class="pic" style="background-position:100% 33.333333333333336%"></span>از بار الکتریکی تا رنگ عکس</summary>
 <p>فرض کن از یک پنجرهٔ روشن کنار دیوار تیره عکس می‌گیری. قبل از نورگیری، بار قبلی خانه‌های حسگر پاک می‌شه. در زمان نورگیری، بخشی از فوتون‌هایی که سیلیکون جذب می‌کنه، الکترون‌های قابل جمع‌آوری ایجاد می‌کنن. میدان الکتریکی این الکترون‌ها رو در ناحیه‌های کوچکی به اسم «چاه پتانسیل» نگه می‌داره. خانهٔ روبه‌روی پنجره معمولاً بار بیشتری جمع می‌کنه.</p>
 <h3>چطور بارها رو بدون قاطی شدن می‌خونیم؟</h3>
@@ -171,4 +193,4 @@
 <details><summary><span aria-hidden="true" class="pic" style="background-position:0% 33.333333333333336%"></span>چشم ما هم دیافراگم داره؟</summary>عنبیه، قسمت رنگی چشم، اندازهٔ مردمک رو تغییر می‌ده. توی نور زیاد مردمک کوچک‌تر می‌شه. این کار شبیه تنظیم دریچهٔ لنزه.</details></section>
 <section id="tree"><svg viewBox="0 0 260 195" aria-hidden="true"><ellipse cx="130" cy="181" rx="101" ry="10" fill="#badcb6"/><path d="M128 180Q144 99 118 46M134 143L77 90M133 120L184 68" stroke="#895037" stroke-linecap="round" stroke-width="15" fill="none"/><g fill="#229875"><path d="M96 109Q30 116 25 52Q92 45 96 109"/><path d="M156 94Q149 29 228 33Q219 102 156 94"/><path id="earned" d="M124 68Q60 46 100 1Q158 17 124 68"/></g></svg><h2>🌱 درخت دانایی من</h2><p id="progress">با حل چالش، برگ دوربین رو بگیر.</p><span id="save">پیشرفت فقط در همین مرورگر ذخیره می‌شه. با پاک کردن داده‌ها از بین می‌ره.</span></section>
 <div class="refs sources">منابع درس　<a href="https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-maximum-aperture">دیافراگم ↗</a>　<a href="https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-shutter-speed">راهنمای شاتر نیکون ↗</a></div></main>
-<script src="lesson.js"></script><script defer src="model.js"></script><link rel="stylesheet" href="icons.css"><script defer src="scenes.js"></script></html>
+<script src="lesson.js"></script><script src="exposure.js"></script><script defer src="model.js"></script><link rel="stylesheet" href="icons.css"><script defer src="scenes.js"></script></html>

@@ -1,3 +1,4 @@
+import {comparison} from './experiments.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {flight,wing} from './flight-pages.mjs'
 import {homepage,topics,shortLesson,question} from './catalog.mjs'
@@ -10,8 +11,8 @@ import {stage,verify} from './tools/export.mjs'
 
 const renderers={
  home:homepage,
- short:shortLesson,
- workshop:topic=>workshopPage(topic,question),
+ short:topic=>shortLesson(topic,comparison(topic.id)),
+ workshop:topic=>workshopPage(topic,question,comparison(topic.id)),
  flight,
  support:page=>({wing})[page.id](),
  article:topic=>{

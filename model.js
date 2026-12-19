@@ -1,6 +1,9 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-const view=document.querySelector('.viewer'), renderer=new T.WebGLRenderer({alpha:true,antialias:true})
+const surface=document.createElement('canvas')
+const context=surface.getContext('webgl2',{alpha:true,antialias:true})
+if(context){
+const view=document.querySelector('.viewer'), renderer=new T.WebGLRenderer({canvas:surface,context,alpha:true,antialias:true})
 const scene=new T.Scene(),camera=new T.OrthographicCamera(-4,4,4,-4,.1,80),body=new T.Group()
 camera.position.z=15
 scene.add(body);
@@ -49,11 +52,14 @@ ring(1.75,1.09,.16,.53,ink);ring(1.98,1.13,.13,.07,orange)
 for(let i=0;i<72;i++){const a=i*Math.PI/36;disc(1.09*Math.cos(a),1.09*Math.sin(a),1.73,.031,.39,0x47535c)}
 part('دیافراگم','تیغه‌های روی هم، اندازهٔ سوراخ وسط رو تغییر می‌دن. توی آزمایش نور می‌تونی اثرش رو ببینی.',0,0,2.95)
 ring(1.41,1.06,.17,.11,silver)
+const leaves=[]
 for(let i=0;i<9;i++){
  const shape=new T.Shape()
- shape.moveTo(.31,-.12);shape.lineTo(.9,-.3);shape.lineTo(.82,.43);shape.lineTo(.31,.14)
- const blade=mesh(new T.ExtrudeGeometry(shape,{depth:.012,bevelEnabled:false}),i%2?0x31404c:0x566974,0,0,1.37+i*.006)
+ shape.moveTo(.6,-.24);shape.lineTo(.92,-.36);shape.lineTo(.92,.36);shape.lineTo(.6,.24)
+ const blade=mesh(new T.ShapeGeometry(shape),i%2?0x31404c:0x566974,0,0,1.37+i*.002)
  blade.rotation.z=i*Math.PI*2/9
+ blade.material.side=T.DoubleSide
+ leaves.push(blade)
 }
 part('عدسی عقب','این گروه عدسی به تمرکز پرتوها روی حسگر کمک می‌کنه. فاصله‌ها در این مدل آموزشی بزرگ‌نمایی شدن.',0,0,1.65)
 ring(1.09,1.1,.38,.38,ink);ring(.93,1.13,.14,.07,silver);glass(1.12,.75,0x2ba6ae)
@@ -90,7 +96,7 @@ for(const sign of [-1,1]){
  box(0,sign*.77,.33,2,.16,.16,ink)
  screw(sign*1.03,.7,.43);screw(sign*1.03,-.7,.43)
 }
-for(let i=0;i<6;i++)box(0,-.58+i*.23,.32+i*.009,1.88,.225,.025,i%2?0x354854:0x506273,.01)
+const curtains=[box(0,0,.32,1.88,1.36,.025,0x354854,.005),box(0,0,.36,1.88,1.36,.025,0x506273,.005)]
 part('حسگر','میلیون‌ها نقطهٔ حساس به نور روی این تراشه قرار دارن. هر نقطه مقدار نور رسیده رو به سیگنال تبدیل می‌کنه.',0,0,-3.9)
 box(0,0,.06,2.13,1.6,.18,ink);box(0,0,.17,1.82,1.3,.07,gold)
 box(0,0,.22,1.71,1.19,.04,0x128299)
@@ -151,7 +157,26 @@ function draw(){
  renderer.render(scene,camera)
 }
 for(const g of parts)g.userData.radius=new T.Box3().setFromObject(g).getBoundingSphere(new T.Sphere()).radius
+const demo=document.createElement('div')
+demo.className='eBar'
+get('description').after(demo)
 function select(i){
+ demo.replaceChildren()
+ demo.hidden=i!==2&&i!==6
+ if(!demo.hidden){
+   const choice=get(i===2?'pupilChoice':'timeChoice')
+   for(const option of choice.options){
+     const button=document.createElement('button')
+     button.textContent=option.textContent+(i===6?' ثانیه':'')
+     button.dir=i===2?'ltr':'rtl'
+     button.onclick=()=>{
+       choice.selectedIndex=option.index
+       choice.dispatchEvent(new Event('change'))
+       if(i===6){get('curtainTime').value=0;get('curtainPlay').click()}
+     }
+     demo.append(button)
+   }
+ }
  selected=i;zoom=1;angle=i<0?(amount?-.98:-.48):i===10?Math.PI-.4:-.39;tilt=.24
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i+1))
  get('description').textContent=i<0?'برای دیدن جزئیات، یک قطعه رو از مدل یا فهرست انتخاب کن. این مدل ساده‌شده‌ست و اندازه‌ها دقیق نیستن.':parts[i].userData.info
@@ -212,3 +237,27 @@ canvas.onpointerup=e=>{
 }
 new ResizeObserver(()=>{renderer.setSize(view.clientWidth,view.clientHeight);draw()}).observe(view)
 
+
+let radiusBefore
+window.addEventListener('cameraExposure',({detail:{open,close,radius}})=>{
+ if(radiusBefore!==radius){
+  for(const blade of leaves){
+   const pos=blade.geometry.attributes.position
+   for(let j=0;j<pos.count;j++)if(pos.getX(j)<.8){
+    pos.setXY(j,.6*radius,Math.sign(pos.getY(j))*.24*radius)
+   }
+   pos.needsUpdate=true
+  }
+  radiusBefore=radius
+ }
+ curtains[0].scale.y=1-open
+ curtains[0].position.y=-.68*open
+ curtains[1].scale.y=close
+ curtains[1].position.y=.68*(1-close)
+ curtains.forEach(c=>c.visible=c.scale.y>.00001)
+ draw()
+})
+get('shutterModel').hidden=false
+get('shutterModel').onclick=()=>{select(6);demo.children[get('timeChoice').selectedIndex].click()}
+window.dispatchEvent(new Event('cameraReady'))
+}

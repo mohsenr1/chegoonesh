@@ -15,7 +15,10 @@
      get('cycleNote').textContent=notes[phase].textContent
      slider.setAttribute('aria-valuetext',steps[phase].textContent)
    }
+   const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:1})
+   const measure=get('measurement')
    if(lab.dataset.cycle==='diesel'){
+     measure.textContent='میل‌لنگ '+fa(value*1.8)+' درجه از ۷۲۰ درجه • '+['ورود هوا','فشرده شدن هوا','انبساط گاز داغ','خروج گاز'][phase]
      const angle=value*Math.PI/100
      const pinX=240+39*Math.sin(angle),pinY=224-39*Math.cos(angle)
      const piston=pinY-Math.sqrt(100**2-(pinX-240)**2)-13
@@ -28,12 +31,15 @@
      move('outlet','translate(0 '+(phase===3?12*Math.sin(part*Math.PI):0)+')')
      get('fuel').setAttribute('opacity',value>=192&&value<=218?1:0)
    }else if(lab.dataset.cycle==='fridge'){
+     measure.textContent=['جذب گرما • تبخیر در فشار کم','ورود کار • افزایش فشار بخار','دفع گرما • تبدیل بخار به مایع','افت فشار • مخلوط مایع و بخار'][phase]
      const path=get('pipe'+phase)
      const point=path.getPointAtLength(part*path.getTotalLength())
      get('packet').setAttribute('cx',point.x)
      get('packet').setAttribute('cy',point.y)
    }else{
      const ticks=phase+Math.min(1,part*4)
+     measure.textContent=fa(Math.floor(ticks))+' گام کامل • '+(part<.25?'رها شدن چرخ':'قفل تا ضربهٔ بعد')
+     move('fork','rotate('+13*Math.cos(Math.PI*ticks)+' 217 123)')
      move('wheel','translate(154 123) rotate('+ticks*30+')')
      move('balanceWheel','translate(263 107) rotate('+Math.sin(value*Math.PI/100)*65+')')
      move('hand','rotate('+ticks*12+' 390 124)')

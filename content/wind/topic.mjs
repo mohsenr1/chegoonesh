@@ -5,7 +5,7 @@ export default {
  control:'شدت باد',states:['بدون باد','نسیم','باد یکنواخت'],out:['محور ایستاده و مولد برق نمی‌سازه.','پره‌ها به‌آرامی می‌چرخن و چراغ کم‌نوره.','در این مدل، با چرخش سریع‌تر پره‌ها چراغ روشن‌تر می‌شه.'],
  note:'اینجا یک توربین کوچک رو به چراغ وصل کردیم. توربین‌های واقعی برای محافظت از خودشون در باد خیلی شدید ممکنه متوقف بشن.',
  quiz:'اگر محور از مولد جدا بشه ولی پره‌ها بچرخن، چراغ چی می‌شه؟',options:['روشن‌تر می‌شه','خاموش می‌شه'],answer:1,why:'برای تولید برق باید چرخش به مولد برسه.',
- visual:'<path d="M225 245L232 126H244L252 245" fill="#d0dfed"/><g id="rotor" transform="translate(238 118)">'+[0,120,240].map(a=>'<path d="M0 0Q-25 -50 0 -105Q9 -96 7 -12Z" fill="#e1edff" transform="rotate('+a+')"/>').join('')+'<circle r="15" fill="#ff8648"/></g><path d="M250 237H405V154" stroke="#88acbd" stroke-width="4" fill="none"/><circle id="lamp" cx="405" cy="128" r="26" fill="#ffcc5e"/>',
+ visual:'<path d="M225 245L232 126H244L252 245" fill="#d0dfed"/><path d="M238 118V250H405V154M405 102V6H353V237H246V118" stroke="#88acbd" stroke-width="4" fill="none"/><g id="rotor" transform="translate(238 118)">'+[0,120,240].map(a=>'<path d="M0 0Q-25 -50 0 -105Q9 -96 7 -12Z" fill="#e1edff" transform="rotate('+a+')"/>').join('')+'<circle r="15" fill="#ff8648"/></g><circle id="lamp" cx="405" cy="128" r="26" fill="#ffcc5e"/>',
  reference:['وزارت انرژی آمریکا، سازوکار توربین بادی','https://www.energy.gov/cmei/systems/how-do-wind-turbines-work'],
  together:'یکی از شما باد، یکی پره و یکی مولد باشه. اگر باد قطع بشه، چه کسی اول تغییر رو حس می‌کنه؟ توی مدل هم امتحان کنین.'
 }

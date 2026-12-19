@@ -100,14 +100,14 @@ export function homepage({index=0}={},collection=topics){
  <script src="club.js"></script><script src="discover.js"></script></html>`
 }
 
-export function shortLesson(t){
+export function shortLesson(t,study=''){
  return `<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t.title} | چگونش</title><meta name="description" content="${t.lead}"><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="discover.css"><link rel="stylesheet" href="icons.css"><header></header>
- <main class="mini"><a href="index.html#explore">دانشنامه</a>　 /　${t.cat}
+ <link rel="stylesheet" href="experiments.css"><main class="mini"><a href="index.html#explore">دانشنامه</a>　 /　${t.cat}
  <h1>${t.title}</h1>
  <div class="experimentIntro">${picture(t)}<p>${t.lead}</p></div>
  <section id="experiment" data-machine="${t.id}"><h2>${t.control}</h2>
  <svg viewBox="0 0 480 270" role="img" aria-label="${t.control}، ${t.name}">${t.visual}</svg>
  <div hidden class="controls">${t.states.map((v,i)=>'<button data-out="'+t.out[i]+'">'+v+'</button>').join(' ')}</div><p role="status"></p><p>${t.note}</p>
- <noscript>${t.out.join(' • ')}</noscript></section><details id="together"><summary><img class="workIcon" src="household.webp" alt="">با خانواده امتحان کن</summary><p>${t.together}</p></details>${question(t)}
+ <noscript>${t.out.join(' • ')}</noscript></section>${study}<details id="together"><summary><img class="workIcon" src="household.webp" alt="">با خانواده امتحان کن</summary><p>${t.together}</p></details>${question(t)}
  <p class="refs">منبع　<a href="${t.reference[1]}">${t.reference[0]} ↗</a></p><a href="index.html#explore">کشف موضوع بعدی ←</a></main></html>`
 }

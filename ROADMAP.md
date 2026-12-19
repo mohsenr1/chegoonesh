@@ -10,6 +10,8 @@
 
 Exit when the team can explain the product promise, public/private boundary and definition of a successful lesson.
 
+[Nine lesson revisions](docs/lesson-redesign.md) are local prototypes. Learner comprehension and final publication review remain open.
+
 ## 1 · Editorial and visual prototype
 
 - [ ] Choose contemporary interests through a small, guardian-supported discovery study. Include children with different reading levels and device access. Use anonymous notes.

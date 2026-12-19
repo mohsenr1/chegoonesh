@@ -16,14 +16,14 @@ export default {
  hint:'مرحلهٔ تراکم رو ببین. چی هوای سیلندر رو داغ می‌کنه؟',why:'در این موتور، سوخت با گرمای هوای فشرده مشتعل می‌شه. برای شروع سوختن به جرقهٔ شمع نیاز نداره.',
  next:'fridge',link:'توی یخچال هم گاز فشرده می‌شه. پس چرا داخلش سرده؟',
  diagram:`<path d="M155 49H325V176H155Z" fill="#213c5b" stroke="#b0c2d7" stroke-width="9"/>
- <rect id="airMix" x="160" y="54" width="160" height="50" fill="#58c5ed"/>
+ <rect id="airMix" x="160" y="54" width="160" height="64.92" fill="#58c5ed"/>
  <path d="M87 26H194V50M286 50V26H393" fill="none" stroke="#73cfee" stroke-width="17"/>
  <path d="M286 50V26H393" stroke="#ff9365" stroke-width="17" fill="none"/>
  <g stroke="white" stroke-width="6"><path id="inlet" d="M194 9V51m-17 0h34"/><path id="outlet" d="M286 9V51m-17 0h34"/></g>
  <path d="M234 20H246V58H234Z" fill="#ffb048"/><path id="fuel" d="M240 56l-17 15h34Z" fill="#ffe762" opacity="0"/>
  <circle cx="240" cy="224" r="41" fill="#253b55" stroke="#59748f" stroke-width="4"/>
  <path id="crank" stroke="#fca54a" stroke-width="14" stroke-linecap="round" d="M240 224H279"/>
- <path id="rod" stroke="#cdddeb" stroke-width="12" stroke-linecap="round" d="M240 118L279 224"/>
- <g id="piston" transform="translate(0 105)"><rect x="160" width="160" height="26" rx="4" fill="#e8edf5"/><path d="M161 8H319M161 15H319" stroke="#8697ab" stroke-width="3"/><circle cx="240" cy="13" r="7" fill="#36526a"/></g>
+ <path id="rod" stroke="#cdddeb" stroke-width="12" stroke-linecap="round" d="M240 131.92L279 224"/>
+ <g id="piston" transform="translate(0 118.92)"><rect x="160" width="160" height="26" rx="4" fill="#e8edf5"/><path d="M161 8H319M161 15H319" stroke="#8697ab" stroke-width="3"/><circle cx="240" cy="13" r="7" fill="#36526a"/></g>
  <text x="85" y="58">ورود هوا</text><text x="393" y="58">خروج گاز</text><text x="336" y="234">میل‌لنگ</text><text x="92" y="133">پیستون</text>`
 }

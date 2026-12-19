@@ -15,7 +15,7 @@ export default {
  options:['می‌ایسته','سریع‌تر می‌چرخه'],answer:0,hint:'مسیر انرژی رو از فنر تا عقربه دنبال کن.',why:'انرژی در فنر هست، اما تا چرخ‌ها حرکت نکنن، عقربه هم جلو نمی‌ره.',
  next:'gear',link:'چرا دو چرخ با اندازه‌های متفاوت با یک سرعت نمی‌چرخن؟',
  diagram:`<path d="M57 90a28 28 0 1 1 -25 33a22 22 0 1 1 21 21a15 15 0 1 1 14 -15a9 9 0 1 1 -9 -9" fill="none" stroke="#cddae6" stroke-width="5"/>
- <path d="M146 51H162L154 62Z" fill="#fff"/><circle cx="217" cy="123" r="6" fill="none" stroke="white" stroke-width="2"/>
+ <path d="M146 51H162L154 62Z" fill="#fff"/><path id="fork" d="M197 105L217 123L197 141M217 123L237 110" stroke="#ffd076" stroke-width="6" fill="none"/><circle cx="217" cy="123" r="6" fill="none" stroke="white" stroke-width="2"/>
  <g id="wheel" transform="translate(154 123)">${Array.from({length:12},(_,index)=>'<rect x="-6" y="-56" width="12" height="20" rx="3" fill="#ffad3d" transform="rotate('+index*30+')"/>').join('')}
  <circle r="40" stroke="#ffad3d" stroke-width="11" fill="none"/><path d="M-40 0H40M0 -40V40" stroke="#ffad3d" stroke-width="8"/><circle cy="-40" r="6" fill="white"/></g>
  <g id="balanceWheel" transform="translate(263 107)"><circle r="37" stroke="#60dfce" fill="none" stroke-width="6"/><path d="M0 -37V37" stroke="#60dfce" stroke-width="6"/><circle cy="-36" r="6" fill="white"/></g>

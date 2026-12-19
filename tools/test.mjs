@@ -23,7 +23,7 @@ try{
   for(let attempt=0;attempt<40&&!await online();attempt++)await delay(250)
   if(!await online())throw Error('Preview unavailable or stale')
  }
- for(const test of ['check','inspect','verify-home','verify-flight','verify-scenes','verify-lessons','verify-contributions','verify-admin','verify-theme','verify-workshops','verify-account','verify-search']){
+ for(const test of ['check','inspect','verify-home','verify-flight','verify-scenes','verify-lessons','verify-redesign','verify-contributions','verify-admin','verify-theme','verify-workshops','verify-account','verify-search']){
   console.log(test)
   await run(test)
  }

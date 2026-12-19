@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chegoonesh Lessons"
+  short_description: "Build and review Persian interactive science lessons"
+  default_prompt: "Use $chegoonesh-lesson to create or improve a Persian interactive lesson in Chegoonesh."

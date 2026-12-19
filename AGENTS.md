@@ -1,6 +1,8 @@
 # Working on چگونش
 
-Apply throughout this repository. Read [README](README.md), [decisions](docs/decisions.md) and [roadmap](ROADMAP.md) before choosing work. Inspect actual files and local changes. Preserve unrelated work. The homepage, tree and short lessons come from catalog.mjs. Edit site/camera.html, site/lens.html and model.js for long lessons. Keep topic IDs stable for progress and add routes in catalog.mjs. Run node verify-home.mjs against the live preview. Read docs/camera.md. Follow the scope of future requests, including explicit requests to implement a lesson.
+For article planning, writing, implementation, redesign and simulation review, use the repository skill [chegoonesh-lesson](.agents/skills/chegoonesh-lesson/SKILL.md). Follow the requested scope. Use the current registry workflow in [architecture](docs/architecture.md#lesson-registry) for paths that changed during migration.
+
+Apply throughout this repository. Read [README](README.md), [decisions](docs/decisions.md) and [roadmap](ROADMAP.md) before choosing work. Inspect actual files and local changes. Preserve unrelated work. Use content/<id>/topic.mjs and knowledge/registry.mjs for topic registration. Edit content/camera/article.html and content/lens/article.html for those long articles. Inspect the matching renderer and browser code for each topic. Keep topic IDs stable for progress. Run node verify-home.mjs against the live preview. Read docs/camera.md. Follow the scope of future requests, including explicit requests to implement a lesson.
 
 ## Principles
 
