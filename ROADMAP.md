@@ -10,7 +10,7 @@
 
 Exit when the team can explain the product promise, public/private boundary and definition of a successful lesson.
 
-[Nine lesson revisions](docs/lesson-redesign.md) are local prototypes. Lens now includes illustrated manufacturing steps and an illustrated transfer challenge. Learner comprehension and final publication review remain open.
+[Nine lesson revisions](docs/lesson-redesign.md) are local prototypes. Lens now includes illustrated manufacturing steps and an illustrated transfer challenge. [Other lessons and the Wing workshop](docs/lesson-redesign.md#coverage-beyond-lens) have static teaching diagrams and automated coverage checks. Learner comprehension and final publication review remain open.
 
 ## 1 · Editorial and visual prototype
 

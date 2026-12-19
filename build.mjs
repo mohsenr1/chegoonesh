@@ -1,3 +1,4 @@
+import {illustrateShort,illustrateFlight,illustrateCamera} from './components/lesson-art.mjs'
 import {comparison} from './experiments.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {flight,wing} from './flight-pages.mjs'
@@ -11,12 +12,13 @@ import {stage,verify} from './tools/export.mjs'
 
 const renderers={
  home:homepage,
- short:topic=>shortLesson(topic,comparison(topic.id)),
- workshop:topic=>workshopPage(topic,question,comparison(topic.id)),
- flight,
+ short:topic=>illustrateShort(topic.id,shortLesson(topic,comparison(topic.id))),
+ workshop:topic=>illustrateShort(topic.id,workshopPage(topic,question,comparison(topic.id))),
+ flight:()=>illustrateFlight(flight()),
  support:page=>({wing})[page.id](),
  article:topic=>{
   const html=readFileSync('content/'+topic.id+'/article.html','utf8')
+  if(topic.id==='camera')return illustrateCamera(html)
   return topic.challenge?html.replace('</main>',question(topic.challenge)+'</main>'):html
  }
 }
@@ -30,7 +32,7 @@ await stage(async directory=>{
  for(const [id,page] of pages){
   const file=id+'.html'
   const source=renderers[page.kind]({...page,id})
-  const html=optimize(frame(source,file),file)
+  const html=optimize(frame(source,file),file).replace('<main ',page.kind==='home'?'<main ':'<link rel="stylesheet" href="lesson-art.css"><main ')
   const scripts=['topic-ids','account','growth','contribute']
   if(page.kind==='home')scripts.push('garden')
   const shared='<link rel="stylesheet" href="contribute.css">'+scripts.map(name=>'<script defer src="'+name+'.js"></script>').join('')

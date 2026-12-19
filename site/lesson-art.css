@@ -1,0 +1,9 @@
+main .lessonArt{display:block;float:none;clear:both;width:100%;max-width:440px;margin:14px auto 18px;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:var(--surface);text-align:start}
+main .lessonArt svg{display:block;width:100%;height:auto;max-width:none;background:radial-gradient(ellipse at 60% 20%,#284b61,#102437);font-family:Vazirmatn,sans-serif}
+main .lessonArt figcaption{padding:9px 12px;color:var(--ink);font-size:15px;line-height:1.85}
+main .lessonArt[hidden]{display:none}
+main .catalog .lessonArt{grid-column:1/-1}
+main .lessonArt+button{font:inherit;border:1px solid var(--line);border-radius:6px;padding:7px 12px;background:var(--surface);color:var(--accent);cursor:pointer}
+
+
+@media(max-width:600px){main.reader #tree>svg,main #tree>svg{width:125px;max-width:100%;display:block;float:none;margin:0 auto 12px}}

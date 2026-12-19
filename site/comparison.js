@@ -1,7 +1,7 @@
 (()=>{
  const root=document.querySelector('[data-study]')
  const select=root.querySelector('[data-select]'),bar=root.querySelector('[data-time]')
- const buttons=[...select.children],figures=[...root.querySelectorAll('figure')]
+ const buttons=[...select.children],figures=[...root.querySelectorAll('figure:not(.lessonArt)')]
  const [play,slider,reset]=bar.children,report=root.querySelector('output')
  const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:2})
  const id=root.dataset.study

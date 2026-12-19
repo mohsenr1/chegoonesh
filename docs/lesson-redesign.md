@@ -27,3 +27,24 @@ Open review includes comprehension with children, technical review of the schema
 Nika and her sister follow a point of light from glass to a photograph. Predict what a bubble, rough surface, reflection or alignment error changes. Compare a clear center and blurry corner before blaming the glass. Use the existing Lens references on glassmaking, polishing, coatings and contrast. The inline SVG cutaways are original schematics. Ray widths, surface grooves, layer thicknesses and test patterns illustrate differences without calibrated measurements. Test every expanded subheading and challenge as well as the section previews.
 
 The final Lens challenge illustration is in content/lens/topic.mjs. The question component accepts optional trusted article markup for the visual. Keep this field restricted to reviewed repository content. The article explains rays, focus, reflection, curvature and contrast in context and links to Camera for the sensor and diaphragm. No new routes or progress IDs. Test coverage includes 31 diagrams plus the existing optical bench and factory scene.
+
+### Coverage beyond Lens
+
+Scope includes the Wing workshop, Flight, Camera and all seven shorter lessons. The earlier review missed whole groups of text-only boxes. The main risks were confusing a navigation cue with an explanation, accepting a nearby 3D model as coverage for multiple parts and missing the quiz generated during the build.
+
+All 129 new figure placements are original inline SVG in [the teaching diagrams](../components/lesson-art.mjs). Some reuse a view of the same object. The exported diagrams are schematic, including sizes, angles, load arrows, packet counts, heat and air particles. Retain the technical sources in the articles and the [flight review](flight-review/README.md). These are teaching aids based on the existing mechanisms, without a new real-world performance claim.
+
+| Page | Figures | Observation for the learner |
+| --- | ---: | --- |
+| Wing | 7 | Identify both spars, then the ribs and skins. Compare pressure near the table edge with pressure far from it. |
+| Flight | 48 | Trace forces, weather signals, engine and control movement, then match the aircraft part with a close-up of its job. |
+| Camera | 34 | Follow light to the sensor and a signal through the electronics. Compare blur, aperture and color. |
+| Diesel, refrigerator and watch | 9 each | Follow four individual states before trying the family activity and transfer challenge. |
+| Gears, train and wind | 3 each | Compare rotations, distances and the effect of disconnecting the shaft. |
+| Flashlight | 4 | Trace the circuit. Distinguish voltage across the battery from current around the complete loop. |
+
+Reader links connect Camera to Lens for glass, Camera to Flashlight for voltage and turboprop to Gears for speed reduction. Inline definitions also cover charge, pixel, focus, shaft, generator, compressor, lift, drag and wing root. Keep the existing discovery and mastery IDs.
+
+The Wing model had its sheet offsets reversed. During assembly the sheets passed through each other. The skin and ribs now share the same curved profile. Check the sequence at 41%, 43%, 48%, 53%, 58%, 71% and 100%. The root stays at the left, while the upper and lower skins approach the correct sides and the tip bends upward under the schematic load. The wing remains a simplified cutaway with exaggerated movement.
+
+Run `node verify-art.mjs` against the live preview. The check opens nested sections, measures diagrams in the actual page, verifies all five stage buttons and checks narrow and desktop layouts with and without scripts. Lens has its own check in verify-lessons.mjs. Human review still needs to judge whether each illustration teaches the intended idea and whether children understand the terms.

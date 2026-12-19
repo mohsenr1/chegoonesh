@@ -168,32 +168,39 @@ function workshop(root){
 function wingWorkshop(root){
  root.rotation.set(.45,-.23,-.04)
  const layers=Array.from({length:4},()=>group(root))
+ // Skin and ribs share a profile from the rounded nose to the trailing edge.
+ const profile=(u,sign)=>.04*Math.sin(pi*u)+sign*.50*Math.sqrt(u)*(1-u**1.5)
  const stations=18
  const sections=[]
  for(let i=0;i<stations;i++){
-  const x=(i/(stations-1)-.5)*7.5
+  const x=(i/(stations-1)-.5)*7.1
   const p=group(root,x,0,0)
   sections.push(p)
-  for(const z of [-.61,.43])box(p,0x8ca8ba,0,0,z,.46,.39,.09)
+  for(const z of [-.61,.43])box(p,gold,0,.03,z,.42,z<0?.35:.30,.09)
  }
  const ribs=[]
  for(let i=0;i<9;i++){
    const s=new T.Shape()
-   s.moveTo(-1.28,0);s.bezierCurveTo(-1.17,.5,.5,.25,1.42,.02);s.bezierCurveTo(.26,-.12,-1.15,-.34,-1.28,0)
+   s.moveTo(-1.35,0)
+   for(const sign of [1,-1])for(let j=0;j<=48;j++){
+    const u=sign>0?j/48:1-j/48
+    s.lineTo(2.7*u-1.35,.91*profile(u,sign))
+   }
+   s.closePath()
    for(const [x,r] of [[-.88,.09],[-.3,.14],[.12,.1],[.68,.06]]){
     const hole=new T.Path();hole.absarc(x,.03,r,0,2*pi,true);s.holes.push(hole)
    }
-   const rib=obj(layers[0],new T.ExtrudeGeometry(s,{depth:.085,bevelEnabled:false}),gold,-3.52+i*.87,0,0)
-   rib.rotation.y=-pi/2;ribs.push(rib)
+   const rib=obj(layers[0],new T.ExtrudeGeometry(s,{depth:.085,bevelEnabled:false}),0xeaf7ff,-3.52+i*.87,0,0)
+   rib.rotation.set(0,-pi/2,0,'ZYX');ribs.push(rib)
  }
  const panels=[]
- for(const sign of [-1,1]){
-   const g=new T.PlaneGeometry(7.58,2.7,34,24)
+ for(const sign of [1,-1]){
+   const g=new T.PlaneGeometry(7.58,2.7,34,48)
    g.rotateX(-pi/2)
    const pos=g.attributes.position
    for(let j=0;j<pos.count;j++){
      const z=pos.getZ(j)
-     pos.setY(j,sign*(.08+.22*Math.sqrt(Math.max(0,1-(z/1.36)**2)))*(1-.24*z)+.035)
+     pos.setY(j,profile(clamp((z+1.35)/2.7),sign))
    }
    g.computeVertexNormals()
    const sheet=obj(layers[1],g,0x7ec5df,0,0,0)
@@ -213,10 +220,10 @@ function wingWorkshop(root){
   const bend=clamp((t-.8)*5)
   const deflect=x=>bend*((x+3.8)/7.6)**2*.97
   sections.forEach(p=>{p.position.y=deflect(p.position.x);p.rotation.z=bend*(p.position.x+3.8)*.033})
-  ribs.forEach((r,i)=>{r.visible=t>=.15;r.position.y=(1-clamp((t-.15)*5-i*.035))*1.6+deflect(r.position.x)})
+  ribs.forEach((r,i)=>{r.visible=t>=.15;r.rotation.z=bend*(r.position.x+3.8)*.033;r.position.y=(1-clamp((t-.15)*5-i*.035))*1.6+deflect(r.position.x)})
   panels.forEach((p,i)=>{
     p.visible=t>=.43
-    p.position.y=(i?-1:1)*1.13*(1-clamp((t-.43)/.16))
+    p.position.y=(i?-1:1)*1.13*(1-clamp((t-.43)/.15))
     const a=p.geometry.attributes.position
     if(!p.userData.base)p.userData.base=a.array.slice()
     for(let j=0;j<a.count;j++)a.setY(j,p.userData.base[3*j+1]+deflect(a.getX(j)))
@@ -359,10 +366,10 @@ const scripts={
  ['مقایسه',1,'حالا حرکت شهپرها رو در هواپیمای بالای صفحه ببین. وظیفه شبیهه ولی بخش کوچک‌تری حرکت می‌کنه.']]],
  wingShop:[wingWorkshop,[
  ['تیرها',0,'دو تیر طولی، از ریشه تا نوک بال کشیده می‌شن.'],
- ['دنده‌ها',.41,'دنده‌ها فاصلهٔ تیرها و شکل مقطع رو حفظ می‌کنن.'],
+ ['دنده‌ها',.41,'دنده‌های سفید بین دو تیر زرد قرار می‌گیرن. از بغل نگاه کن تا گردی جلوی هر دنده رو ببینی.'],
  ['پوسته',.58,'پوستهٔ بالا و پایین به تیرها و دنده‌ها متصل می‌شه.'],
  ['لولاها',.71,'فلپ زرد و شهپر نارنجی رو روی لبهٔ عقب ببین.'],
- ['آزمون بار',1,'فلش‌ها بار رو به بالا نشون می‌دن. برای دیده شدن خمش، تغییر شکل رو بزرگ کردیم.']]],
+ ['آزمون بار',1,'فلش‌ها نیروی رو به بالا رو نشون می‌دن. برای اینکه خم شدن بال رو راحت ببینی، اون رو بیشتر از اندازهٔ واقعی نشون دادیم.']]],
  sensor:[chip,[
  ['نور',0,'نقطه‌های زرد نورن. خانه‌های حسگر با گرفتن نور، بار الکتریکی جمع می‌کنن.'],
  ['بار',.19,'گوی‌های آبی بسته‌های بار رو نشون می‌دن. تعداد بیشتر یعنی نور بیشتر.'],
@@ -452,6 +459,14 @@ function init(node){
  Object.assign(camera,{left:-half*w/h,right:half*w/h,top:half,bottom:-half});camera.updateProjectionMatrix();paint()
  }
  node.querySelector('h2').after(panel)
+ node.querySelectorAll('[data-wing-stage]').forEach(button=>{
+  button.hidden=false
+  button.onclick=()=>{
+   jump(+button.dataset.wingStage)
+   panel.scrollIntoView({block:'center'})
+   q('.strip').children[+button.dataset.wingStage].focus({preventScroll:true})
+  }
+ })
  resize()
  new ResizeObserver(resize).observe(screen)
  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(panel)
