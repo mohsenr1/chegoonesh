@@ -21,3 +21,9 @@ Run `npm test` with Edge. With preview running, `node verify-redesign.mjs` exerc
 - The new inline art lives in content/camera/article.html, content/lens/article.html and experiments.mjs. The comparisons link gear and watch to each other, train to gear, wind and light to each other, and diesel and refrigerator to each other. The model labels and expandable explanations introduce the terms in context. No new progress keys or external assets.
 
 Open review includes comprehension with children, technical review of the schematic mechanisms, and final editorial and rights checks. No independent learner results are claimed.
+
+### Lens visual pass
+
+Nika and her sister follow a point of light from glass to a photograph. Predict what a bubble, rough surface, reflection or alignment error changes. Compare a clear center and blurry corner before blaming the glass. Use the existing Lens references on glassmaking, polishing, coatings and contrast. The inline SVG cutaways are original schematics. Ray widths, surface grooves, layer thicknesses and test patterns illustrate differences without calibrated measurements. Test every expanded subheading and challenge as well as the section previews.
+
+The final Lens challenge illustration is in content/lens/topic.mjs. The question component accepts optional trusted article markup for the visual. Keep this field restricted to reviewed repository content. The article explains rays, focus, reflection, curvature and contrast in context and links to Camera for the sensor and diaphragm. No new routes or progress IDs. Test coverage includes 31 diagrams plus the existing optical bench and factory scene.

@@ -1,0 +1,17 @@
+.reader .lensPlate{margin:14px auto 22px;max-width:560px;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--surface)}
+.lensPlate svg{display:block;width:100%;background:radial-gradient(ellipse at 60% 20%,#284b61,#102437);font-family:Vazirmatn,sans-serif}
+.lensPlate figcaption{padding:10px 15px;font-size:1rem;line-height:1.9}
+.lensPlate .eBar{margin:12px 6px 0}
+.lensPlate .clear,.lensPlate.second .change{display:none}
+.lensPlate.second .clear{display:inline}
+.lensPlate.second .slide{transform:translateX(65px)}
+.lensPlate .slide{transition:transform .65s ease}
+.reader details .lensPlate{max-width:480px}
+.reader details>p,.reader .timeline p{max-width:66ch;margin-inline:auto}
+.reader .lensPlate+details{padding-top:0}
+.reader [data-plate=kiln]{max-width:420px}
+.reader a:not(.cta,.chapters a){text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.lensPlate .slide{transition:none}}
+@media(max-width:480px){.reader .timeline{padding-right:10px}.reader .timeline h3:before{right:-16px}.lensPlate figcaption{padding:9px 11px}.lensPlate .eBar button{font-size:13px}}
+.reader .lensCue{display:inline-block;width:104px;vertical-align:middle;background:#102437;margin-inline-end:10px;border-radius:5px}
+.lensCue text{display:none}

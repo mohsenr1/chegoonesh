@@ -88,3 +88,7 @@ Local demonstration only. Use fictional submissions in tests. Before collecting 
 ### Comparing mechanisms
 
 Ask for a prediction before revealing the comparison. Change one input, keep the others visible and explain what the measurement represents. Render both outcomes in static HTML. In the enhanced version, inspect intermediate motion and endpoints. For example, at the same initial speed doubling constant deceleration halves braking distance. Check both endpoints in verify-redesign.mjs and compare the carriage nose with its distance marker. See [the local review](lesson-redesign.md).
+
+### Visual coverage inside a lesson
+
+Audit the built page with each panel closed and open. Give each section, nested experiment, process step and generated quiz a teaching visual at the point of use. Keep the heading icon too. Introduce a new word with something the child can point to, explain it immediately in Persian and optionally link to a working section for depth. Lens shows a sensor in the ray diagram and links to the Camera sensor. Run `node verify-lessons.mjs` for the Lens example, including the challenge generated outside the article source. Inspect the images for meaning after testing coverage.

@@ -1,7 +1,56 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
+async function verifyLensArt(page,interactive){
+ const sections=page.locator('main.reader > section')
+ assert.equal(await sections.count(),8)
+ for(const section of await sections.all()){
+  assert(await section.locator(':scope > .lensPlate svg,:scope > .optic svg').first().isVisible(),await section.getAttribute('id'))
+ }
+ if(interactive){
+  const controls=page.locator('.lensPlate .eBar')
+  assert.equal(await controls.count(),5)
+  for(const bar of await controls.all()){
+   const plate=bar.locator('..')
+   const caption=plate.locator('figcaption')
+   const before=await caption.innerText()
+   await bar.locator('button').last().click()
+   assert.notEqual(await caption.innerText(),before)
+   assert(await plate.locator('.clear,.slide').evaluate(node=>{
+    // A horizontal SVG ray has a zero-height geometric bounding box.
+    return getComputedStyle(node).display!=='none'&&node.getBBox().width>0
+   }))
+   await bar.locator('button').first().click()
+   assert.equal(await caption.innerText(),before)
+  }
+ }
+ const problems=await page.evaluate(()=>{
+  const root=document.querySelector('main.reader')
+  const failures=[]
+  for(const el of root.querySelectorAll('details'))el.open=true
+  for(const el of root.querySelectorAll('details,h3')){
+   const figure=el.matches('details')?el.querySelector(':scope > .lensPlate,:scope > .timeline > .lensPlate'):el.nextElementSibling
+   if(!figure?.matches('.lensPlate'))failures.push(el.innerText.slice(0,40))
+  }
+  const seen=new Set()
+  for(const el of root.querySelectorAll('.lensPlate')){
+   const svg=el.querySelector('svg')
+   const rect=svg.getBoundingClientRect()
+   if(rect.width<210||rect.height<80||!svg.getAttribute('aria-label')||!el.querySelector('figcaption')?.innerText||seen.has(svg.innerHTML))failures.push(el.dataset.plate)
+   seen.add(svg.innerHTML)
+  }
+  if(seen.size<31||document.documentElement.scrollWidth>innerWidth)failures.push('coverage or overflow')
+  return failures
+ })
+ assert.deepEqual(problems,[])
+}
 const browser=await chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader']})
 try{
+for(const width of [320,1280]){
+ const page=await browser.newPage({viewport:{width,height:800},javaScriptEnabled:false})
+ await page.goto('http://127.0.0.1:4173/lens.html')
+ await verifyLensArt(page,false)
+ await page.close()
+}
 for(const width of [375,1280]){
  const page=await browser.newPage({viewport:{width,height:855}})
  const errors=[]
@@ -50,6 +99,7 @@ for(const width of [375,1280]){
  await page.click('.chapters a[href="lens.html"]')
  await page.waitForURL(base+'lens.html')
  }else{
+ await verifyLensArt(page,true)
  await page.locator('#curve').press('Home')
  for(let i=0;i<4;i++)await page.locator('#curve').press('ArrowRight')
  assert.match(await page.innerText('#focus'),/درسته/)

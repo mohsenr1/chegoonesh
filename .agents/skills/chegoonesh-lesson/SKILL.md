@@ -31,6 +31,13 @@ Read [Lesson design and worked examples](references/design.md) for a new article
 4. Offer deeper paths by question. Choose relevant comparisons, construction, history, environment, exceptions or mathematical reasoning. Preserve stable anchors and direct links into collapsed paths. Give every learning box a topic-specific illustrated icon and every history entry a distinct contextual illustration.
 5. Keep essential evidence and explanations in portable HTML. Preserve the shared RTL shell, local Vazirmatn, light and dark themes, keyboard use and reduced motion. Provide explicit alternatives when WebGL or scripts are unavailable.
 
+## Every box and every new word
+
+- Inventory every teaching unit, including collapsed panels, nested challenges, individual timeline steps, history entries and small examples. Give each its own meaningful picture, object or working model next to the idea. Keep the illustrated heading cue as well. A heading icon, decorative texture, nearby chapter picture or link cannot explain a box. Show the key object or comparison before expansion, then illustrate each deeper idea where it appears.
+- Ask what a beginning reader could discover by pointing at the picture without reading the paragraph. Use a short Persian question, a visible difference and a caption explaining why it matters. Make the evidence available in static HTML. Inspect the exported page at phone and desktop sizes, first closed and then with every panel expanded. Check each unit individually, including no-script and no-WebGL states. Record and fix any text-only units.
+- Start with familiar actions and concrete words. Explain one idea per short sentence. Introduce the technical name after the observable effect. Define it at first use, including on independently linked sections. For example, «باتری به بارهای الکتریکی انرژی می‌ده. ولتاژ باتری به ما می‌گه هر واحد بار بین دو سر باتری چقدر انرژی می‌گیره.» Show the two terminals and an appropriate comparison. Save formulas and exceptions for optional depth.
+- Link meaningful Persian words to an existing verified lesson or local glossary entry for a deeper explanation. Keep the immediate answer on the page, accessible without hover, internet or scripts. Avoid dead or unpublished routes. Use external references for optional research. Read the core path aloud and replace any definition that needs another unexplained term.
+
 ## Build and review
 
 For moving models, data graphics or technical audits read [Scientific and motion checks](references/motion.md). Use primary technical references and real footage where motion or appearance is uncertain. Distinguish visible evidence, inferred mechanism and illustrative choices. Correct misleading motion before adding detail.
