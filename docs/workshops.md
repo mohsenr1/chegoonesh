@@ -27,3 +27,7 @@ See [the revision notes](lesson-redesign.md) for sources consulted for the compa
 Original generated story atlas: workshops.png, created for this project with image generation. No archival imagery or real family likenesses supplied. Keep the source; build.mjs crops and encodes diesel.webp (103566 B), fridge.webp (75194 B), watch.webp (81236 B) and household.webp (39138 B). Inline diagrams are original SVG in workshops.mjs. Confirm rights and cultural and learner review before publication.
 
 A learner can play, pause, drag, reset or select a stage. The prediction exercise returns to that stage; only the separate transfer question earns a leaf. Static diagrams, ordered steps, family activity and answers remain in HTML. Run node verify-workshops.mjs with the preview running for stage selection, retry, watch orientation, piston return, reduced motion, narrow layouts and script-free reading. Retest the ten-topic tree with node verify-home.mjs.
+
+## Diesel extension
+
+See [Diesel workshop](diesel.md) for the history, evidence, current artwork and model review. The build reuses the workshop shell and extends Diesel in content/diesel/page.mjs. In an angle-driven model, derive every position from the same state, including comparison views. Check both upward strokes and both downward strokes at the same height before checking their different valve states. The motion regression is verify-diesel.mjs.

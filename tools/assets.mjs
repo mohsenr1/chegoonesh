@@ -22,6 +22,10 @@ for(const [name,size] of [['rider',480],['guide',240]]){
  await sharp(data,{raw:info}).resize(size).webp({quality:88}).toFile(directory+'/'+name+'.webp')
 }
 for(const pic of ['flight-history','flight-icons'])await sharp('assets/'+pic+'.png').webp({quality:89}).toFile(directory+'/'+pic+'.webp')
+for(const entry of ['diesel','diesel-model'])await build({entryPoints:[entry+'.js'],outfile:directory+'/'+entry+'.js',bundle:true,minify:true})
+for(let i=0;i<9;i++){
+ await sharp('assets/diesel-stories.png').extract({left:i%3*418+5,top:Math.floor(i/3)*418+5,width:408,height:408}).webp({quality:89}).toFile(directory+'/engine-scene-'+i+'.webp')
+}
 for(const pic of ['sky','machines'])await sharp('assets/'+pic+'.png').webp({quality:86}).toFile(directory+'/'+pic+'.webp')
 await build({entryPoints:['site/garden.js'],outfile:directory+'/garden.js',bundle:true,minify:true})
 await build({entryPoints:['aircraft.js'],outfile:directory+'/aircraft.js',bundle:true,minify:true})

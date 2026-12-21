@@ -1,3 +1,4 @@
+import {dieselPage} from './content/diesel/page.mjs'
 import {illustrateShort,illustrateFlight,illustrateCamera} from './components/lesson-art.mjs'
 import {comparison} from './experiments.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
@@ -13,7 +14,7 @@ import {stage,verify} from './tools/export.mjs'
 const renderers={
  home:homepage,
  short:topic=>illustrateShort(topic.id,shortLesson(topic,comparison(topic.id))),
- workshop:topic=>illustrateShort(topic.id,workshopPage(topic,question,comparison(topic.id))),
+ workshop:topic=>illustrateShort(topic.id,topic.id==='diesel'?dieselPage(topic,question,comparison(topic.id)):workshopPage(topic,question,comparison(topic.id))),
  flight:()=>illustrateFlight(flight()),
  support:page=>({wing})[page.id](),
  article:topic=>{

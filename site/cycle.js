@@ -7,7 +7,7 @@
  const move=(id,transform)=>get(id).setAttribute('transform',transform)
  let frame,previous=-1
  function draw(value){
-   const phase=Math.min(3,Math.floor(value/100)),part=value/100-phase
+   const phase=window.dieselLab?window.dieselLab.state(value*1.8).phase:Math.min(3,Math.floor(value/100)),part=value/100-phase
    slider.value=value
    if(previous!==phase){
      previous=phase
@@ -18,18 +18,8 @@
    const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:1})
    const measure=get('measurement')
    if(lab.dataset.cycle==='diesel'){
-     measure.textContent='میل‌لنگ '+fa(value*1.8)+' درجه از ۷۲۰ درجه • '+['ورود هوا','فشرده شدن هوا','انبساط گاز داغ','خروج گاز'][phase]
-     const angle=value*Math.PI/100
-     const pinX=240+39*Math.sin(angle),pinY=224-39*Math.cos(angle)
-     const piston=pinY-Math.sqrt(100**2-(pinX-240)**2)-13
-     move('piston','translate(0 '+piston+')')
-     get('crank').setAttribute('d','M240 224L'+pinX+' '+pinY)
-     get('rod').setAttribute('d','M240 '+(piston+13)+'L'+pinX+' '+pinY)
-     get('airMix').setAttribute('height',piston-54)
-     get('airMix').setAttribute('fill',['#54bee4','hsl('+(192-160*part)+' 80% 60%)','#fc792e','#8f9cab'][phase])
-     move('inlet','translate(0 '+(phase===0?12*Math.sin(part*Math.PI):0)+')')
-     move('outlet','translate(0 '+(phase===3?12*Math.sin(part*Math.PI):0)+')')
-     get('fuel').setAttribute('opacity',value>=192&&value<=218?1:0)
+     window.dieselLab.draw(value)
+     document.querySelectorAll('[data-crank]').forEach(input=>input.value=value)
    }else if(lab.dataset.cycle==='fridge'){
      measure.textContent=['جذب گرما • تبخیر در فشار کم','ورود کار • افزایش فشار بخار','دفع گرما • تبدیل بخار به مایع','افت فشار • مخلوط مایع و بخار'][phase]
      const path=get('pipe'+phase)
@@ -57,9 +47,10 @@
  play.onclick=()=>{
    if(frame)return stop()
    const start=performance.now(),offset=+slider.value===400?0:+slider.value
-   const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+   const rate=window.dieselLab?.rate()||1
+   const still=!window.dieselLab&&matchMedia('(prefers-reduced-motion: reduce)').matches
    function advance(now){
-     const value=Math.min(400,offset+Math.max(0,now-start)/28)
+     const value=Math.min(400,offset+Math.max(0,now-start)*rate/28)
      draw(still&&value<400?Math.floor(value/100)*100+50:value)
      if(value<400)frame=requestAnimationFrame(advance)
      else stop()

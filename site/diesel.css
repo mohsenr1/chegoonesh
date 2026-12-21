@@ -1,0 +1,32 @@
+.diesel{line-height:1.95}
+.diesel [hidden]{display:none!important}
+.diesel>section{margin:24px auto;scroll-margin-top:85px}
+.diesel h2{display:flex;align-items:center;gap:10px;font-size:clamp(20px,3vw,27px);line-height:1.55}
+.diesel h3{display:block;font-size:18px;margin:6px 0}
+.diesel .dIcon{width:42px;height:42px;flex:none}
+.diesel #experiment svg{max-height:none}
+.diesel .dBar,.diesel #modelTools label{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px auto}
+.diesel button,.diesel select,.diesel nav a{font:inherit;font-size:14px;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:42px}
+.diesel button[aria-pressed=true],.diesel button.primary{background:#1858b5;color:white}
+.diesel input[type=range]{accent-color:var(--accent);min-width:80px;flex:1;max-width:100%}
+.diesel .dPair,.diesel .farm,.diesel #origins article{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:20px}
+.diesel .farm{grid-template-columns:155px 1fr;margin-block:16px}
+.diesel #origins article{grid-template-columns:min(38%,310px) 1fr;margin:18px auto;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:7px}
+.diesel img:not(.workIcon){width:100%;height:auto;border-radius:6px}
+.diesel .dGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,276px),1fr));gap:12px}
+.diesel .dGrid article{padding:14px;line-height:1.85}
+.diesel .dArt{max-width:510px;margin:12px auto}
+.diesel .dArt svg,#dCanvas{display:block;width:100%;background:radial-gradient(ellipse at 60% 20%,#284b61,#102437);border-radius:6px;font-family:Vazirmatn,sans-serif;fill:white;text-anchor:middle}
+.diesel .dArt figcaption{font-size:15px;padding-block:6px}
+.diesel output,.diesel #measurement{display:block;color:var(--accent);font-weight:bold;text-align:center}
+.diesel #heat>div{text-align:center}
+.diesel #heat input{display:block;width:min(380px,100%);margin:14px auto}
+.diesel #dCanvas{height:clamp(330px,49vw,500px);touch-action:none}
+.diesel #sequence ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.diesel #sequence li{min-width:0}
+.diesel #partHint{min-height:4em}
+@media(max-width:720px){.diesel .dPair,.diesel #origins article{grid-template-columns:100%;gap:8px}.diesel .farm{grid-template-columns:105px 1fr;gap:10px;font-size:14px}.diesel #origins img{max-width:340px;margin:auto}.diesel #cycleNote{min-height:4em}.diesel #experiment{padding:7px}.diesel #cycleSteps button{font-size:13px;padding:5px}.diesel .dPair>*{min-width:0}}
+@media(prefers-reduced-motion:no-preference){#six-cams g[id]{transition:transform .35s ease}}
+.diesel #origins article>*{min-width:0}
+.diesel #six-cams{grid-template-columns:1fr 1.3fr}
+@media(max-width:720px){.diesel #origins #six-cams{grid-template-columns:100%}}

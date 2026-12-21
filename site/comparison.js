@@ -30,10 +30,11 @@
    if(!index)attr('currentTrace','stroke-dashoffset',-23*14*t)
    value=index?'مدار بازه • جریان پایدار نداریم':'مدار بسته‌ست • از مثبت به منفی در مسیر بیرونی'
   }else if(id==='diesel'){
-   const a=t*Math.PI,y=224-39*Math.cos(a)-Math.sqrt(10000-(39*Math.sin(a))**2)-13
+   const motion=window.dieselLab.state((index?360:0)+t*180),y=motion.crown
    attr('crossHead','transform','translate(0 '+y+')')
+   attr('flowArrow','opacity',index||motion.intake>.35?1:0)
    attr('gasHeight','height',y-46)
-   attr('valve','transform','translate(0 '+(index?0:13*Math.sin(a))+')')
+   attr('valve','transform','translate(0 '+(motion.intake)+')')
    value='زاویهٔ میل‌لنگ از شروع چرخه '+fa((index?360:0)+180*t)+' درجه'
   }else if(id==='fridge'){
    figures[index].querySelectorAll('[data-energy]').forEach(n=>n.setAttribute('opacity',t>=[0,.33,.66][n.dataset.energy]?1:.14))
