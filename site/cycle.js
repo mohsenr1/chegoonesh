@@ -55,9 +55,11 @@
      if(value<400)frame=requestAnimationFrame(advance)
      else stop()
    }
+   play.textContent="مکث"
    advance(start)
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ if(lab.dataset.cycle==='fridge')new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(lab)
  const find=get('findStep')
  const answers=[...find.querySelectorAll('button')]
  answers.forEach((button,index)=>button.onclick=()=>{

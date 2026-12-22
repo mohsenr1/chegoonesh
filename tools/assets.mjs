@@ -27,6 +27,7 @@ for(let i=0;i<9;i++){
  await sharp('assets/diesel-stories.png').extract({left:i%3*418+5,top:Math.floor(i/3)*418+5,width:408,height:408}).webp({quality:89}).toFile(directory+'/engine-scene-'+i+'.webp')
 }
 for(const pic of ['sky','machines'])await sharp('assets/'+pic+'.png').webp({quality:86}).toFile(directory+'/'+pic+'.webp')
+await build({entryPoints:['content/fridge/player.mjs'],outfile:directory+'/fridge.js',bundle:true,minify:true})
 await build({entryPoints:['site/garden.js'],outfile:directory+'/garden.js',bundle:true,minify:true})
 await build({entryPoints:['aircraft.js'],outfile:directory+'/aircraft.js',bundle:true,minify:true})
 for(const [index,name] of ['diesel','fridge','watch','household'].entries()){

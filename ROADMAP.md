@@ -114,4 +114,6 @@ Exit when a family can redeem safely, the partner can verify payment and support
 
 ## Ongoing review
 
+- [x] Implement the [Refrigerator redesign](docs/fridge.md) locally; specialist and family review pending.
+
 After each topic update the relevant guides and graph. At collection reviews revisit source freshness, broken links, accessibility, device budgets, learner comprehension and search gaps. Consider downloadable offline editions and exhibition installations once the static collection is stable.

@@ -1,0 +1,33 @@
+.coldNav,.coldGrid{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.coldNav a,.coldCard{padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--muted)}
+.coldNav a,.cold a,.cold figcaption,#pumpNote{color:var(--accent)}
+.coldGrid>*{flex:1 1 340px;min-width:0}
+.cyclePage .cold{max-width:none;margin:24px auto;padding:8px 0}
+.cold figure{margin:0}
+.coldArt{display:block;width:100%;background:#142f48;border-radius:6px;font-size:16px;direction:ltr}
+.cold h2,.cold h3{display:flex;align-items:center;gap:10px;font-size:1.16em;margin:6px 0 14px}
+.cold :is(h2,h3) svg{width:58px;flex:none}
+.cold figcaption{padding:8px 0;font-weight:bold}
+.cold p{line-height:2;margin:6px 0}
+.coldCard{scroll-margin-top:90px}
+#pumpStops button{margin:3px;padding:6px 10px}
+#pumpNote{display:block;margin-top:12px}
+#crank{max-width:420px;margin:auto}
+.cold details figure{flex-basis:190px}
+.cold details figure svg{max-width:320px;margin:auto}
+[data-cycle=fridge] .cycleView svg{background:#142f48;direction:ltr}
+@media(max-width:500px){.coldNav{gap:6px}.coldNav a{padding:6px;font-size:14px}.cold h3{font-size:16px}}
+:is(#iceLab,#contactLab) button{margin:3px;padding:5px 8px}
+:is(#iceLab,#contactLab) figure[hidden]{display:none}
+:is(#iceLab,#contactLab) figure{margin-top:10px}
+.roomPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
+.roomPair output{display:block;color:var(--accent);font-weight:bold}
+#roomControls{margin:12px 0;padding:10px;background:var(--muted);border-radius:6px}
+#roomControls label{display:block;margin-top:8px}
+@media(max-width:480px){.roomPair{font-size:14px}.roomPair output{line-height:1.7}}
+
+#doorChoices{text-align:center;margin:10px auto}
+#roomBalance{display:block;color:var(--accent);font-weight:bold;line-height:2}
+#openDoor>figure{max-width:460px;margin:12px auto 24px}
+#openDoor>figure figcaption{line-height:2}
+#openDoor h3{display:block}
