@@ -91,9 +91,9 @@ export function comparison(id){
  <h2><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="#ffa94f" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" fill-rule="evenodd" d="${c.icon}"/></svg>${c.title}</h2>
  <p>${c.ask}</p>
  <div class="eBar" hidden data-select>${c.choices.map(name=>`<button>${name}</button>`).join('')}</div>
- ${c.choices.map((name,i)=>`<figure><svg class="eScene" role="img" aria-label="${name}، ${c.results[i]}" viewBox="0 0 400 220" dir="ltr">${c.art(i).replaceAll(' id="',' data-part="')}</svg><figcaption><strong>${name} • </strong>${c.results[i]}</figcaption></figure>`).join('')}
- <div class="eBar" hidden data-time><button>پخش</button><input type="range" dir="ltr" min="0" max="1000" value="0" aria-label="پیشرفت آزمایش"><button>از اول</button></div>
+ <div class="comparisonView">${c.choices.map((name,i)=>`<figure><svg class="eScene" role="img" aria-label="${name}، ${c.results[i]}" viewBox="0 0 400 220" dir="ltr">${c.art(i).replaceAll(' id="',' data-part="')}</svg><figcaption><strong>${name} • </strong>${c.results[i]}</figcaption></figure>`).join('')}
+ <div class="eBar" hidden data-time><input type="range" dir="ltr" min="0" max="1000" value="0" aria-label="پیشرفت آزمایش"></div></div>
  <output class="eRead"></output>
  <details><summary>دلیلش رو پیدا کردی؟</summary><p>${c.why}</p></details>
- <a href="${c.link[0]}.html">${c.link[1]} ←</a></section><script defer src="comparison.js"></script>`
+ <a href="${c.link[0]}.html">${c.link[1]} ←</a></section>${['watch','fridge','diesel'].includes(id)?'':'<script defer src="timeline.js"></script>'}<script defer src="comparison.js"></script>`
 }

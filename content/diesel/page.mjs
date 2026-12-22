@@ -60,15 +60,14 @@ const cards=[
  ['سوخت‌پاش','گازوئیل رو به شکل قطره‌های ریز به هوای داغ می‌پاشه.','بهش «انژکتور» هم می‌گن. ریز بودن قطره‌ها به پخش شدن سوخت در هوا کمک می‌کنه. زمان پاشیدن و زمان شروع سوختن کمی با هم فرق دارن.',rect(149,9,42,49,gold)+rect(162,52,16,19,steel)+repeat(21,i=>dot(170+(i%7-3)*(8+Math.floor(i/7)*9),82+Math.floor(i/7)*19,3,gold))]
 ]
 
-const scrub=`<div class="dBar" hidden data-dtools><button data-replay>پخش</button><input data-crank aria-label="جای چرخهٔ موتور" dir="ltr" type="range" min="0" max="400" value="50"><button data-seek="0">از اول</button></div>`
+const scrub=`<div class="dBar" hidden data-dtools><input data-crank class="lessonTrack" aria-label="جای چرخهٔ موتور" dir="rtl" type="range" min="0" max="400" value="50"></div>`
 const bench=`<section id="engineBench">
  ${heading(3,'داخل موتور رو از هر طرف ببین')}
  <p>نیکا دنبال راهی می‌گرده که حرکت بالا و پایین رو به چرخش تبدیل کنه. نقطهٔ اتصال شاتون به میل‌لنگ رو دنبال کن.</p>
  <div class="dPair"><div>
- <canvas id="dCanvas" role="img" aria-label="برش سه‌بعدی موتور تک‌سیلندر با پیستون، شاتون، دو سوپاپ و چرخ طیار" hidden></canvas>
  <div id="engineStatic">${graphic('پایین شاتون دور مرکز می‌چرخه. سر بالاش همراه پیستون فقط بالا و پایین می‌ره.',diagram.replaceAll('id="','id="still-').replaceAll('url(#','url(#still-'),'0 0 480 274')}</div>
- <div hidden id="modelTools"><div id="modelPhase"></div>${scrub}<label>فاصلهٔ قطعه‌ها <input id="explodeD" type="range" dir="ltr" min="0" max="100" value="0"></label>
- <button id="resetView">جمع کردن و نمای اول</button><p>سرعت پخش از موتور واقعی خیلی کمتره. روی مدل بکش تا بچرخه. برای دیدن داخل، جلوی سیلندر رو برداشتیم. وقتی قطعه‌ها از هم دورن، فقط جای هر کدوم رو بررسی کن.</p></div></div>
+ <div hidden id="modelTools"><div class="motionView"><canvas id="dCanvas" role="img" aria-label="برش سه‌بعدی موتور تک‌سیلندر با پیستون، شاتون، دو سوپاپ و چرخ طیار" hidden></canvas><div class="cycleTools"><input data-crank data-cuts="[0.25,0.5,0.75]" aria-label="جای چرخهٔ موتور سه‌بعدی" dir="rtl" type="range" min="0" max="400" value="0"><div id="modelSteps"></div></div></div><div id="modelPhase"></div><label>فاصلهٔ قطعه‌ها <input id="explodeD" type="range" dir="ltr" min="0" max="100" value="0"></label>
+ <button id="resetView">جمع کردن و نمای اول</button><p>سرعت پخش از موتور واقعی خیلی کمتره. برای مکث یا ادامه روی مدل بزن. برای چرخاندن بکش. برای دیدن داخل، جلوی سیلندر رو برداشتیم. وقتی قطعه‌ها از هم دورن، فقط جای هر کدوم رو بررسی کن.</p></div></div>
  <div><div class="dBar" hidden data-dtools><button data-component="-1" aria-pressed="true">همهٔ قطعه‌ها</button>${cards.map(([name],i)=>`<button data-component="${i}">${name}</button>`).join('')}</div>
  <p id="partHint" role="status">میلهٔ بین پیستون و میل‌لنگ، شاتون نام داره. میله کج می‌شه ولی طولش عوض نمی‌شه.</p></div></div>
  <div class="dGrid">${cards.map(([name,job,note,art],i)=>`<article id="piece-${i}"><h3>${name}</h3>${graphic(job,art)}<p>${note}</p></article>`).join('')}</div>
@@ -126,7 +125,7 @@ export function dieselPage(topic,question,study){
  return workshopPage({...topic,diagram},question,study)
  .replace('<main class="cyclePage">','<link rel="stylesheet" href="diesel.css"><main class="cyclePage diesel">')
  .replace('480 270','480 274')
- .replace('id="cycleReset">از اول</button></div>','id="cycleReset">از اول</button></div>'+controls)
+ .replace('<!--cycleExtras-->',controls)
  .replace('<div id="measurement"></div>','<div id="measurement"></div><strong id="valveState"></strong>')
  .replace(study,intro+bench+study+labs)
  .replace('<section class="mission"',more+'<section class="mission"')
@@ -140,7 +139,7 @@ function pump(){
  return `<section id="pump">${heading(4,'معمای پمپ جزری')}
  <p>در پمپ جزری، چرخ آب می‌چرخید و با کمک چرخ‌دنده و اهرم، دو پیستون رو عقب و جلو می‌برد. اینجا فقط راه آب رو در دو لوله می‌بینی. وقتی میله به راست می‌ره، کدوم طرف جا برای آب بیشتر می‌شه؟</p>
  ${graphic('آبی یعنی آب. در حرکت به راست، سمت چپ آب می‌گیره و سمت راست پس می‌ده. دریچه‌های یک‌طرفه نمی‌ذارن آب راه رفته رو برگرده.',art,'0 0 340 194')}
- <div class="dBar" hidden data-dtools><button id="pumpPlay">پخش پمپ</button><input id="pumpTime" type="range" dir="ltr" aria-label="جای حرکت پمپ" min="0" max="360" value="0"><button id="pumpBack">از اول</button></div><output id="pumpNote"></output>
+ <div class="dBar" hidden data-dtools><input id="pumpTime" type="range" dir="ltr" aria-label="جای حرکت پمپ" min="0" max="360" value="0"></div><output id="pumpNote"></output>
  <a href="#experiment">حالا توی موتور ببین چی چرخ رو می‌گردونه ←</a></section>`
 }
 
@@ -155,7 +154,7 @@ function sixCams(){
    </g>${txt(0,63,(i+1).toLocaleString('fa'))}</g>`
  })
  return `<article id="six-cams"><div>${graphic('شش برآمدگی روی یک میله، هر کدوم از روبه‌رو. نوک‌ها با هم به علامت بالا نمی‌رسن.',diagram,'0 0 340 265')}
- <div class="dBar" hidden data-dtools><button id="nextCam">یک‌ششم دور جلو</button><button id="firstCam">از اول</button></div><output id="camRead"></output></div>
+ <div class="dBar" hidden data-dtools><button id="nextCam">یک‌ششم دور جلو</button><button id="firstCam">گام اول</button></div><output id="camRead"></output></div>
  <div><h3>سدهٔ شانزدهم • شش پیستون در پمپ تقی‌الدین</h3>
  <p>تقی‌الدین یک پمپ دیگه هم شرح داد. آب رود چرخ رو می‌گردوند. روی میلهٔ چرخ، شش برآمدگی به اسم «بادامک» بود. هر کدوم سر نوبت خودش یک اهرم رو تکون می‌داد تا پیستون مربوط به اون حرکت کنه.</p>
  <p>هر بار میله رو یک‌ششم دور بگردون. کدوم نوک به علامت بالا نزدیک‌تره؟ این نقشه فقط نوبت بادامک‌ها رو نشون می‌ده. توی موتور تراکتور، <a href="#timing">میل‌سوپاپ</a> هم با همین فکر، نوبت دریچه‌ها رو تعیین می‌کنه.</p>

@@ -50,7 +50,7 @@ for(const width of [320,1280]){
    if(id==='watch')assert(output.startsWith('۴'))
    if(id==='diesel')assert(output.includes(i?'۵۴۰':'۱۸۰'))
    if(id==='fridge')assert(output.startsWith('۴'))
-   await root.locator('[data-time] button').last().click()
+   await time.press('Home')
    assert.equal(await time.inputValue(),'0')
   }
  }

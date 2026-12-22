@@ -69,14 +69,17 @@ try{
     await button.click()
     assert.equal(await button.getAttribute('aria-pressed'),'true')
    }
+   await page.locator('#crank svg').scrollIntoViewIfNeeded()
+   if(width===375)await page.locator('#crank svg').tap()
+   else await page.locator('#crank svg').hover()
    for(const button of await page.locator('#pumpStops button').all()){
     await button.click()
     assert.equal(await button.getAttribute('aria-pressed'),'true')
    }
-   await page.click('#crank button:last-child')
-   await page.click('#crank button:first-child')
+   await page.press('#crank input','Home')
+   await page.press('#crank input','Space')
    await page.waitForFunction(()=>+document.querySelector('#crank input').value>6)
-   await page.click('#crank button:first-child')
+   await page.press('#crank input','Space')
    await page.locator('#crank input').press('End')
    assert.equal(await page.inputValue('#crank input'),'360')
    assert(await page.evaluate(()=>[0,1,2,3].every(index=>{

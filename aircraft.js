@@ -165,7 +165,7 @@ const rim=new T.DirectionalLight(0xc0f4ff,1.67);rim.position.set(-5,5,-4);scene.
 
 const buttons=Array.from($('pieces').children),modes=Array.from($('motion').querySelectorAll('button'))
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),canvas=renderer.domElement
-let yaw=-.74,pitch=.38,zoom=1,selected=-1,split=0,mode=0,progress=0,raf,playing=false,transition
+let yaw=-.74,pitch=.38,zoom=1,selected=-1,split=0,mode=0,progress=0,transition
 const captions=[
  'پیکان‌های آبی جهت بَرای بال‌ها رو نشون می‌دن و پیکان طلایی جهت رانش ملخ رو. برای دیدن هر قطعه روش بزن.',
  'موتور محور رو می‌چرخونه. ملخ هوا رو به عقب می‌رونه و هواپیما به جلو رانده می‌شه.',
@@ -229,8 +229,7 @@ function render(){
 }
 function resize(){renderer.setSize(mount.clientWidth,mount.clientHeight);render()}
 function stop(){
- cancelAnimationFrame(raf);cancelAnimationFrame(transition);playing=false
- $('runFlight').textContent='پخش'
+ cancelAnimationFrame(transition);timeline.stop()
 }
 function update(){
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===selected+1))
@@ -262,31 +261,23 @@ function select(i){
  update()
 }
 buttons.forEach((b,i)=>b.onclick=()=>select(i-1))
-function play(){
- if(playing){stop();return}
- playing=true
- if(progress>=1)progress=0
- const duration=mode===6?8700:mode===1?5400:4200
- const start=performance.now()-duration*progress
- $('runFlight').textContent='مکث'
- function tick(now){
-   progress=Math.min(1,Math.max(0,(now-start)/duration))
-   $('airTime').value=progress*1000
-   render()
-   if(progress<1)raf=requestAnimationFrame(tick);else stop()
- }
- raf=requestAnimationFrame(tick)
-}
+mount.append($('airDeck'))
+const timeline=window.lessonTimeline($('airTime'),value=>{
+ progress=value/1000
+ $('airTime').value=Math.round(value)
+ render()
+},()=>mode===6?8.7:mode===1?5.4:4.2,mount,canvas)
+timeline.stop()
 modes.forEach((b,i)=>b.onclick=()=>{
  stop();selected=-1;split=0;mode=i+1;zoom=1
  pitch=mode===2?.14:mode===4?pi/2:.28
  yaw=mode===2||mode===4?pi/2:mode===1?-.61:mode===3?0:mode===5?1.83:-.55
  progress=reduce.matches?.5:0
  update()
- if(!reduce.matches)play()
+ timeline.restart()
+ const bounds=mount.getBoundingClientRect()
+ if(bounds.bottom<bounds.height*.55||bounds.top>innerHeight-bounds.height*.55)mount.scrollIntoView({block:'center'})
 })
-$('runFlight').onclick=play
-$('airTime').oninput=e=>{stop();progress=e.target.value/1000;render()}
 $('spread').oninput=e=>{stop();selected=-1;mode=0;split=e.target.value/100;zoom=1;update()}
 $('split').onclick=()=>{
  if(selected>=0){select(-1);return}
@@ -313,7 +304,7 @@ canvas.onpointermove=e=>{
  pitch=Math.max(-pi/2,Math.min(pi/2,pitch+dy*.01));yaw+=dx*.012;render()
 }
 canvas.onpointerup=e=>{
- if(!drag||drag[2]>5||selected>=0)return
+ if(!drag||drag[2]>5||mode!==0||selected>=0)return
  const r=canvas.getBoundingClientRect(),ray=new T.Raycaster()
  ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
  let hit=ray.intersectObjects(partList.filter(p=>p.visible),true)[0]?.object
@@ -328,7 +319,7 @@ $('tools').hidden=false
 resize();update()
 $('poster').hidden=true
 new ResizeObserver(resize).observe(mount)
-new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(mount)
+
 document.querySelectorAll('.findPart').forEach((b,i)=>{
  b.hidden=false
  b.onclick=()=>{select(i);mount.scrollIntoView({block:'center'});buttons[i+1].focus({preventScroll:true})}

@@ -3,8 +3,8 @@
  const shutters=[...document.querySelectorAll('[data-n]')]
  const apertures=[...id('stops').children]
  const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:3})
- const time=id('curtainTime'),play=id('curtainPlay')
- let frame
+ const time=id('curtainTime')
+
  const clamp=n=>Math.min(1,Math.max(0,n))
  function render(){
   const aperture=id('pupilChoice').selectedIndex
@@ -24,29 +24,21 @@
   if(id('doseResult').textContent!==report)id('doseResult').textContent=report
   window.dispatchEvent(new CustomEvent('cameraExposure',{detail:{open,close,radius}}))
  }
- function stop(){cancelAnimationFrame(frame);frame=null;play.textContent='پخش آهسته'}
- function refresh(){stop();time.value=500;render()}
+ const diagram=id('opening').closest('svg')
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)time.value=0
+ const stage=window.timelineStage(diagram,time)
+ const timeline=window.lessonTimeline(time,value=>{
+  time.value=Math.round(value)
+  render()
+ },()=>6,stage)
+ function refresh(){timeline.seek(500)}
  for(const [select,buttons] of [[id('pupilChoice'),apertures],[id('timeChoice'),shutters]]){
   buttons.forEach((b,i)=>b.addEventListener('click',()=>{select.selectedIndex=i;refresh()}))
   select.onchange=()=>buttons[select.selectedIndex].click()
  }
  id('curtainReset').onclick=()=>{apertures[0].click();shutters[0].click();time.value=0;render()}
- time.oninput=()=>{stop();render()}
- play.onclick=()=>{
-  if(frame){stop();return}
-  const offset=+time.value===1000?0:+time.value
-  const start=performance.now()-offset*6
-  play.textContent='مکث'
-  function tick(now){
-   time.value=Math.min(1000,(now-start)/6)
-   render()
-   if(+time.value===1000)stop()
-   else frame=requestAnimationFrame(tick)
-  }
-  frame=requestAnimationFrame(tick)
- }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
  id('curtainTools').hidden=false
  window.addEventListener('cameraReady',render)
+ window.addEventListener('shutterPosition',event=>timeline.seek(event.detail))
  render()
 })()

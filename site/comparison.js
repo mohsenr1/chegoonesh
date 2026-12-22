@@ -2,10 +2,10 @@
  const root=document.querySelector('[data-study]')
  const select=root.querySelector('[data-select]'),bar=root.querySelector('[data-time]')
  const buttons=[...select.children],figures=[...root.querySelectorAll('figure:not(.lessonArt)')]
- const [play,slider,reset]=bar.children,report=root.querySelector('output')
+ const [slider]=bar.children,report=root.querySelector('output')
  const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:2})
  const id=root.dataset.study
- let index=0,frame
+ let index=0
  function draw(t){
   slider.value=Math.round(t*1000)
   const part=name=>figures[index].querySelector('[data-part="'+name+'"]')
@@ -50,31 +50,18 @@
   slider.setAttribute('aria-valuetext',value)
   report.textContent=value
  }
- function stop(){cancelAnimationFrame(frame);frame=null;play.textContent='پخش'}
+ slider.dataset.endHold='1200'
+ for(const figure of figures)window.timelineStage(figure.querySelector('svg'))
+ const timeline=lessonTimeline(slider,value=>draw(value/1000),()=>6.5,root.querySelector('.comparisonView'))
  function choose(i){
-  stop()
   index=i
+  figures[i].querySelector('.timelineStage').append(bar)
   buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);figures[j].hidden=j!==i})
-  draw(0)
   bar.hidden=id==='watch'&&i===1||id==='light'&&i!==0
+  if(!bar.hidden)timeline.restart()
+  else timeline.seek(0)
  }
  buttons.forEach((b,i)=>b.onclick=()=>choose(i))
- slider.oninput=()=>{stop();draw(+slider.value/1000)}
- reset.onclick=()=>{stop();draw(0)}
- play.onclick=()=>{
-  if(frame){stop();return}
-  const elapsed=+slider.value===1000?0:+slider.value/1000
-  const start=performance.now()
-  play.textContent='مکث'
-  function tick(now){
-   const t=Math.min(1,elapsed+(now-start)/6500)
-   draw(t)
-   if(t<1)frame=requestAnimationFrame(tick)
-   else stop()
-  }
-  frame=requestAnimationFrame(tick)
- }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
  choose(0)
  select.hidden=false
 })()

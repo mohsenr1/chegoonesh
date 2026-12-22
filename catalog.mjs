@@ -14,7 +14,7 @@ const garden=group=>`
  <canvas id="boughs" aria-hidden="true"></canvas><canvas id="lights" aria-hidden="true"></canvas>
  ${group.map(topic=>'<a hidden class="bud" data-leaf="'+topic.id+'" href="'+topic.id+'.html" aria-label="'+topic.name+'" title="'+topic.name+'">'+picture(topic)+'<span>'+topic.name+'</span></a>').join('')}
  </div>
- <div class="gardenTools" hidden><button id="turnRight" aria-label="چرخاندن به راست">↷</button><span>بکش و بچرخون</span><button id="turnLeft" aria-label="چرخاندن به چپ">↶</button><button id="stopGarden" aria-label="توقف حرکت">Ⅱ</button></div>
+ <div class="gardenTools" hidden><button id="turnRight" aria-label="چرخاندن به راست">↷</button><span>برای چرخاندن بکش، برای مکث بزن</span><button id="turnLeft" aria-label="چرخاندن به چپ">↶</button></div>
  </div>
  <div class="gardenDesk">
  <div id="gardenTabs" hidden><button aria-pressed="true" id="showTree">درخت من</button><button id="showShop" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10L5 4H19L21 10Q19 15 15 11Q12 15 9 11Q5 15 3 10M5 12V21H19V12M10 21V16H14V21"/></svg>فروشگاه</button></div>
@@ -107,7 +107,7 @@ export function shortLesson(t,study=''){
  <div class="experimentIntro">${picture(t)}<p>${t.lead}</p></div>
  <section id="experiment" data-machine="${t.id}"><h2>${t.control}</h2>
  <svg viewBox="0 0 480 270" role="img" aria-label="${t.control}، ${t.name}">${t.visual}</svg>
- <div hidden class="controls">${t.states.map((v,i)=>'<button data-out="'+t.out[i]+'">'+v+'</button>').join(' ')}</div><p role="status"></p><p>${t.note}</p>
+ <input hidden class="machineTime" type="range" dir="rtl" min="0" max="1000" value="0" aria-label="زمان آزمایش"><div hidden class="controls">${t.states.map((v,i)=>'<button data-out="'+t.out[i]+'">'+v+'</button>').join(' ')}</div><p role="status"></p><p>${t.note}</p>
  <noscript>${t.out.join(' • ')}</noscript></section>${study}<details id="together"><summary><img class="workIcon" src="household.webp" alt="">با خانواده امتحان کن</summary><p>${t.together}</p></details>${question(t)}
  <p class="refs">منبع　<a href="${t.reference[1]}">${t.reference[0]} ↗</a></p><a href="index.html#explore">کشف موضوع بعدی ←</a></main></html>`
 }

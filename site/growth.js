@@ -75,60 +75,69 @@
  const btns=[...lab.querySelectorAll('button')]
  const attr=(name,param,val)=>el(name).setAttribute(param,val)
  const move=(name,val)=>attr(name,'transform',val)
- let last=0,frame,angle=0
- const pause=document.createElement('button')
- if(lab.dataset.machine==='wind'){
-   lab.querySelector('.controls').after(pause)
-   pause.onclick=()=>{if(frame){cancelAnimationFrame(frame);frame=null;pause.textContent='ادامه'}else animate(last,true)}
+ const name=lab.dataset.machine
+ const time=lab.querySelector('.machineTime')
+ const status=lab.querySelector('[role=status]')
+ const fa=n=>n.toLocaleString('fa',{maximumFractionDigits:1})
+ const positions=name==='gear'?[0,250,500,1000]:[0,500]
+ let selected=-1
+ function select(i){
+   if(selected===i)return
+   selected=i
+   btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+   status.textContent=btns[i].dataset.out
  }
- function animate(i,resume=false){
-   cancelAnimationFrame(frame)
-   const name=lab.dataset.machine
-   const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:name==='wind'?2800:name==='train'?900*(i+1):950
-   const start=performance.now(),from=last,origin=angle
-   if(name==='wind'){
-     pause.hidden=!i
-     pause.textContent='مکث'
-     last=i
+ function draw(value){
+   time.value=Math.round(value)
+   const t=value/1000
+   if(name==='gear'){
+     const angle=t*360
+     move('big','translate(180 135) rotate('+angle+')')
+     move('little','translate(324 135) rotate('+(-angle*2)+')')
+     const label=fa(angle)+' درجه • '+fa(2*angle)+' درجه در جهت مخالف'
+     time.setAttribute('aria-valuetext',label)
+     const mark=positions.indexOf(+time.value)
+     if(mark>=0)select(mark)
+     else if(selected!==-1){
+       selected=-1
+       btns.forEach(b=>b.setAttribute('aria-pressed','false'))
+       status.textContent='چرخ کوچیک دو برابر چرخ بزرگ می‌چرخه و جهت چرخشش برعکسه.'
+     }
+   }else if(name==='wind'){
+     move('rotor','translate(238 118) rotate('+360*t+')')
+     attr('lamp','fill',['#56697f','#d69c48','#ffef73'][selected])
+     time.setAttribute('aria-valuetext',fa(360*t)+' درجه')
+   }else if(name==='train'){
+     // Hold the final distance for one second before the next braking run.
+     const duration=1.8*(selected+1)
+     const k=Math.min(1,t*(duration+1)/duration)
+     const distance=[50,200,450][selected]*(2*k-k*k)
+     move('carriage','translate('+(60+distance*.82)+' 0)')
+     const label=fa(10*(selected+1)*(1-k))+' متر بر ثانیه • '+fa(distance)+' متر'
+     el('braking').textContent=label
+     time.setAttribute('aria-valuetext',label)
+   }else if(name==='light'){
+     const closed=t>=.5&&t<1
+     select(closed?1:0)
+     attr('switchArm','d',closed?'M180 70L280 70':'M180 70L267 20')
+     attr('lamp','fill',closed?'#ffe777':'#62748c')
+     time.setAttribute('aria-valuetext',btns[selected].textContent)
    }
-   function step(now){
-     const k=duration?Math.min(1,Math.max(0,(now-start)/duration)):1
-     const v=from+(i-from)*k
-     if(name==='gear'){
-       angle=origin*(1-k)+[0,90,180,360][i]*k
-       move('big','translate(180 135) rotate('+angle+')')
-       move('little','translate(324 135) rotate('+(-angle*2)+')')
-     }
-     if(name==='wind'){
-       angle=(origin+i*(now-start)*.12)%360
-       move('rotor','translate(238 118) rotate('+angle+')')
-       attr('lamp','fill',['#56697f','#d69c48','#ffef73'][i])
-     }
-     if(name==='train'){
-       const distance=[50,200,450][i]*(2*k-k*k)
-       move('carriage','translate('+(60+distance*.82)+' 0)')
-       const fa=n=>n.toLocaleString('fa',{maximumFractionDigits:1})
-       document.getElementById('braking').textContent=fa(10*(i+1)*(1-k))+' متر بر ثانیه • '+fa(distance)+' متر'
-     }
-     if(name==='flight'){
-       move('plane','translate(0 '+(1-v)*15+')')
-       attr('lift','d','M240 110V'+(70-v*30))
-       move('tip','translate(0 '+(1-v)*30+')')
-     }
-     if(name==='light'){
-       attr('switchArm','d','M180 70L'+(267+v*13)+' '+(20+50*v))
-       attr('lamp','fill',v>.99?'#ffe777':'#62748c')
-     }
-     if(name==='wind'?i&&(duration||resume):k<1)frame=requestAnimationFrame(step)
-     else{frame=null;pause.textContent='پخش'}
-   }
-   step(start);last=i
  }
- lab.querySelector('.controls').hidden=false
+ const duration=()=>name==='wind'?3/Math.max(1,selected):name==='train'?1.8*(selected+1)+1:8
+ if(name==='gear'){time.dataset.cuts='[0.25,0.5]';time.dataset.endHold='1200'}
+ if(name==='light')time.dataset.cuts='[0.5]'
+ const diagram=lab.querySelector('svg')
+ window.timelineStage(diagram,time)
+ const clock=window.lessonTimeline(time,draw,duration,diagram)
+ time.hidden=lab.querySelector('.controls').hidden=false
  btns.forEach((b,i)=>b.onclick=()=>{
-   btns.forEach(x=>x.setAttribute('aria-pressed',x===b))
-   lab.querySelector('[role=status]').textContent=b.dataset.out
-   animate(i)
+   if(name==='gear'||name==='light')return clock.seek(positions[i])
+   select(i)
+   time.hidden=name==='wind'&&i===0
+   if(time.hidden)clock.seek(0)
+   else clock.restart()
  })
- btns[0].click()
+ select(name==='wind'?1:0)
+ draw(0)
 })()

@@ -194,15 +194,16 @@ export function orchard(art,recent){
  host.addEventListener('click',event=>{if(dragged&&event.detail)event.preventDefault()},true)
  get('turnRight').onclick=()=>rotate(circle)
  get('turnLeft').onclick=()=>rotate(-circle)
- function updatePause(){
-   get('stopGarden').textContent=paused?'▷':'Ⅱ'
-   get('stopGarden').setAttribute('aria-label',paused?'پخش حرکت':'توقف حرکت')
-   wake()
+ host.tabIndex=0
+ host.setAttribute('role','group')
+ host.setAttribute('aria-label','درخت من، با کلید فاصله حرکت رو نگه دار یا ادامه بده.')
+ function toggleMotion(){paused=!paused;wake()}
+ host.addEventListener('click',event=>{if(!dragged&&event.target===host)toggleMotion()})
+ host.onkeydown=event=>{
+  if(event.target===host&&event.key===' '){event.preventDefault();if(!event.repeat)toggleMotion()}
  }
- get('stopGarden').onclick=()=>{paused=!paused;updatePause()}
- updatePause()
  new IntersectionObserver(entries=>{
-   visible=entries[0].isIntersecting
+   visible=entries.at(-1).isIntersecting
    if(visible){render();wake()}
  }).observe(host)
  new ResizeObserver(()=>{

@@ -1,10 +1,8 @@
 import {roomState} from './room.mjs'
 import {pump} from './pump.mjs'
 const panel=document.querySelector('#crank')
-const [play,reset]=panel.querySelectorAll('button')
 const slider=panel.querySelector('input')
 const buttons=document.querySelectorAll('[data-angle]')
-let frame
 function draw(angle){
  const state=pump(angle)
  slider.value=angle
@@ -13,31 +11,10 @@ function draw(angle){
  buttons.forEach((button,index)=>button.setAttribute('aria-pressed',state.stage===index))
  document.querySelector('#pumpNote').textContent=slider.getAttribute('aria-valuetext')
 }
-function stop(){
- cancelAnimationFrame(frame)
- frame=null
- play.textContent=+slider.value===360?'دوباره':'پخش'
-}
-function seek(angle){draw(angle);stop()}
+const {seek}=window.lessonTimeline(slider,angle=>draw(Math.floor(angle)),()=>40)
 buttons.forEach(button=>button.onclick=()=>seek(+button.dataset.angle))
-slider.oninput=()=>seek(+slider.value)
-reset.onclick=()=>seek(0)
-play.onclick=()=>{
- if(frame)return stop()
- const start=performance.now(),offset=+slider.value%360
- play.textContent='مکث'
- function advance(now){
-  const angle=Math.min(360,offset+Math.max(0,Math.floor((now-start)/40)))
-  if(angle!==+slider.value)draw(angle)
-  if(angle===360)stop()
-  else frame=requestAnimationFrame(advance)
- }
- frame=requestAnimationFrame(advance)
-}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
-new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(panel)
-panel.querySelector('.cycleTools').hidden=document.querySelector('#pumpStops').hidden=false
-seek(0)
+panel.querySelector('.cycleTools').hidden=false
+draw(0)
 for(const lab of document.querySelectorAll('#iceLab, #contactLab')){
  const views=lab.querySelectorAll('figure')
  const choices=lab.querySelectorAll('button')

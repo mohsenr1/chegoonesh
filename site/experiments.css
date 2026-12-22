@@ -26,3 +26,7 @@
 
 
 .eBar[hidden],#shutterModel[hidden]{display:none}
+
+.comparisonView .eScene{cursor:pointer}
+.comparisonView [data-time]{margin-block:0}
+.comparisonView [data-time] input.lessonTrack{border-radius:6px}

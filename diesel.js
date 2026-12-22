@@ -61,13 +61,6 @@ const seek=value=>{
 }
 document.querySelectorAll('[data-seek]').forEach(b=>b.onclick=()=>seek(+b.dataset.seek))
 el('stepFrame').onclick=()=>seek(+el('cycleTime').value===400?0:+el('cycleTime').value+1)
-el('speedFactor').onchange=()=>{if(el('cyclePlay').textContent==='مکث'){el('cyclePlay').click();el('cyclePlay').click()}}
-for(const b of document.querySelectorAll('[data-replay]'))b.onclick=()=>{
- const play=el('cyclePlay')
- if(play.textContent==='مکث')play.click()
- else{if(+el('cycleTime').value===400)seek(0);play.click()}
-}
-new MutationObserver(()=>document.querySelectorAll('[data-replay]').forEach(b=>b.textContent=el('cyclePlay').textContent)).observe(el('cyclePlay'),{childList:true})
 for(const scrub of document.querySelectorAll('[data-crank]'))scrub.oninput=()=>seek(+scrub.value)
 const parts=[...document.querySelectorAll('[data-component]')]
 for(const b of parts)b.onclick=()=>{
@@ -96,7 +89,6 @@ if('IntersectionObserver' in window){
  observer.observe(el('engineBench'))
 }
 
-let pumpFrame
 function pumpDraw(t){
  const angle=t*Math.PI/180,dx=36*Math.sin(angle)
  attr('pumpBar','transform','translate('+dx+' 0)')
@@ -110,22 +102,9 @@ function pumpDraw(t){
  const text=v<-.001?'راست آب می‌گیره، چپ پس می‌ده.':v>.001?'چپ آب می‌گیره، راست پس می‌ده.':'میله جهتش رو عوض می‌کنه.'
  if(el('pumpNote').textContent!==text)el('pumpNote').textContent=text
 }
-function halt(){cancelAnimationFrame(pumpFrame);pumpFrame=null;el('pumpPlay').textContent='پخش پمپ'}
-el('pumpPlay').onclick=()=>{
- if(pumpFrame)return halt()
- const start=performance.now()-(+el('pumpTime').value%360)*20
- el('pumpPlay').textContent='مکث'
- function tick(now){
-  const t=Math.min(360,(now-start)/20)
-  pumpDraw(t)
-  if(t===360)halt()
-  else pumpFrame=requestAnimationFrame(tick)
- }
- pumpFrame=requestAnimationFrame(tick)
-}
-el('pumpTime').oninput=e=>{halt();pumpDraw(+e.target.value)}
-el('pumpBack').onclick=()=>{halt();pumpDraw(0)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()})
+const pumpBar=el('pumpTime').parentElement
+const pumpStage=window.timelineStage(pumpBar.previousElementSibling.querySelector('svg'),pumpBar)
+lessonTimeline(el('pumpTime'),pumpDraw,()=>20,pumpStage)
 pumpDraw(0)
 
 let camIndex=0

@@ -160,7 +160,19 @@ for(const g of parts)g.userData.radius=new T.Box3().setFromObject(g).getBounding
 const demo=document.createElement('div')
 demo.className='eBar'
 get('description').after(demo)
+const shutter=get('curtainTime').cloneNode()
+shutter.id='modelTime'
+shutter.hidden=true
+view.append(shutter)
+const shutterTimeline=window.lessonTimeline(shutter,value=>{
+ shutter.value=Math.round(value)
+ window.dispatchEvent(new CustomEvent('shutterPosition',{detail:value}))
+ shutter.setAttribute('aria-valuetext',get('curtainTime').getAttribute('aria-valuetext'))
+},()=>6,view,canvas)
 function select(i){
+ shutter.hidden=i!==6
+ if(i===6)shutterTimeline.restart()
+ else shutterTimeline.stop()
  demo.replaceChildren()
  demo.hidden=i!==2&&i!==6
  if(!demo.hidden){
@@ -172,7 +184,7 @@ function select(i){
      button.onclick=()=>{
        choice.selectedIndex=option.index
        choice.dispatchEvent(new Event('change'))
-       if(i===6){get('curtainTime').value=0;get('curtainPlay').click()}
+       if(i===6)shutterTimeline.restart()
      }
      demo.append(button)
    }
@@ -258,6 +270,6 @@ window.addEventListener('cameraExposure',({detail:{open,close,radius}})=>{
  draw()
 })
 get('shutterModel').hidden=false
-get('shutterModel').onclick=()=>{select(6);demo.children[get('timeChoice').selectedIndex].click()}
+get('shutterModel').onclick=()=>select(6)
 window.dispatchEvent(new Event('cameraReady'))
 }

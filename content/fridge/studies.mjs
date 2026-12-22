@@ -48,6 +48,15 @@ const phases=[
  ['outside','اگه لولهٔ گرم توی حیاط باشه چی؟',room,'فلش دوم از کدوم طرف دیوار شروع می‌شه؟','رها می‌خواد اتاق رو خنک کنه. در این طرحِ کولر، بخش سرد از اتاق سه واحد گرما می‌گیره. بخش گرم چهار واحد رو به حیاط می‌ده. پس اتاق سه واحد از دست داده. حالا توی آزمایش پایین هر دو بخش رو به یک اتاق برگردون.']
 ]
 const stops=[0,110,240,320]
+const boundaries=stops.slice(1).map((end,i)=>{
+ let start=stops[i]
+ while(end-start>1){
+  const mid=Math.floor((start+end)/2)
+  if(pump(mid).stage===i)start=mid
+  else end=mid
+ }
+ return end/360
+})
 function contact(temp){
  const tone=temp<4?sky:temp>4?red:ice
  const arrow=temp===4?'M137 76h46M137 92h46':temp>4?'M106 84H214l-14-12m14 12-14 12':'M214 84H106l14-12m-14 12 14 12'
@@ -74,9 +83,9 @@ function thermo(){
 export function studies(){
  return `<link rel="stylesheet" href="fridge.css"><nav class="coldNav"><a href="#pump">درون موتور</a><a href="#thermo">ترمودینامیک</a><a href="#states">راز جوشیدن</a><a href="#openDoor">درِ باز</a><a href="#compareMechanism">شمارش گرما</a><a href="#yak">یخچال ایرانی</a><a href="#jazari">پمپ‌های قدیمی</a></nav>
  <section id="pump" class="cold"><h2>${svg(wheel,'محور')}چرا با پایین رفتن پیستون، شیر فوراً باز نمی‌شه؟</h2>
- <div class="coldGrid"><div id="crank">${svg(pump(0).art,'برش کمپرسور پیستونی',312)}
- <div class="cycleTools" hidden><button>پخش</button><input type="range" min="0" max="360" value="0" dir="ltr" aria-label="زاویهٔ چرخش محور"><button>از اول</button></div></div>
- <div><p>رها دایرهٔ پایین رو پیدا کرد. موتور برقی محور وسطش رو می‌چرخونه. یک سرِ میله دور محور می‌چرخه و سر دیگه‌ش قطعه‌ای رو بالا و پایین می‌بره. اسم این قطعه «پیستون»ه.</p><p>دو خط زرد، شیرهای یک‌طرفه‌ان. هر کدوم فقط از یک طرف باز می‌شن. فشار یعنی نیرو روی هر تکهٔ هم‌اندازه از سطح. ستون کنار تصویر فشار بخار رو با فشار ورودی مقایسه می‌کنه.</p><div id="pumpStops" hidden>${stops.map(angle=>`<button data-angle="${angle}">${pump(angle).label}</button>`).join('')}</div><output id="pumpNote"></output></div></div>
+ <div class="coldGrid"><div id="crank" class="motionView">${svg(pump(0).art,'برش کمپرسور پیستونی',312)}
+ <div class="cycleTools" hidden><input type="range" min="0" max="360" value="0" data-cuts="${JSON.stringify(boundaries)}" dir="rtl" aria-label="زاویهٔ چرخش محور"><div id="pumpStops">${stops.map((angle,i)=>`<button data-angle="${angle}">${['انبساط','ورود','تراکم','خروج'][i]}</button>`).join('')}</div></div></div>
+ <div><p>رها دایرهٔ پایین رو پیدا کرد. موتور برقی محور وسطش رو می‌چرخونه. یک سرِ میله دور محور می‌چرخه و سر دیگه‌ش قطعه‌ای رو بالا و پایین می‌بره. اسم این قطعه «پیستون»ه.</p><p>دو خط زرد، شیرهای یک‌طرفه‌ان. هر کدوم فقط از یک طرف باز می‌شن. فشار یعنی نیرو روی هر تکهٔ هم‌اندازه از سطح. ستون کنار تصویر فشار بخار رو با فشار ورودی مقایسه می‌کنه.</p><output id="pumpNote"></output></div></div>
  <details><summary>چهار لحظه از یک دور رو کنار هم ببین</summary><div class="coldGrid">${['کمی بخار بالای پیستون می‌مونه. اول باید جا باز کنه و فشارش کم بشه.','حالا فشار لولهٔ ورودی می‌تونه شیر رو باز کنه. بخار از لولهٔ سرد وارد می‌شه.','پیستون بالا می‌آد. همون مقدار بخار جای کمتری داره. فشار و دماش بالا می‌ره.','وقتی فشار به اندازهٔ کافی بالا رفت، شیر خروجی راه لولهٔ داغ رو باز می‌کنه.'].map((note,index)=>`<figure>${svg(pump(stops[index]).art,note,312)}<figcaption>${note}</figcaption></figure>`).join('')}</div><p>این یک نمونهٔ پیستونیه. فشار خروجی رو سه برابر فشار مطلق ورودی فرض کردیم. حرکت آهسته‌ست و شیرها بی‌درنگ باز و بسته می‌شن. رنگ‌ها برای تشخیص مرحله‌ان. موتور، سیم‌پیچ و پوسته رو نمی‌بینی.</p></details></section>
  <section id="states" class="cold"><h2>${svg(tube(23),'مایع و بخار')}داخل لوله چه خبره؟</h2><div class="coldGrid">${phases.map(card).join('')}</div><a href="https://assets.danfoss.com/documents/latest/89440/AB137786416217en-000501.pdf">راهنمای فنی دانفوس، چرخهٔ سرمایش ↗</a></section>${thermo()}${roomLab()}`
 }

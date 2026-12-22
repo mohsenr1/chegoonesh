@@ -9,7 +9,6 @@
 #tree #stat{color:#ffdf8b;font-weight:700;font-size:14px}
 .gardenTools{top:auto;bottom:10px;border-radius:7px;background:#031f32de;padding:3px;gap:5px;font-size:13px}
 .gardenTools button{background:#123c4e;color:#fbf5df;border:1px solid #ffffff42;min-width:38px;padding:0;font:22px/1 Arial}
-#stopGarden{font-size:15px}
 .gardenTools button:hover{color:#ffe06a}
 .bud{position:absolute;display:grid;place-items:center;width:clamp(39px,5vw,58px);aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--depth));border-radius:50%;background:linear-gradient(130deg,#fffece,#f6ad35 50%,#bd6627);box-shadow:0 3px 7px #102343aa,inset 0 0 0 1px #fff7cb;touch-action:pan-y}
 .bud:before{content:'';position:absolute;border-radius:50%;border:2px solid #ffd877;width:15%;height:15%;bottom:97%}
@@ -49,3 +48,5 @@
 #orchard.stillGarden .bud{position:relative;transform:none}
 #orchard.stillGarden canvas{display:none}
 
+
+#orchard:focus-visible{outline:2px solid white;outline-offset:-4px}

@@ -78,3 +78,78 @@ button[aria-pressed=true]{color:var(--accent);background:var(--tint);border-colo
 @media(max-width:560px){#account svg{display:none}#account{padding:4px 6px;font-size:12px}.barInner{gap:3px}.barTools{gap:3px}}
 @media(max-width:390px){.barTools a{font-size:0;gap:2px}.barTools a svg{display:block;width:16px}.barTools #count{padding:0 4px}.brand{font-size:17px;gap:4px}.brand svg{width:21px}.barTools #menu,.barTools #mode{width:30px}}
 
+
+body main input.lessonTrack{display:block}
+body main input.lessonTrack[hidden]{display:none}
+
+/* Chapter links and stage selectors share an underline for orientation. */
+body main .chapters a{
+ background:transparent;border:0;border-radius:0;border-block-end:1px solid var(--line);min-height:44px
+}
+body main .chapters a:hover{color:var(--accent);border-color:currentColor}
+body main [data-select] button{
+ color:var(--sub);background:transparent;box-shadow:none;border:0;border-radius:0;
+ border-block-end:3px solid transparent;padding:6px 8px;min-height:44px;margin:0
+}
+body main [data-select] button:hover{color:var(--accent);background:var(--tint)}
+body main [data-select] button[aria-pressed=true]{
+ color:var(--accent);border-color:currentColor;font-weight:750
+}
+
+/* The track sits inside the player, clear of the model and its labels. */
+.scenePlayer{position:relative;background:#15243a}
+#airDeck{position:absolute;inset:auto 0 0;z-index:2}
+body main .scenePlayer input.lessonTrack[type=range]{background-color:transparent}
+.scenePlayer .deck{background:transparent;padding:0 12px}
+body main input.lessonTrack[type=range]{
+ box-sizing:border-box;direction:rtl;appearance:none;min-height:44px;width:100%;margin:0;
+ background:rgba(7,24,41,.78) var(--track,linear-gradient(#79d8ec,#79d8ec)) center / calc(100% - 20px) 5px no-repeat;
+ cursor:pointer;border:0;border-radius:0
+}
+body main .flightDeck:not(.flat) .flightBar input{flex:0 0 100%}
+body main .flightDeck.flat .flightBar input{display:none}
+body main input.lessonTrack::-webkit-slider-thumb{appearance:none;background:white;width:18px;height:18px;border:2px solid #166986;border-radius:50%}
+body main input.lessonTrack::-moz-range-track{background:transparent}
+body main input.lessonTrack::-moz-range-thumb{background:white;width:14px;height:14px;border:2px solid #166986;border-radius:50%}
+.scenePlayer .strip{justify-content:center;gap:2px;padding:0 5px 5px;border:0}
+body main .scenePlayer .strip button{
+ background:transparent;color:#dae6f0;min-height:44px;padding:4px 7px;border:0;box-shadow:none
+}
+body main .scenePlayer .strip button[aria-pressed=true]{color:#79edff;text-decoration:underline;text-underline-offset:4px;font-weight:800}
+body main .scenePlayer .strip button:hover{background:#203f57}
+.scenePlayer :focus-visible,.lessonTrack:focus-visible{outline:2px solid white;outline-offset:-3px}
+.theatre .home{margin-inline:12px}
+@media(forced-colors:active){body main input.lessonTrack[type=range]{appearance:auto}}
+
+/* Fading the controls leaves the drawing and its hit area stationary. */
+.timelineChrome{opacity:1;transition:opacity 140ms ease-out}
+[data-timeline-playing] .timelineChrome{
+ opacity:0;pointer-events:none;transition:opacity 320ms ease-in 350ms
+}
+[data-timeline-playing]:is([data-timeline-peek],:has(:focus-visible)) .timelineChrome{
+ opacity:1;pointer-events:auto;transition:opacity 140ms ease-out
+}
+@media (hover:hover) and (pointer:fine){
+ [data-timeline-playing]:hover .timelineChrome{opacity:1;pointer-events:auto;transition:opacity 140ms ease-out}
+}
+@media (prefers-reduced-motion:reduce){.timelineChrome{transition:none!important}}
+
+/* Only the drawing defines the stage size, including while paused. */
+.timelineStage,.flowPlayer{position:relative;isolation:isolate;border-radius:6px;overflow:hidden}
+.timelineStage>svg{display:block;width:100%;margin:0;cursor:pointer}
+.timelineStage>input.lessonTrack,.flowPlayer>input.lessonTrack,
+body main .timelineStage>:is(.eBar,.dBar),.sceneOverlay,.motionView>.cycleTools{
+ position:absolute;inset:auto 0 0;z-index:2;margin:0
+}
+body main .timelineStage :is(.eBar,.dBar) input.lessonTrack{width:100%;max-width:none}
+body main :is(.sceneOverlay,.motionView>.cycleTools){
+ background:linear-gradient(transparent,rgba(5,20,36,.83) 45%,rgba(5,20,36,.95));
+ padding:0 6px 3px
+}
+body main :is(.sceneOverlay,.cycleTools) input.lessonTrack[type=range]{
+ min-height:32px;height:32px;background-color:transparent;filter:drop-shadow(0 1px 2px #071628)
+}
+body main .sceneOverlay .deck{padding:0}
+body main .sceneOverlay .strip{padding:0;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:thin}
+body main .sceneOverlay .strip button{flex:none;min-height:34px;padding:2px 6px}
+@media(max-width:480px){body main .sceneOverlay .strip button{font-size:12px;padding-inline:4px}}

@@ -87,7 +87,6 @@ article i{font-style:normal;color:var(--accent);margin-left:8px}
 .caption output{color:var(--accent);font-size:14px}
 .deck{background:var(--muted)}
 .deck input{flex:1;min-width:50px;direction:ltr}
-.theatre .play{color:white;background:var(--primary);min-width:68px}
 .theatre small{color:var(--sub);font-weight:400;padding:5px 14px;display:block;font-size:12px}
 .bench,.experiment{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .bench,#ccd,.optic{padding:18px}
@@ -151,3 +150,5 @@ main>section:is(#studio,#tree){padding:18px;margin-block:16px;background:var(--m
 
 
 
+
+.scenePlayer:has(.sceneOverlay) .screen{height:clamp(335px,40vw,465px)}

@@ -29,7 +29,7 @@
 #aviation .componentTitle{font-size:15px}
 #aviation #pieces button:first-child{grid-column:1/-1}
 #aviation #pieces button{padding:3px 6px}
-#motion,#airDeck{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0}
+#motion{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0}
 #motion button{flex:1;white-space:nowrap;padding:6px 9px}
 #motion .pic{width:30px;margin-inline-end:6px}
 #airTime{flex:1}
@@ -45,9 +45,7 @@
 #windInputs input{width:100%;min-width:0}
 #windInputs output{color:var(--accent);min-width:46px}
 #windInputs p{font-size:15px}
-#flow{stroke-dasharray:13 6;animation:airflow 1.8s linear infinite}
-#flow.paused{animation-play-state:paused}
-@keyframes airflow{to{stroke-dashoffset:-114}}
+#flow{stroke-dasharray:13 6}
 #balanceInputs{margin:14px auto}
 #balanceInputs label{display:inline-flex;align-items:center;gap:8px;margin:6px}
 #balanceInputs select{direction:rtl}
@@ -84,3 +82,16 @@
 #aviation .airExperiment [role=group] button{font-size:14px}
 #aviation .airExperiment [role=group] button:not([aria-pressed=true]){padding:6px 10px}
 @media(max-width:480px){#aviation .flightBar button{padding-inline:7px}}
+.airPlayer{min-width:0;display:flex;flex-direction:column}
+.airPlayer .viewer{flex:1}
+.airPlayer:has(+[hidden]){grid-column:1/-1}
+.flightDeck:not(.flat) canvas{border-radius:6px}
+.flightDeck .flightBar{margin-top:0}
+body main .flightDeck .flightBar input.lessonTrack{border-radius:0 0 6px 6px}
+
+.flowPlayer{min-width:0;background:#142f48;border-radius:6px;overflow:hidden}
+.flowPlayer svg{cursor:pointer}
+
+
+.flightDeck .flightBar{position:relative;padding-top:6px}
+.flightDeck:not(.flat) .flightBar input.lessonTrack{position:absolute;bottom:100%;inset-inline:0;z-index:2}

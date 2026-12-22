@@ -2,16 +2,22 @@
  const get=id=>document.getElementById(id)
  const lab=document.querySelector('[data-cycle]')
  const steps=[...get('cycleSteps').children]
+ const modelSteps=get('modelSteps')
+ const groups=[steps]
+ if(modelSteps){
+  modelSteps.append(...steps.map(button=>button.cloneNode(true)))
+  groups.push([...modelSteps.children])
+ }
  const notes=[...get('sequence').querySelectorAll('li')]
- const slider=get('cycleTime'),play=get('cyclePlay')
+ const slider=get('cycleTime')
  const move=(id,transform)=>get(id).setAttribute('transform',transform)
- let frame,previous=-1
+ let previous=-1
  function draw(value){
    const phase=window.dieselLab?window.dieselLab.state(value*1.8).phase:Math.min(3,Math.floor(value/100)),part=value/100-phase
    slider.value=value
    if(previous!==phase){
      previous=phase
-     steps.forEach((button,index)=>button.setAttribute('aria-pressed',index===phase))
+     for(const group of groups)group.forEach((button,index)=>button.setAttribute('aria-pressed',index===phase))
      get('cycleNote').textContent=notes[phase].textContent
      slider.setAttribute('aria-valuetext',steps[phase].textContent)
    }
@@ -35,31 +41,18 @@
      move('hand','rotate('+ticks*12+' 390 124)')
    }
  }
- function stop(){
-   cancelAnimationFrame(frame)
-   frame=null
-   play.textContent=+slider.value===400?'پخش دوباره':'پخش'
+ const {seek,changeRate,attach}=lessonTimeline(slider,draw,()=>28/(window.dieselLab?.rate()||1))
+ if(get('speedFactor'))get('speedFactor').onchange=changeRate
+ if(modelSteps){
+  const canvas=get('dCanvas')
+  attach(document.querySelector('#modelTools [data-crank]'),canvas,canvas)
+  for(const scrub of document.querySelectorAll('.dBar [data-crank]')){
+   const bar=scrub.parentElement
+   const stage=window.timelineStage(bar.previousElementSibling.querySelector('svg'),bar)
+   attach(scrub,stage)
+  }
  }
- function seek(value){draw(value);stop()}
- steps.forEach((button,index)=>button.onclick=()=>seek(index*100+50))
- slider.oninput=()=>seek(+slider.value)
- get('cycleReset').onclick=()=>seek(0)
- play.onclick=()=>{
-   if(frame)return stop()
-   const start=performance.now(),offset=+slider.value===400?0:+slider.value
-   const rate=window.dieselLab?.rate()||1
-   const still=!window.dieselLab&&matchMedia('(prefers-reduced-motion: reduce)').matches
-   function advance(now){
-     const value=Math.min(400,offset+Math.max(0,now-start)*rate/28)
-     draw(still&&value<400?Math.floor(value/100)*100+50:value)
-     if(value<400)frame=requestAnimationFrame(advance)
-     else stop()
-   }
-   play.textContent="مکث"
-   advance(start)
- }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
- if(lab.dataset.cycle==='fridge')new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(lab)
+ for(const group of groups)group.forEach((button,index)=>button.onclick=()=>seek(index*100+50))
  const find=get('findStep')
  const answers=[...find.querySelectorAll('button')]
  answers.forEach((button,index)=>button.onclick=()=>{
@@ -69,6 +62,6 @@
    result.textContent=(index===Number(find.dataset.target)?'درست پیداش کردی! ':'دوباره به مدل نگاه کن. ')+notes[index].textContent
  })
  find.hidden=false
- get('cycleSteps').hidden=document.querySelector('.cycleTools').hidden=false
- draw(lab.dataset.cycle==='watch'?0:50)
+ document.querySelector('.cycleTools').hidden=false
+ draw(0)
 })()

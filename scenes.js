@@ -401,31 +401,30 @@ function init(node){
  const sun=new T.DirectionalLight(0xfff8d6,2.1);sun.position.set(-5,8,4);scene.add(sun)
  const panel=document.createElement('div')
  panel.className='theatre'
- panel.innerHTML='<div class="screen"></div><div class="strip"></div><div class="caption"><strong></strong><p></p><output></output></div><div class="deck"><button class="play">پخش</button><input type="range" dir="ltr" min="0" max="1000" aria-label="زمان پویانمایی"><button class="home">نمای اول</button></div><small>برای چرخاندن بکش • مدل آموزشی، بدون مقیاس</small>'
+ panel.innerHTML='<div class="scenePlayer"><div class="screen"></div><div class="deck"><input type="range" dir="rtl" min="0" max="1000" aria-label="زمان پویانمایی"></div><div class="strip"></div></div><div class="caption"><strong></strong><p></p><output></output></div><button class="home">نمای اول</button><small>برای مکث یا ادامه روی مدل بزن. برای چرخاندن بکش. اندازه‌ها واقعی نیستن.</small>'
  const icon=node.querySelector('h2 .pic').cloneNode(true)
  panel.querySelector('.caption').prepend(icon)
- const q=s=>panel.querySelector(s),screen=q('.screen'),slider=q('input'),play=q('.play')
+ const q=s=>panel.querySelector(s),screen=q('.screen'),slider=q('input')
  const canvas=renderer.domElement
  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',node.querySelector('h2').textContent)
  screen.append(canvas)
  const buttons=stages.map(([label],i)=>{
  const b=document.createElement('button');b.textContent=label;b.onclick=()=>jump(i);q('.strip').append(b);return b
  })
- let index=0,progress=isMap?1:0,frame,start,playing=false
+ let index=0,progress=isMap?1:0,frame,start,timeline
  const paint=()=>{
  const output=model.update(progress,index)
  renderer.render(scene,camera)
  if(output)q('output').textContent=output
  slider.value=progress*1000
+ slider.setAttribute("aria-valuetext",stages[index][0])
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
  q('.caption strong').textContent=stages[index][0]
  q('.caption p').textContent=stages[index][2]
  }
- function stop(){cancelAnimationFrame(frame);playing=false;play.textContent='پخش'}
+ function stop(){cancelAnimationFrame(frame);timeline?.stop()}
  function tick(now){
- progress=clamp((now-start)/(isMap?850:15500))
- if(!isMap)index=stages.findLastIndex(([,at])=>at<=progress)
- if(index<0)index=0
+ progress=clamp((now-start)/850)
  paint()
  if(progress<1)frame=requestAnimationFrame(tick);else stop()
  }
@@ -435,13 +434,20 @@ function init(node){
  if(isMap&&!reduced.matches){progress=0;start=performance.now();frame=requestAnimationFrame(tick)}
  paint()
  }
- play.onclick=()=>{
- if(playing)return stop()
- if(progress>=1)progress=0
- playing=true;start=performance.now()-progress*15500;play.textContent='مکث';frame=requestAnimationFrame(tick)
- }
- slider.oninput=()=>{stop();progress=+slider.value/1000;index=Math.max(0,stages.findLastIndex(([,at])=>at<=progress));paint()}
- if(isMap){slider.hidden=true;play.hidden=true;q('small').textContent='کره رو بچرخون • مکان‌ها تقریبی‌اند و مسیر تأمین یک محصول مشخص نیستن.'}
+ if(!isMap){
+  const overlay=document.createElement('div')
+  overlay.className='sceneOverlay'
+  q('.scenePlayer').append(overlay)
+  overlay.append(q('.deck'),q('.strip'))
+  slider.dataset.endHold='1800'
+  timeline=window.lessonTimeline(slider,value=>{
+   progress=value/1000
+   index=Math.max(0,stages.findLastIndex(([,at])=>at<=progress))
+   paint()
+  },()=>15.5,screen,canvas)
+  const cuts=stages.slice(1).map(([,at])=>at).filter(at=>at>0&&at<1)
+  slider.style.setProperty('--track',window.chapterTrack(cuts))
+ }else{q('.deck').hidden=true;q('small').textContent='کره رو بچرخون • مکان‌ها تقریبی‌اند و مسیر تأمین یک محصول مشخص نیستن.'}
  q('.home').onclick=()=>jump(0)
  let prev
  canvas.onpointerdown=e=>{prev=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
@@ -469,7 +475,7 @@ function init(node){
  })
  resize()
  new ResizeObserver(resize).observe(screen)
- new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(panel)
+ if(isMap)new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(panel)
 }
 for(const id in scripts){
  const node=document.getElementById(id)

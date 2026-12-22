@@ -80,3 +80,8 @@ main.cameraPage>.firstShot{display:grid;grid-template-columns:1.25fr 1fr;align-i
 #colors button:nth-child(3)[aria-pressed=true]{background:#1f52bd;color:white}
 @media(max-width:420px){#photoControls fieldset button{font-size:12px}#photoControls legend{width:44px}}
 
+body main #modelTime{position:absolute;inset:auto 0 55px;z-index:3}
+#curtainTools .eBar{margin-top:8px}
+#curtainReset{display:grid;place-items:center;width:44px;height:44px;padding:0}
+#curtainReset svg{width:21px;height:21px;margin:0}
+body main #curtainTime.lessonTrack{height:24px;min-height:24px;background-color:transparent;filter:drop-shadow(0 1px 2px #071628)}

@@ -89,8 +89,8 @@ export function startLabs(source){
   const tabs=[...panel.querySelectorAll('[role=group] button')]
   const deck=document.createElement('div')
   deck.className='flightDeck'
-  deck.hidden=true
-  deck.innerHTML='<canvas tabindex="0" role="img"></canvas><div class="flightBar"><button>پخش</button><input type="range" min="0" max="1000" dir="ltr" aria-label="زمان آزمایش"><button>از اول</button><button>نمای شکل</button></div><small>برای چرخاندن مدل، روی تصویر بکش یا از کلیدهای جهت‌دار استفاده کن.</small>'
+  panel.classList.add('inFlight')
+  deck.innerHTML='<canvas tabindex="0" role="img"></canvas><div class="flightBar"><input type="range" min="0" max="1000" dir="rtl" aria-label="زمان آزمایش"><button>بازنشانی نما و زمان</button><button>نمای شکل</button></div><small>برای مکث یا ادامه روی مدل بزن. برای چرخاندن بکش یا از کلیدهای جهت‌دار استفاده کن.</small>'
   panel.firstElementChild.after(deck)
   const speed=document.createElement('select')
   speed.setAttribute('aria-label','سرعت نمایش')
@@ -100,7 +100,7 @@ export function startLabs(source){
   deck.querySelector('.flightBar').append(speed)
   const canvas=deck.querySelector('canvas')
   const context=canvas.getContext('2d')
-  const [play,reset,toggle]=deck.querySelectorAll('button')
+  const [reset,toggle]=deck.querySelectorAll('button')
   const slider=deck.querySelector('input')
   const scene=new Three.Scene()
   scene.add(new Three.HemisphereLight(0xfffaff,0x9dc2fa,1.8))
@@ -108,8 +108,8 @@ export function startLabs(source){
   put(scene,new Three.DirectionalLight(0x78ddff,2),4,2,-6)
   const camera=new Three.OrthographicCamera(-6,6,3.2,-3.2,.1,80)
   camera.position.z=25
-  let mode=0,view,update,visible=false,flat=false,running=!reduced.matches
-  let yaw=0,pitch=0,time=.5,frame,previous
+  let mode=0,view,update,visible=false,flat=false
+  let yaw=0,pitch=0,time=reduced.matches?.5:0
   function rebuild(){
    if(view){
     scene.remove(view)
@@ -133,49 +133,33 @@ export function startLabs(source){
    context.drawImage(renderer.domElement,0,0)
    annotate(context,id,mode,time,yaw,pitch)
    slider.value=Math.round(time*1000)
-   deck.hidden=false
-   panel.classList.add('inFlight')
+
   }
-  function loop(now){
-   const continuous=id==='temperature'||(id==='power'&&mode!==1)
+  slider.value=time*1000
+  const timeline=window.lessonTimeline(slider,value=>{
+   time=value/1000
+   draw()
+  },()=>{
    const rate=id==='temperature'&&mode===2?Math.sqrt(308.15/288.15):1
-   if(previous)time+=rate*Number(speed.value)*Math.min(now-previous,100)/6500
-   if(time>=1){
-    if(continuous)time%=1
-    else{time=1;running=false;play.textContent='پخش دوباره';draw();return}
-   }
-   previous=now
-   draw()
-   frame=requestAnimationFrame(loop)
-  }
-  function refresh(){
-   cancelAnimationFrame(frame)
-   previous=0
-   play.textContent=running?'مکث':'پخش'
-   if(!visible||flat)return
-   draw()
-   if(running)frame=requestAnimationFrame(loop)
-  }
+   return 6.5/(rate*Number(speed.value))
+  },canvas,canvas)
+  speed.onchange=timeline.changeRate
   canvas.width=900
   canvas.height=480
   tabs.forEach((button,index)=>button.addEventListener('click',()=>{
    mode=index
-   time=reduced.matches?.5:0
-   running=!reduced.matches
    yaw=pitch=0
    if(view)rebuild()
-   refresh()
+   timeline.restart()
   }))
-  play.onclick=()=>{if(time>=1)time=0;running=!running;refresh()}
-  reset.onclick=()=>{yaw=pitch=time=0;speed.value='1';running=false;refresh()}
-  slider.oninput=()=>{time=slider.value/1000;running=false;refresh()}
+  reset.onclick=()=>{yaw=pitch=0;speed.value='1';timeline.seek(0)}
   toggle.onclick=()=>{
    flat=!flat
    speed.hidden=flat
    deck.classList.toggle('flat',flat)
    panel.classList.toggle('inFlight',!flat)
    toggle.textContent=flat?'نمای سه‌بعدی':'نمای شکل'
-   refresh()
+   draw()
   }
   function rotate(horizontal,vertical){
    yaw+=horizontal
@@ -190,10 +174,11 @@ export function startLabs(source){
    const offset={ArrowLeft:[-.18,0],ArrowRight:[.18,0],ArrowUp:[0,-.18],ArrowDown:[0,.18]}[event.key]
    if(offset){event.preventDefault();rotate(...offset)}
   }
-  new IntersectionObserver(([entry])=>{
+  new IntersectionObserver(entries=>{
+   const entry=entries.at(-1)
    visible=entry.isIntersecting
-   refresh()
-  }).observe(panel)
+   draw()
+  }).observe(canvas)
  }
 }
 

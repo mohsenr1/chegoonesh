@@ -26,7 +26,7 @@
 <fieldset id="distance"><legend>فوکوس</legend><button>چهره‌ها</button><button>انارها</button></fieldset>
 <fieldset id="framing"><legend>کادر</legend><button>همهٔ خانواده</button><button>برش از وسط</button></fieldset>
 <p role="status" id="focusHint"></p>
-<div class="shotActions"><button class="cta" id="shoot">عکس بگیر</button><button id="restart">از اول</button><a class="more" href="#inside">داخل دوربین ←</a></div>
+<div class="shotActions"><button class="cta" id="shoot">عکس بگیر</button><button id="restart">قاب اولیه</button><a class="more" href="#inside">داخل دوربین ←</a></div>
 </div>
 <noscript>انارها به دوربین نزدیک‌ترن. برای اینکه صورت‌ها واضح بیفتن، روی چهره‌ها فوکوس کن. اگه فقط وسط عکس رو نگه داری، بخشی از صورت‌های دو طرف حذف می‌شه.</noscript></div>
 <details><summary><span class="pic" aria-hidden="true" style="background-position:0 0"></span>چرا با عوض کردن فوکوس، یک بخش تار می‌شه؟</summary>نور هر نقطه از صورت باید روی حسگر در یک نقطهٔ کوچک جمع بشه. برای فوکوس، دوربین جای یک یا چند عدسی رو تغییر می‌ده. وقتی روی انار نزدیک فوکوس می‌کنی، نور هر نقطه از صورت‌های دورتر ممکنه روی حسگر پخش بشه. اینجا برای مقایسه، فقط دو فاصله رو نشون دادیم. برش فقط لبه‌های عکس رو حذف می‌کنه و فوکوس رو تغییر نمی‌ده. <a href="lens.html">آزمایش عدسی ←</a></details>
@@ -101,8 +101,8 @@
 <circle cx="305" cy="99" r="52" fill="#0b1c2b" stroke="#90b4c8" stroke-width="6"/><circle id="pupil" cx="305" cy="99" r="38" fill="#ffce69"/>
 <rect x="234" y="196" width="142" height="10" rx="4" fill="#567287"/><rect id="dose" x="234" y="196" width="4.26" height="10" rx="4" fill="#65e6d3"/>
 </svg>
-<div id="curtainTools" hidden><div class="eBar"><button id="curtainPlay">پخش آهسته</button><input id="curtainTime" type="range" dir="ltr" min="0" max="1000" value="500" aria-label="زمان حرکت پرده‌ها"><button id="curtainReset">از اول</button></div>
-<div class="eBar"><label>دریچه <select id="pupilChoice" dir="ltr"><option>f/2</option><option>f/4</option><option>f/8</option></select></label><label>ثانیه <select id="timeChoice" dir="ltr"><option>۱/۳۰</option><option>۱/۱۲۵</option><option>۱/۱۰۰۰</option></select></label></div></div></div>
+<div id="curtainTools" hidden><input id="curtainTime" type="range" dir="rtl" min="0" max="1000" value="500" aria-label="زمان حرکت پرده‌ها">
+<div class="eBar"><label>دریچه <select id="pupilChoice" dir="ltr"><option>f/2</option><option>f/4</option><option>f/8</option></select></label><label>ثانیه <select id="timeChoice" dir="ltr"><option>۱/۳۰</option><option>۱/۱۲۵</option><option>۱/۱۰۰۰</option></select></label><button type="button" id="curtainReset" title="بازنشانی تنظیمات" aria-label="بازنشانی تنظیمات"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1 7"/></svg></button></div></div></div>
 <div><p id="doseResult" role="status">با دریچهٔ ثابت، در یک‌هزارم ثانیه هر ردیف فقط ۳ درصد نور یک‌سی‌ام ثانیه رو می‌گیره. رد حرکت هم به همون نسبت کوتاه‌تره.</p>
 <p>پردهٔ اول راه نور رو باز می‌کنه و دومی با کمی تأخیر دنبالش میاد. در زمان‌های خیلی کوتاه، یک شکاف از روی حسگر می‌گذره. هر ردیف به نوبت نور می‌گیره.</p>
 <a href="#lab">نتیجه روی عکس ↑</a>　<a href="#inside" id="shutterModel" hidden>پرده‌ها در مدل سه‌بعدی ↑</a></div></div>
@@ -193,4 +193,4 @@
 <details><summary><span aria-hidden="true" class="pic" style="background-position:0% 33.333333333333336%"></span>چشم ما هم دیافراگم داره؟</summary>عنبیه، قسمت رنگی چشم، اندازهٔ مردمک رو تغییر می‌ده. توی نور زیاد مردمک کوچک‌تر می‌شه. این کار شبیه تنظیم دریچهٔ لنزه.</details></section>
 <section id="tree"><svg viewBox="0 0 260 195" aria-hidden="true"><ellipse cx="130" cy="181" rx="101" ry="10" fill="#badcb6"/><path d="M128 180Q144 99 118 46M134 143L77 90M133 120L184 68" stroke="#895037" stroke-linecap="round" stroke-width="15" fill="none"/><g fill="#229875"><path d="M96 109Q30 116 25 52Q92 45 96 109"/><path d="M156 94Q149 29 228 33Q219 102 156 94"/><path id="earned" d="M124 68Q60 46 100 1Q158 17 124 68"/></g></svg><h2>🌱 درخت دانایی من</h2><p id="progress">با حل چالش، برگ دوربین رو بگیر.</p><span id="save">پیشرفت فقط در همین مرورگر ذخیره می‌شه. با پاک کردن داده‌ها از بین می‌ره.</span></section>
 <div class="refs sources">منابع درس　<a href="https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-maximum-aperture">دیافراگم ↗</a>　<a href="https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-shutter-speed">راهنمای شاتر نیکون ↗</a></div></main>
-<script src="lesson.js"></script><script src="exposure.js"></script><script defer src="model.js"></script><link rel="stylesheet" href="icons.css"><script defer src="scenes.js"></script></html>
+<script src="lesson.js"></script><script src="timeline.js"></script><script src="exposure.js"></script><script defer src="model.js"></script><link rel="stylesheet" href="icons.css"><script defer src="scenes.js"></script></html>

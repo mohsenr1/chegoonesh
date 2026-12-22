@@ -36,3 +36,4 @@
 #matchPower input{width:20px;height:20px;vertical-align:middle}
 #openDoor .roomPair svg{max-width:350px;margin:auto}
 #openDoor summary{cursor:pointer;font-weight:bold}
+#crank .cycleTools{background:linear-gradient(transparent,#071a2c 46%)}

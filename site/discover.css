@@ -147,10 +147,7 @@
 .cyclePage h1{margin-top:10px}
 .cyclePage #experiment{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:20px;background:var(--muted);padding:16px;border:1px solid var(--line);border-radius:7px;max-width:none}
 .cycleView,.cycleText{min-width:0}
-.cycleTools,#cycleSteps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
-.cycleTools input{flex:1;min-width:60px}
 .cycleText p{margin:5px 0 12px}
-#cycleSteps button{padding:6px 9px}
 #cycleNote{color:var(--accent);min-height:5.6em;margin-top:10px}
 .workIcon{width:48px;height:48px;border-radius:6px;vertical-align:middle;margin-inline-end:10px}
 .cyclePage #sequence{padding:12px 0;border:0}
@@ -168,3 +165,17 @@
 .libraryPages a,#otherResults a{padding:7px 10px;color:var(--accent);background:var(--tint);border-radius:6px}
 
 
+.motionView{position:relative;background:#142f48;border-radius:7px;overflow:hidden}
+.motionView>svg{display:block;width:100%;margin:0;cursor:pointer}
+.motionView .cycleTools{background:linear-gradient(#142f48,#081c2d);padding:0 6px 4px;display:block;margin:0}
+.motionView .cycleTools[hidden]{display:none}
+.motionView :is(#cycleSteps,#pumpStops,#modelSteps){display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:0;align-items:stretch}
+body .motionView :is(#cycleSteps,#pumpStops,#modelSteps) button{
+ font-size:clamp(11px,3vw,13px);line-height:1.45;min-height:34px;margin:0;padding:1px 0;
+ background:transparent;color:#dae6f0;border:0;border-radius:0;box-shadow:none
+}
+body .motionView :is(#cycleSteps,#pumpStops,#modelSteps) button[aria-pressed=true]{color:#79edff;text-decoration:underline;text-underline-offset:4px;font-weight:800}
+body .motionView :is(#cycleSteps,#pumpStops,#modelSteps) button:hover{background:#203f57}
+.motionView :focus-visible{outline:2px solid white;outline-offset:-2px}
+#experiment[data-machine] svg{border-radius:7px;cursor:pointer}
+body main input.machineTime.lessonTrack{border-radius:0 0 7px 7px}

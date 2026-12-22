@@ -2,6 +2,12 @@
  const el=id=>document.getElementById(id)
  const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:2})
  const flow=el('flow')
+ const flowTime=el('flowTime')
+ const timeline=lessonTimeline(flowTime,value=>{
+  flowTime.value=value
+  flow.setAttribute('stroke-dashoffset',-114*value/1000)
+ },()=>1.8*100/+el('speedAir').value,flow.closest('svg'))
+ flowTime.hidden=false
  function air(){
    const a=+el('angleAir').value,v=+el('speedAir').value/100
    const coefficient=a<=12?.4+a*.1:1.6-(a-12)*.115
@@ -17,7 +23,7 @@
    el('linkedLift').setAttribute('d','M56 57v'+(-14*ratio))
    el('trajectory').setAttribute('d','M98 66Q222 66 346 '+(66-21*delta))
    el('linkResult').textContent='سرعت '+fa(v*100)+'٪، زاویه '+fa(a)+' درجه، بَرا '+fa(ratio*100)+'٪ وزن. '+(Math.abs(delta)<.00001?'مسیر افقی می‌مونه.':'مسیر کم‌کم به '+(delta>0?'بالا':'پایین')+' خم می‌شه. سرعت عمودی یک‌دفعه تغییر نمی‌کنه.')
-   flow.style.animationDuration=1.8/v+'s'
+   timeline.changeRate()
    ;[...flow.children].forEach((line,i)=>{
      const upper=i<4,y=[32,51,70,89,177,200,224,246][i]
      const drop=coefficient*14
@@ -45,8 +51,6 @@
  el('speedAir').oninput=el('angleAir').oninput=air
  el('resetAir').onclick=()=>{el('speedAir').value=100;el('angleAir').value=6;air()}
  el('vertical').onchange=el('horizontal').onchange=balance
- el('stopAir').onclick=()=>{el('stopAir').textContent=flow.classList.toggle('paused')?'حرکت جریان':'مکث جریان'}
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)el('stopAir').click()
  el('windInputs').hidden=el('balanceInputs').hidden=false
  air();balance()
 })()

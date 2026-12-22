@@ -6,10 +6,10 @@ export function workshopPage(topic,question,study=''){
  <link rel="stylesheet" href="experiments.css"><main class="cyclePage"><a href="index.html#explore">دانشنامه</a>　 /　${topic.cat}
  <h1>${icon}${title}</h1>
  <section class="cycleLab" id="experiment" data-cycle="${id}">
- <div class="cycleView"><svg role="img" aria-label="${topic.alt}" viewBox="0 0 480 270" font-size="16" fill="white" text-anchor="middle">${topic.diagram}</svg>
- <div class="cycleTools" hidden><button class="primary" id="cyclePlay">پخش</button><input aria-label="جای چرخه" id="cycleTime" type="range" min="0" max="400" value="50" dir="ltr"><button id="cycleReset">از اول</button></div></div>
+ <div class="cycleView"><div class="motionView"><svg role="img" aria-label="${topic.alt}" viewBox="0 0 480 270" font-size="16" fill="white" text-anchor="middle">${topic.diagram}</svg>
+ <div class="cycleTools" hidden><input aria-label="جای چرخه" id="cycleTime" data-cuts="[0.25,0.5,0.75]" type="range" min="0" max="400" value="50" dir="rtl"><div id="cycleSteps">${steps.map(step=>'<button>'+step+'</button>').join('')}</div></div></div><!--cycleExtras--></div>
  <div class="cycleText"><p>${lead}</p><strong>${topic.prompt}</strong>
- <div hidden id="cycleSteps">${steps.map((step,index)=>'<button>'+ (index+1).toLocaleString('fa')+' · '+step+'</button>').join('')}</div>
+
  <p role="status" id="cycleNote">${out[0]}</p><div id="measurement"></div><small>نمای ساده‌شده · زمان و اندازه‌ها واقعی نیستن.</small></div></section>
  ${id==='fridge'?studies():''}
  ${study}
@@ -20,5 +20,5 @@ export function workshopPage(topic,question,study=''){
  ${question(topic)}
  ${id==='fridge'?history()+'<script defer src="fridge.js"></script>':''}
  <section id="continue"><a href="${topic.next}.html">${topic.link} ←</a></section></main>
- <script src="cycle.js"></script></html>`
+ <script src="timeline.js"></script><script src="cycle.js"></script></html>`
 }

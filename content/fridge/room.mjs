@@ -30,7 +30,7 @@ export function roomLab(){
  <div id="doorChoices" hidden><p>در رو برای کل آزمایش انتخاب کن. هر بار نتیجه رو از دقیقهٔ صفر تا زمان انتخابی می‌بینی. فقط توی مدل امتحان کن.</p><button aria-pressed="true">درِ یخچال باز</button> <button aria-pressed="false">درِ یخچال بسته</button><label id="matchPower" hidden><input type="checkbox"> این بار با درِ بسته هم موتور رو تمام‌وقت روشن بذار</label></div><div class="roomPair"><figure><strong id="doorTitle">یخچالِ درباز</strong><div id="roomPlot">${fridge.art}</div><output id="roomReading">${fridge.summary}</output></figure>
  <figure><strong>کولر گازی</strong><div id="acPlot">${ac.art}</div><output id="acReading">${ac.summary}</output></figure></div>
  <div hidden id="roomControls"><button aria-pressed="true">هر دو روشن</button> <button aria-pressed="false">هر دو خاموش</button>
- <label>زمان رو جلو ببر و خط زرد دما رو دنبال کن<input type="range" min="0" max="60" step="6" value="0" dir="ltr" aria-label="زمان به دقیقه" style="width:100%"></label><button>از اول</button></div>
+ <label>زمان رو جلو ببر و خط زرد دما رو دنبال کن<input type="range" min="0" max="60" step="6" value="0" dir="ltr" aria-label="زمان به دقیقه" style="width:100%"></label><button>بازنشانی آزمایش</button></div>
  <output id="roomBalance">بعد از یک ساعت، اتاق یخچالِ درباز یک درجه گرم‌تر می‌شه.</output><p id="heatCount"></p>
  <p>هوای سردی که از یخچال بیرون می‌ریزه ممکنه پاهات رو خنک کنه. ولی لولهٔ پشت یخچال، گرمای گرفته‌شده رو با کمی گرمای بیشتر به همون اتاق پس می‌ده. کولر با لوله‌هاش گرما رو به بخش بیرونی می‌بره و اونجا به هوای آزاد می‌ده.</p>
  <h3>قانون اول ترمودینامیک • انرژی گم نمی‌شه</h3>

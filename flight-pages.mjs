@@ -44,14 +44,15 @@ export function flight(){
 <main id="aviation"><section class="hero"><div class="intro"><small>حمل‌ونقل　 /　 پرواز</small><h1>هواپیما <em>چطور پرواز می‌کنه؟</em></h1>
 <p>نیکا از خاله‌اش پرسید «ملخ هواپیما رو جلو می‌بره. پس چی نمی‌ذاره بیفته؟»</p>
 <a class="cta" href="#tunnel">بال رو از نزدیک ببین ←</a>　<a href="#power">ملخ چه کار می‌کنه؟</a></div>
-<div class="workshop"><div class="viewer">
+<div class="workshop"><div class="airPlayer"><div class="viewer">
 <div id="airCanvas"><img id="poster" src="sky.webp" alt="هواپیمای تک‌موتوره با دو بال، ملخ جلویی، چرخ‌ها و دم"></div>
 <div id="tools" hidden><button id="less" aria-label="کوچک‌نمایی">−</button><button id="more" aria-label="بزرگ‌نمایی">+</button><button id="rotate" aria-label="چرخش">↻</button><button id="topView">از بالا</button><button id="split">نمای بازشده</button><button id="reset">بازنشانی</button></div></div>
+<div id="airDeck" hidden><input id="airTime" dir="rtl" aria-label="زمان حرکت" type="range" min="0" max="1000" value="0"></div></div>
 <div id="explorer" hidden><div class="componentTitle">داخل هواپیما <span>۱۲ مجموعه</span></div>
 <div id="pieces"><button>همهٔ قطعات</button>${parts.map(([name])=>'<button>'+name+'</button>').join('')}</div>
 <p id="description" aria-live="polite"></p><label>فاصلهٔ قطعات<input type="range" dir="ltr" id="spread" min="0" max="100" value="0"></label></div></div>
 <div hidden id="airControls"><div id="motion">${['چرخش ملخ','کج شدن بال‌ها','بالا رفتن دماغه','چرخش دماغه','باز شدن فلپ','مونتاژ'].map((name,i)=>'<button>'+icon([2,8,7,6,11,14][i])+name+'</button>').join('')}</div>
-<div id="airDeck" hidden><button class="primary" id="runFlight">پخش</button><input id="airTime" dir="ltr" aria-label="زمان حرکت" type="range" min="0" max="1000" value="0"></div></div>
+</div>
 <small class="note">مدل آموزشی یک هواپیمای خیالیه. برای دیدن حرکت‌ها، زاویه‌ها بزرگ‌تر و سرعت ملخ کمتر نشون داده شده.</small>
 </section>
 <div class="chapters">${[['#tunnel',13,'آزمایش بال'],['#materials',3,'جنس قطعات'],['wing.html',9,'کارگاه بال'],['#world',14,'نقشهٔ ساخت'],['#glider',15,'تاریخ پرواز'],['#quiz',12,'چالش']].map(([href,i,title])=>'<a href="'+href+'">'+icon(i)+title+'</a>').join('')}</div>
@@ -59,7 +60,7 @@ export function flight(){
 <section class="reader" id="tunnel">${heading(1,'چرا یک بال می‌تونه وزن هواپیما رو نگه داره؟')}
 <p>هوا از بالا و پایین به بال فشار می‌آره. در پرواز معمولی، هوای زیر بال در مجموع بیشتر به بال فشار می‌آره. نیرویی که بال رو بالا نگه می‌داره «بَرا» نام داره. خط‌های پشت بال رو دنبال کن. می‌بینی هوا کمی به پایین می‌پیچه؟</p>
 <p>زاویهٔ حمله یعنی بال نسبت به هوایی که بهش می‌رسه چقدر کجه. اول حدس بزن. اگه سرعت هوا نسبت به همین بال یک‌پنجم کم بشه و زاویه تغییر نکنه، پیکان بَرا چقدر کوتاه‌تر می‌شه؟ خط‌چین روشن کنار پیکان، بَرای شروع رو نشون می‌ده.</p>
-<div class="windlab">
+<div class="windlab"><div class="flowPlayer">
 <svg viewBox="0 -22 540 302" dir="ltr" role="img" aria-label="مقطع بال در جریان هوا و پیکان نیروی برا">
 <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="3" viewBox="0 0 6 6" orient="auto"><path fill="#fcb553" d="M0 0L6 3L0 6Z"/></marker></defs>
 <g id="flow" fill="none" stroke="#88d5ff" stroke-width="2">${[32,51,70,89,177,200,224,246].map((y,i)=>'<path d="M0 '+y+' Q210 '+(i<4?y-40:y+32)+' 540 '+(y+14)+'"/>').join('')}</g>
@@ -68,9 +69,9 @@ export function flight(){
 <path stroke="#fff" stroke-dasharray="4 3" stroke-width="2" d="M275 98V70h-8"/>
 <path id="forceUp" d="M257 98V70" marker-end="url(#arrow)" stroke="#fcb553" stroke-width="5"/>
 <g fill="#fff" font-size="19" font-family="Vazirmatn"><text x="298" y="12">بَرا</text><text x="62" y="19">هوا →</text></g></svg>
-<div id="windInputs" hidden><button id="slowWing">سرعت رو به ۸۰٪ برسون</button> <label>سرعت نسبی هوا<input id="speedAir" min="50" max="150" value="100" step="5" type="range" dir="ltr"><output id="vRead"></output></label>
+<input hidden type="range" id="flowTime" aria-label="حرکت جریان هوا" min="0" max="1000" value="0" dir="rtl"></div><div id="windInputs" hidden><button id="slowWing">سرعت رو به ۸۰٪ برسون</button> <label>سرعت نسبی هوا<input id="speedAir" min="50" max="150" value="100" step="5" type="range" dir="ltr"><output id="vRead"></output></label>
 <label>زاویهٔ حمله<input id="angleAir" min="0" max="20" value="6" type="range" dir="ltr"><output id="aRead"></output></label>
-<p id="liftRead" role="status"></p><button id="stopAir">مکث جریان</button> <button id="resetAir">شروع دوباره</button></div>
+<p id="liftRead" role="status"></p><button id="resetAir">بازنشانی سرعت و زاویه</button></div>
 </div>
 <details><summary>نتیجهٔ آزمایش سرعت چی شد؟</summary><p>با همین بال و زاویه، در ۸۰٪ سرعت شروع فقط ۶۴٪ بَرای اول باقی می‌مونه. چرا؟ چون سرعت دو بار در حساب بَرا ضرب می‌شه. حالا با همون سرعت، فقط زاویه رو تغییر بده.</p></details>
 <p>خط‌چین داخل بال، دو لبه رو به هم وصل می‌کنه. زاویهٔ حمله یعنی زاویهٔ خط بین لبهٔ جلو و عقب بال با جریان هوای ورودی. در این آزمایش سرعت رو از ۵۰ به ۱۰۰ درصد برسون و زاویه رو ثابت بذار. با ثابت موندن بقیهٔ عامل‌ها، برا چهار برابر می‌شه. در این نمونه اوج بَرا رو ۱۲ درجه فرض کردیم. برای بال‌های دیگه ممکنه فرق کنه.</p>
@@ -129,7 +130,7 @@ ${stories.map(([title,alt,paragraph,url,source],i)=>`<article class="story" id="
 <p class="refs">${nasa('aircraft-control-1902-glider','آزمایش‌های کنترل گلایدر رایت‌ها')}</p></section>
 </details></div>
 <section id="next" class="reader">${heading(2,'بعدش چی رو کشف کنیم؟')}<a class="cta" href="wind.html">چرا باد پره‌های توربین رو می‌چرخونه؟ ←</a>　<a href="camera.html#lab">چرا ملخ توی عکس تار می‌شه؟ ←</a></section>
-</main><script src="flight-lab.js"></script><script src="flight-studies.js"></script><script defer src="aircraft.js"></script><script defer src="scenes.js"></script></html>`
+</main><script src="timeline.js"></script><script src="flight-lab.js"></script><script src="flight-studies.js"></script><script defer src="aircraft.js"></script><script defer src="scenes.js"></script></html>`
 }
 
 export function wing(){
@@ -150,5 +151,5 @@ export function wing(){
  <details><summary>${icon(1)}چرا ریشهٔ بال محکم‌تره؟</summary>${ruler}<p>یک خط‌کش رو از یک سر روی میز نگه دار. با انگشت خیلی آرام اول نزدیک میز و بعد نزدیک نوک آزاد فشار بده. برای یک نیروی برابر، هرچه محل فشار از تکیه‌گاه دورتر باشه، اثر خم‌کننده در تکیه‌گاه بیشتر می‌شه. در بال هم بارهای سراسر بال در محل ریشه اثر دارن.</p></details>
  <p class="refs">${faa} · ${airbus}</p>
  <a href="flight.html#quiz" class="cta">چالش پرواز و برگ هواپیما ←</a></section></main>
- <script defer src="scenes.js"></script></html>`
+ <script defer src="timeline.js"></script><script defer src="scenes.js"></script></html>`
 }

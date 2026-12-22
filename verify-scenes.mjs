@@ -20,9 +20,12 @@ for(const width of [1000,375]){
  await buttons.last().click()
  if(id==='sensor')assert.match(await panel.locator('output').innerText(),/۵، ۲، ۳، ۵/)
  if(id!=='world'){
- await panel.locator('.play').click()
+ const track=panel.locator('input')
+ await track.press('Home')
+ await panel.locator('canvas').click()
+ await p.waitForFunction(id=>document.querySelector('#'+id+' .screen').hasAttribute('data-running'),id)
  await p.waitForTimeout(300)
- await panel.locator('.play').click()
+ await panel.locator('input').press('Space')
  assert(+await panel.locator('input').inputValue()>0)
  }
  await panel.locator('.home').click()
