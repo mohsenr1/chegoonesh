@@ -64,7 +64,7 @@ const contacts=[
 function thermo(){
  return `<section class="cold" id="thermo"><h2>${svg(contact(1),'لوله و هوا')}ترمودینامیک؛ گرما از کدوم طرف می‌ره؟</h2>
  <p>رها پرسید: «مگه هوای توی یخچال سرد نیست؟ پس چطور می‌تونه به لوله گرما بده؟» دما می‌گه چیزی چقدر گرم یا سرده. گرما انرژی‌ایه که به خاطر اختلاف دما بین دو چیز جابه‌جا می‌شه.</p>
- <div class="coldGrid"><div id="contactLab"><p>هوای داخل رو در ۴ درجهٔ سلسیوس نگه دار. اگه لوله هم ۴ درجه بشه، چه بلایی سر فلش می‌آد؟</p>
+ <div class="coldGrid"><div id="contactLab"><p>در شروع هر آزمایش، هوای داخل ۴ درجهٔ سلسیوسه. اگه لوله هم ۴ درجه بشه، چه بلایی سر فلش می‌آد؟</p>
  <div hidden>${contacts.map(([temp])=>'<button>لولهٔ '+temp.toLocaleString('fa')+' درجه‌ای</button>').join('')}</div>
  ${contacts.map(([temp,note])=>'<figure>'+svg(contact(temp),note)+'<figcaption>'+note+'</figcaption></figure>').join('')}</div>
  <div><p>دانشی که رابطهٔ گرما، کار و انرژی رو بررسی می‌کنه «ترمودینامیک» نام داره. وقتی پیستون به بخار نیرو وارد می‌کنه و اون رو فشرده می‌کنه، روی بخار «کار» انجام می‌ده.</p>
@@ -76,7 +76,7 @@ export function studies(){
  <section id="pump" class="cold"><h2>${svg(wheel,'محور')}چرا با پایین رفتن پیستون، شیر فوراً باز نمی‌شه؟</h2>
  <div class="coldGrid"><div id="crank">${svg(pump(0).art,'برش کمپرسور پیستونی',312)}
  <div class="cycleTools" hidden><button>پخش</button><input type="range" min="0" max="360" value="0" dir="ltr" aria-label="زاویهٔ چرخش محور"><button>از اول</button></div></div>
- <div><p>رها دایرهٔ پایین رو پیدا کرد. موتور برقی محور وسطش رو می‌چرخونه. سرِ میله روی لبهٔ چرخ می‌گرده و سر دیگه‌ش قطعه‌ای رو بالا و پایین می‌بره. اسم این قطعه «پیستون»ه.</p><p>دو خط زرد، شیرهای یک‌طرفه‌ان. هر کدوم فقط از یک طرف باز می‌شن. فشار یعنی نیرو روی هر تکهٔ هم‌اندازه از سطح. ستون کنار تصویر فشار بخار رو با فشار ورودی مقایسه می‌کنه.</p><div id="pumpStops" hidden>${stops.map(angle=>`<button data-angle="${angle}">${pump(angle).label}</button>`).join('')}</div><output id="pumpNote"></output></div></div>
+ <div><p>رها دایرهٔ پایین رو پیدا کرد. موتور برقی محور وسطش رو می‌چرخونه. یک سرِ میله دور محور می‌چرخه و سر دیگه‌ش قطعه‌ای رو بالا و پایین می‌بره. اسم این قطعه «پیستون»ه.</p><p>دو خط زرد، شیرهای یک‌طرفه‌ان. هر کدوم فقط از یک طرف باز می‌شن. فشار یعنی نیرو روی هر تکهٔ هم‌اندازه از سطح. ستون کنار تصویر فشار بخار رو با فشار ورودی مقایسه می‌کنه.</p><div id="pumpStops" hidden>${stops.map(angle=>`<button data-angle="${angle}">${pump(angle).label}</button>`).join('')}</div><output id="pumpNote"></output></div></div>
  <details><summary>چهار لحظه از یک دور رو کنار هم ببین</summary><div class="coldGrid">${['کمی بخار بالای پیستون می‌مونه. اول باید جا باز کنه و فشارش کم بشه.','حالا فشار لولهٔ ورودی می‌تونه شیر رو باز کنه. بخار از لولهٔ سرد وارد می‌شه.','پیستون بالا می‌آد. همون مقدار بخار جای کمتری داره. فشار و دماش بالا می‌ره.','وقتی فشار به اندازهٔ کافی بالا رفت، شیر خروجی راه لولهٔ داغ رو باز می‌کنه.'].map((note,index)=>`<figure>${svg(pump(stops[index]).art,note,312)}<figcaption>${note}</figcaption></figure>`).join('')}</div><p>این یک نمونهٔ پیستونیه. فشار خروجی رو سه برابر فشار مطلق ورودی فرض کردیم. حرکت آهسته‌ست و شیرها بی‌درنگ باز و بسته می‌شن. رنگ‌ها برای تشخیص مرحله‌ان. موتور، سیم‌پیچ و پوسته رو نمی‌بینی.</p></details></section>
  <section id="states" class="cold"><h2>${svg(tube(23),'مایع و بخار')}داخل لوله چه خبره؟</h2><div class="coldGrid">${phases.map(card).join('')}</div><a href="https://assets.danfoss.com/documents/latest/89440/AB137786416217en-000501.pdf">راهنمای فنی دانفوس، چرخهٔ سرمایش ↗</a></section>${thermo()}${roomLab()}`
 }

@@ -27,7 +27,7 @@ play.onclick=()=>{
  const start=performance.now(),offset=+slider.value%360
  play.textContent='مکث'
  function advance(now){
-  const angle=Math.min(360,offset+Math.floor((now-start)/40))
+  const angle=Math.min(360,offset+Math.max(0,Math.floor((now-start)/40)))
   if(angle!==+slider.value)draw(angle)
   if(angle===360)stop()
   else frame=requestAnimationFrame(advance)
@@ -53,15 +53,22 @@ const controls=document.querySelector('#roomControls')
 const [running,off,rewind]=controls.querySelectorAll('button')
 const time=controls.querySelector('input')
 const doors=[...document.querySelectorAll('#doorChoices button')]
+const match=document.querySelector('#matchPower input')
+match.onchange=()=>compareRoom(true)
 let closed=false
 document.querySelector('#doorChoices').hidden=false
-doors.forEach((b,i)=>b.onclick=()=>{closed=i===1;compareRoom(running.getAttribute('aria-pressed')==='true')})
+doors.forEach((b,i)=>b.onclick=()=>{closed=i===1;match.checked=false;compareRoom(running.getAttribute('aria-pressed')==='true')})
 function compareRoom(on){
- const state=roomState(+time.value,on,false,closed)
+ match.parentElement.hidden=!closed||!on
+ if(!on)match.checked=false
+ const state=roomState(+time.value,on,false,closed,match.checked)
  doors.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(closed))))
  document.querySelector('#doorTitle').textContent=closed?'یخچالِ دربسته':'یخچالِ درباز'
  const fa=x=>x.toLocaleString('fa',{maximumFractionDigits:2})
- document.querySelector('#roomBalance').textContent='میانگین گرمای برگشتی '+fa(state.returned)+' وات، گرمای گرفته‌شده '+fa(state.absorbed)+' وات. سهم اضافهٔ اتاق '+fa(state.net)+' وات • افزایش دما '+fa(state.temperature-24)+' درجه'
+ const duty=match.checked?'برای مقایسه فرض کن از دیوارهٔ یخچال دو برابر گرما وارد می‌شه و موتور یکسره کار می‌کنه.':closed?'با درِ بسته موتور نصف زمان کار می‌کنه.':'با درِ باز موتور یکسره کار می‌کنه.'
+ const gain=+time.value?'اتاق یخچال '+fa(state.temperature-24)+' درجه گرم‌تر شد. اتاق کولر '+fa(24-roomState(+time.value,true,true).temperature)+' درجه خنک‌تر شد.':'هنوز زمانی نگذشته. هر دو اتاق ۲۴ درجه‌ان.'
+ document.querySelector('#roomBalance').textContent=on?duty+' '+gain:'هر دو خاموشن. چون توی مدل هیچ گرمای دیگه‌ای وارد یا خارج نمی‌شه، دمای هر دو اتاق همون ۲۴ درجه می‌مونه.'
+ document.querySelector('#heatCount').textContent=on?'یخچال به‌طور میانگین '+fa(state.absorbed)+' وات گرما از اتاق می‌گیره و '+fa(state.returned)+' وات پس می‌ده. فرقشون '+fa(state.net)+' واته، درست به اندازهٔ برق مصرفی موتور.':''
  running.setAttribute('aria-pressed',on)
  off.setAttribute('aria-pressed',!on)
  const ac=roomState(+time.value,on,true)
@@ -74,6 +81,6 @@ function compareRoom(on){
 running.onclick=()=>compareRoom(true)
 off.onclick=()=>compareRoom(false)
 time.oninput=()=>compareRoom(running.getAttribute('aria-pressed')==='true')
-rewind.onclick=()=>{closed=false;time.value=0;compareRoom(true)}
+rewind.onclick=()=>{closed=false;match.checked=false;time.value=0;compareRoom(true)}
 controls.hidden=false
 rewind.onclick()

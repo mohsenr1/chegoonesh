@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {pump} from './content/fridge/pump.mjs'
+import {roomState} from './content/fridge/room.mjs'
+for(let minute=0;minute<=60;minute++){
+ for(const on of [true,false])for(const outside of [true,false])for(const closed of [true,false]){
+  const state=roomState(minute,on,outside,closed)
+  assert.equal(state.returned,state.absorbed+state.input)
+  assert.equal(state.net,outside?0-state.absorbed:state.input)
+  assert.ok(Math.abs((state.temperature-24)*360000-state.net*minute*60)<1e-8)
+  assert.equal(roomState(minute,on,outside,closed,true).temperature,roomState(minute,on,outside).temperature)
+ }
+}
 const stages=[]
 for(let angle=0;angle<=360;angle++){
  const {offset,pin,wrist,gap,pressure,stage}=pump(angle)
@@ -30,10 +40,16 @@ try{
    assert.match(await reading.innerText(),/۲۴٫۵ درجه/)
    await time.press('End')
    assert.match(await reading.innerText(),/۲۵ درجه/)
-   await page.click('#doorChoices button:last-child')
+   await page.click('#doorChoices button:last-of-type')
    assert.match(await reading.innerText(),/۲۴٫۵ درجه/)
    assert.match(await page.innerText('#acReading'),/۲۱ درجه/)
-   await page.click('#doorChoices button:first-child')
+   await page.check('#matchPower input')
+   assert.match(await reading.innerText(),/۲۵ درجه/)
+   assert.match(await page.innerText('#heatCount'),/۳۰۰ وات.*۴۰۰ وات.*۱۰۰ وات/)
+   await page.uncheck('#matchPower input')
+   assert.match(await reading.innerText(),/۲۴٫۵ درجه/)
+   await page.click('#doorChoices button:first-of-type')
+   assert.equal(await page.isVisible('#matchPower'),false)
    assert.match(await reading.innerText(),/۲۵ درجه/)
    await page.click('#roomControls button:nth-child(2)')
    assert.match(await reading.innerText(),/۶۰ دقیقه.*۲۴ درجه/)

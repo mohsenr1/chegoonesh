@@ -21,7 +21,7 @@
      window.dieselLab.draw(value)
      document.querySelectorAll('[data-crank]').forEach(input=>input.value=value)
    }else if(lab.dataset.cycle==='fridge'){
-     measure.textContent=['جذب گرما • تبخیر در فشار کم','ورود کار • افزایش فشار بخار','دفع گرما • تبدیل بخار به مایع','افت فشار • مخلوط مایع و بخار'][phase]
+     measure.textContent=['گرفتن گرما • مایع به بخار تبدیل می‌شه','فشردن بخار • فشار و دما بالا می‌رن','پس دادن گرما • بخار به مایع تبدیل می‌شه','افت فشار • مخلوط مایع و بخار'][phase]
      const path=get('pipe'+phase)
      const point=path.getPointAtLength(part*path.getTotalLength())
      get('packet').setAttribute('cx',point.x)
