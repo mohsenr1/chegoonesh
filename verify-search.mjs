@@ -25,19 +25,25 @@ function checkAsset(src){
  const body=readFileSync('dist/'+name)
  assert.equal(src,name+'?v='+createHash('sha256').update(body).digest('hex').slice(0,12))
  assets.add(src)
+ if(name.endsWith('.css')){
+  for(const [,url] of body.toString().matchAll(/url\(\s*["']?([\w-]+\.\w+(?:\?v=\w+)?)["']?\s*\)/g))checkAsset(url)
+ }
 }
 for(const url of urls){
  assert.equal(new URL(url).origin,origin)
  const {document:d}=parseHTML(await check(new URL(url).pathname))
  assert.equal(d.querySelector('link[rel=canonical]').href,url)
  assert.ok(d.querySelector('script[src^="measurement.js"]'))
- for(const node of d.querySelectorAll('script[src],link[rel=stylesheet]')){
+ for(const node of d.querySelectorAll('script[src],link[rel=stylesheet],img[src],image[href]')){
   const src=node.getAttribute('src')||node.getAttribute('href')
-  if(!/^https?:/.test(src))checkAsset(src)
+  if(!/^(https?:|data:|#)/.test(src))checkAsset(src)
  }
  assert.doesNotMatch(d.querySelector('meta[name=robots]').content,/noindex/)
  assert.equal(JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent).url,url)
- assert.ok(d.querySelector('meta[property="og:image"]').content.startsWith(origin))
+ const image=d.querySelector('meta[property="og:image"]').content
+ assert.ok(image.startsWith(origin+'/'))
+ assert.equal(JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent).image,image)
+ checkAsset(image.slice(origin.length+1))
  for(const a of d.querySelectorAll('a[href]'))assert.doesNotMatch(a.getAttribute('href'),/^\/?[a-z0-9-]+\.html(?:[?#]|$)/)
  const legacy=url===origin+'/'?'/index.html':new URL(url).pathname+'.html'
  const redirect=await fetch(base+legacy+'?source=test',{redirect:'manual'})
@@ -51,7 +57,7 @@ checkAsset(readFileSync('dist/discover.js','utf8').match(/script\.src='([^']+)'/
 for(const src of assets){
  const response=await fetch(base+'/'+src,{redirect:'error'})
  assert.equal(response.status,200,src)
- assert.equal(createHash('sha256').update(await response.text()).digest('hex').slice(0,12),src.split('?v=')[1],src)
+ assert.equal(createHash('sha256').update(new Uint8Array(await response.arrayBuffer())).digest('hex').slice(0,12),src.split('?v=')[1],src)
 }
 console.log(assets.size,'versioned assets verified')
 await check('/google9bdd87789698d499.html')
