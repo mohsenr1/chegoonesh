@@ -57,9 +57,17 @@ checkAsset(readFileSync('dist/discover.js','utf8').match(/script\.src='([^']+)'/
 for(const src of assets){
  const response=await fetch(base+'/'+src,{redirect:'error'})
  assert.equal(response.status,200,src)
+ if(base===origin)assert.equal(response.headers.get('cache-control'),'public, max-age=31536000, immutable',src)
  assert.equal(createHash('sha256').update(new Uint8Array(await response.arrayBuffer())).digest('hex').slice(0,12),src.split('?v=')[1],src)
 }
 console.log(assets.size,'versioned assets verified')
+if(base===origin){
+ for(const path of ['/','/camera','/style.css','/theme.js?v=old','/font.woff2','/sky.webp','/sitemap.xml','/topics.json']){
+  const response=await fetch(base+path,{method:'HEAD',redirect:'error'})
+  assert.equal(response.status,200,path)
+  assert.equal(response.headers.get('cache-control'),'no-cache',path)
+ }
+}
 await check('/google9bdd87789698d499.html')
 console.log(base,urls.length,'canonical pages match dist')
 // Run a synthetic production origin with no outbound requests or real events.

@@ -1,4 +1,9 @@
 limit_req_zone $binary_remote_addr zone=chegoonesh_api:10m rate=5r/s;
+map $request_uri $chegoonesh_asset_cache {
+ default "";
+ "~^/[a-zA-Z0-9_-]+\.(?:js|css|webp|woff2)\?v=[0-9a-f]{12}$" "public, max-age=31536000, immutable";
+ ~^/[a-zA-Z0-9_-]+\.(?:js|css|webp|woff2)(?:\?|$) no-cache;
+}
 server {
  listen 80;
  server_name chegoonesh.ir chegunesh.ir chegonesh.ir;
@@ -16,6 +21,7 @@ server {
  add_header X-Content-Type-Options nosniff always;
  add_header X-Frame-Options SAMEORIGIN always;
  add_header Referrer-Policy same-origin always;
+ add_header Cache-Control $chegoonesh_asset_cache;
  gzip on;
  gzip_types application/javascript text/javascript text/css;
  location ~ ^/(account|suggestions|rewards)$ {
