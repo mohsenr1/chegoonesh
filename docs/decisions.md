@@ -66,3 +66,7 @@ Use per-topic records and explicit release flags instead of maintaining a second
 ## 2026-12-23 · Clean lesson paths and player settings
 
 Use stable topic IDs in public paths, retain the HTML export and redirect old URLs permanently. Keep experiment parameters available through labeled choices and preserve direct manipulation, timeline chapters and challenge answers. Keep GA4 consent scoped to the current tab and display loading failures separately from opt-in. These changes are local until released.
+
+## Automatic public page views
+
+The owner requested removal of the per-tab checkbox. Public pages now load GA4 automatically with session cookies, browser privacy opt-outs, canonical paths and advertising features disabled. Keep the footer disclosure and review child privacy obligations separately.

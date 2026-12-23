@@ -52,23 +52,26 @@ try{
      return route.fulfill({path:'dist'+diskPath(url.pathname)})
    })
    await page.goto(origin+'/?q=private#test')
-   assert.equal(scripts,0)
-   assert.match(await page.innerText('.privacy summary'),/خاموش/)
+   assert.equal(scripts,1)
+   assert.equal(await page.locator('.privacy input').count(),0)
    await page.click('.privacy summary')
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-   await page.check('.privacy input')
    const config=await page.evaluate(()=>Array.from(window.dataLayer.find(x=>x[0]==='config')))
    await page.waitForFunction(()=>document.querySelector('.privacy [role=status]').textContent.includes('بارگذاری شد'))
-   assert.match(await page.innerText('.privacy summary'),/روشن در این برگه/)
+   assert.match(await page.innerText('.privacy summary'),/روشن/)
    assert.equal(config[1],'G-MTWNNXB3FS')
    assert.equal(config[2].page_location,origin+'/')
    await page.goto(origin+'/camera')
    assert.equal(scripts,2)
    assert.equal(await page.evaluate(()=>window.dataLayer.find(x=>x[0]==='config')[2].page_location),origin+'/camera')
    await page.click('.privacy summary')
-   await Promise.all([page.waitForNavigation(),page.uncheck('.privacy input')])
-   assert.equal(scripts,2)
-   console.log(width,'opt-in and withdrawal passed')
+   for(const [key,value] of [['doNotTrack','1'],['globalPrivacyControl',true]]){
+     await page.addInitScript(([key,value])=>Object.defineProperty(navigator,key,{value}),[key,value])
+     await page.reload()
+     assert.match(await page.innerText('.privacy summary'),/خاموش/)
+     assert.equal(scripts,2)
+   }
+   console.log(width,'automatic loading and browser opt-outs passed')
  }
 }finally{await browser.close()}
 

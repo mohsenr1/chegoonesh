@@ -73,7 +73,7 @@ Serve the home page at / and registered lessons at paths such as /camera. Keep t
 
 Before releasing the clean-link build, install the route rules in [chegoonesh.nginx](../chegoonesh.nginx) on the host, validate with nginx -t and reload Nginx. The automated archive upload does not install server configuration. Apply the routing change before pushing the link migration to main. Test /camera against the existing files before shipping the new links. After release run node verify-search.mjs --live and verify that /camera.html#sensor reaches the sensor section. Keep redirects when rolling back the HTML.
 
-The analytics footer indicates opt-in and tag loading in this tab. Neither confirms receipt by GA4. For a controlled owner check open the public home page with #analytics, opt in as an adult, visit another lesson in the same tab and inspect Realtime pages for stream G-MTWNNXB3FS. Preview, privacy opt-outs and fresh tabs without consent do not send visits. Automated analytics checks intercept network requests.
+Public pages load GA4 automatically unless the browser signals Do Not Track or Global Privacy Control. Preview, admin and offline pages are excluded. The footer shows tag loading status only. Check Realtime for G-MTWNNXB3FS to confirm receipt. Automated tests intercept requests.
 
 ## Hosted service
 

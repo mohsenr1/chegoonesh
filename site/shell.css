@@ -41,9 +41,8 @@ button[aria-pressed=true]{color:var(--accent);background:var(--tint);border-colo
 .foot{border-top:1px solid var(--line);background:var(--muted);margin:40px 0 0;padding:24px 0}
 .footInner{flex-wrap:wrap}
 .footInner .privacy{width:100%;font-size:14px;line-height:2;color:var(--sub)}
-.privacy summary,.privacy label{cursor:pointer}
+.privacy summary{cursor:pointer}
 .privacy a{color:var(--accent);text-decoration:underline}
-.privacy input{width:18px;height:18px;vertical-align:middle}
 .foot .brand{font-size:19px}
 .foot .brand svg{width:25px;height:25px}
 .footLinks{gap:20px;flex-wrap:wrap}
