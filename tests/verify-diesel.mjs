@@ -1,6 +1,6 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
-import {state,deck,rodLength,compressedK} from './content/diesel/motion.mjs'
+import {state,deck,rodLength,compressedK} from '../content/diesel/motion.mjs'
 for(let degree=0;degree<=720;degree++){
  const s=state(degree)
  assert(Math.abs(Math.hypot(s.dx,s.pinY-s.wrist)-rodLength)<1e-8)

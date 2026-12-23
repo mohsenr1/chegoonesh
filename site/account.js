@@ -17,6 +17,11 @@ window.accountReady=(async()=>{
    account.title='اتصال به حساب ممکن نیست؛ پیشرفت موقته.'
    return {offline:true}
  }
+ const signIn=get('treeSignIn')
+ if(signIn&&!state.current){
+   signIn.hidden=false
+   signIn.onclick=()=>account.click()
+ }
  const dialog=document.createElement('dialog')
  dialog.id='accountPanel'
  dialog.setAttribute('aria-labelledby','accountTitle')
@@ -28,9 +33,10 @@ window.accountReady=(async()=>{
  <small>یک نام مستعار انتخاب کن. اسم واقعی یا اطلاعات تماس ننویس. ${online?'حساب و پیشرفتت روی سرور چگونش ذخیره می‌شن.':'حسابت روی همین رایانه ذخیره می‌شه.'} امکان بازیابی رمز وجود نداره.</small></div>
  <button id="enterAccount" class="primary">ورود</button>
  <button type="button" id="toggleAccount">ثبت‌نام</button>
- <small>بدون حساب هم می‌تونی همهٔ درس‌ها رو ببینی. درخت مهمان جداست.</small></form>
+ <small>بدون حساب هم می‌تونی همهٔ درس‌ها رو ببینی. برای ذخیرهٔ برگ‌ها، چیدمان و امتیازها وارد حسابت شو.</small></form>
  <div id="myAccount" hidden><strong id="accountLabel" dir="auto"></strong>
  <p><a href="${window.lessonURL('index')}#tree">درخت من</a> · <span id="myLeaves"></span></p>
+ <p id="myPoints"></p>
  <button id="leaveAccount">خروج از حساب</button></div>
  <p role="alert" id="accountError"></p>`
  document.body.append(dialog)
@@ -63,6 +69,7 @@ window.accountReady=(async()=>{
  }
  if(state.current){
    account.querySelector('span').textContent='حساب من'
+   account.title='حساب من · '+state.handle
    get('accountTitle').textContent='حساب من'
    form.hidden=true
    get('myAccount').hidden=false

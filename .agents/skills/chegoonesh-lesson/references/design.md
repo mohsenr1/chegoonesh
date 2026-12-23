@@ -4,12 +4,12 @@ Use the current repository as the reference. Read docs/flight-review/README.md f
 
 | Need | Airplane example | Principle to transfer |
 |---|---|---|
-| First view | flight-pages.mjs and aircraft.js | One familiar whole object with a meaningful starting view, part selection and a path to the causal experiment |
+| First view | content/flight/flight-pages.mjs and content/flight/aircraft.js | One familiar whole object with a meaningful starting view, part selection and a path to the causal experiment |
 | Linked experiments | site/flight-lab.js | A change near the part affects the whole. At fixed coefficient, density and area, 80% airspeed gives 64% lift. Weight stays fixed. |
-| Comparisons | flight-weather.mjs and flight-fleet.mjs | Share scale, location and viewpoint between states. An unchanged landmark or ruler makes differences visible. |
-| Optional depth | flight-studies.mjs, site/flight-studies.js and site/flight.css | Group by learner questions. Direct navigation opens the correct section and selects the right state. |
-| Motion | flight-3d.js and scenes.js | Fit the whole motion in frame. Teach in a fixed view first. Offer free inspection when spatial relationships matter. |
-| Review | verify-flight.mjs | Test the physical relationship behind a picture. Preserve a static path and meaningful answers. |
+| Comparisons | content/flight/flight-weather.mjs and content/flight/flight-fleet.mjs | Share scale, location and viewpoint between states. An unchanged landmark or ruler makes differences visible. |
+| Optional depth | content/flight/flight-studies.mjs, site/flight-studies.js and site/flight.css | Group by learner questions. Direct navigation opens the correct section and selects the right state. |
+| Motion | content/flight/flight-3d.js and components/scenes.js | Fit the whole motion in frame. Teach in a fixed view first. Offer free inspection when spatial relationships matter. |
+| Review | tests/verify-flight.mjs | Test the physical relationship behind a picture. Preserve a static path and meaningful answers. |
 
 ## Brief to record alongside the lesson
 

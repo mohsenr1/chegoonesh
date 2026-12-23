@@ -2,10 +2,10 @@ import {chromium} from 'playwright-core'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import assert from 'node:assert/strict'
-import {makeScene} from './flight-3d.js'
+import {makeScene} from '../content/flight/flight-3d.js'
 import {Box3,Vector3,Group} from 'three'
-import {makePlane} from './flight-fleet.mjs'
-import {aircraft} from './fleet-data.mjs'
+import {makePlane} from '../content/flight/flight-fleet.mjs'
+import {aircraft} from '../content/flight/fleet-data.mjs'
 for(const [index,[name,length,span,count]] of aircraft.entries()){
  const {body,props}=makePlane(index)
  const bounds=new Box3().setFromObject(body,true).getSize(new Vector3())

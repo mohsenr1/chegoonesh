@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
-import {pump} from './content/fridge/pump.mjs'
-import {roomState} from './content/fridge/room.mjs'
+import {pump} from '../content/fridge/pump.mjs'
+import {roomState} from '../content/fridge/room.mjs'
 for(let minute=0;minute<=60;minute++){
  for(const on of [true,false])for(const outside of [true,false])for(const closed of [true,false]){
   const state=roomState(minute,on,outside,closed)

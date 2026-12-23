@@ -7,7 +7,7 @@ const dir=fileURLToPath(new URL('./.review/',import.meta.url))
 const actions=['pending','approved','rejected']
 const validId=/^[a-f0-9-]{36}$/
 const file=(id,status)=>dir+id+'.'+status+'.json'
-export async function receive(req,res,pool){
+export async function receive(req,res,identify,pool){
  const origin=pool?'https://chegoonesh.ir':'http://127.0.0.1:4173'
  const end=code=>res.writeHead(code,{'Cache-Control':'no-store'}).end()
  if(req.method!=='POST'||req.headers.host!==new URL(origin).host||req.headers.origin!==origin||req.headers['content-type']!=='application/json')return end(403)
@@ -19,10 +19,12 @@ export async function receive(req,res,pool){
      if(size>16000)return end(413)
      chunks.push(chunk)
    }
-   const {page,section,title,kind,message,key}=JSON.parse(Buffer.concat(chunks).toString())
-   if(key!==undefined&&(typeof key!=='string'||!/^[a-f0-9]{64}$/.test(key)))return end(400)
+   const {page,section,title,kind,message,current}=JSON.parse(Buffer.concat(chunks).toString())
+   const user=await identify(req)
+   if(current!==user?.id)return end(409)
+   const key=user?.contributor
    if(req.url==='/rewards'){
-     if(!key)return end(400)
+     if(!key)return end(401)
      return res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify(await rewards(key,undefined,pool)))
    }
    if(![page,section,title,kind,message].every(v=>typeof v==='string'&&!/[\x00-\x09\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/.test(v)))return end(400)

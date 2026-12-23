@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
-import {centerY,deck,rodLength,radius} from './content/diesel/motion.mjs'
+import {centerY,deck,rodLength,radius} from './motion.mjs'
 const get=id=>document.getElementById(id)
 window.mountDiesel=()=>{
  const canvas=get('dCanvas'),context=canvas.getContext('webgl2',{alpha:true,antialias:true})

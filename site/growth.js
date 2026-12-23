@@ -2,14 +2,9 @@
  const user=await window.accountReady
  const signed=!!user.current
  const ids=window.chegooneshTopics
- const key=id=>id==='camera'?'chegoonesh.camera.focus.v1':'chegoonesh.'+id+'.v1'
  const session=new Set(user.leaves||[])
  const el=id=>document.getElementById(id)
- let unavailable=!!user.offline
- function has(id){
-   if(signed||user.offline)return session.has(id)
-   try{return session.has(id)||localStorage.getItem(key(id))==='leaf'||(id==='camera'&&localStorage.getItem('chegoonesh.camera.motion.v1')==='leaf')}catch{unavailable=true;return session.has(id)}
- }
+ const has=id=>session.has(id)
  function refresh(){
    const count=ids.filter(has).length
    el('count').textContent=count.toLocaleString('fa')
@@ -30,17 +25,21 @@
    el('nextLeaf').href=next?.href||(remaining?window.lessonURL(remaining)+'#quiz':'#explore')
    el('nextLeaf').textContent=next?'چالش '+next.firstChild.textContent+' ←':remaining?'چالش بعدی':'همهٔ برگ‌ها رو گرفتی! مرور درس‌ها'
    if(signed)el('device').textContent='پیشرفتت توی حساب خودت ذخیره می‌شه.'
-   if(unavailable)el('device').textContent='مرورگر اجازهٔ ذخیرهٔ پیشرفت رو نداده.'
+   if(user.offline)el('device').textContent='ارتباط با حساب قطع شده. پیشرفتت ذخیره نمی‌شه.'
  }
- function earn(id,feedback){
-   if(!has(id))try{sessionStorage.setItem('chegoonesh.bloom.'+(user.current||'guest'),id)}catch{}
+ const pending=new Set()
+ async function earn(id,feedback){
+   if(pending.has(id))return
+   if(signed&&!has(id)){
+     pending.add(id)
+     feedback.textContent='در حال ثبت برگ…'
+     try{await user.earn(id)}
+     catch{feedback.textContent='پاسخ درسته، ولی برگ ذخیره نشد. ورود و اتصال رو بررسی کن و دوباره پاسخ بده.';return}
+     finally{pending.delete(id)}
+   }
    session.add(id)
    refresh()
-   const warn=()=>{feedback.textContent='پاسخ درسته! برگ فقط تا وقتی این صفحه بازه می‌مونه. اتصال یا حساب رو بررسی کن.'}
-   if(signed){
-     user.earn(id).catch(warn)
-   }else if(user.offline)warn()
-   else try{localStorage.setItem(key(id),'leaf')}catch{unavailable=true;warn()}
+   feedback.textContent=signed?'آفرین! برگ این درس توی حسابت ثبت شد.':user.earn?'پاسخ درسته! برای ذخیرهٔ برگ وارد حسابت شو و دوباره پاسخ بده.':'پاسخ درسته! این برگ فقط تا وقتی صفحه بازه می‌مونه.'
  }
  const challenge=document.querySelector('[data-challenge]')
  if(challenge){
@@ -52,11 +51,9 @@
      const correct=i===Number(challenge.dataset.solution)
      challenge.querySelector('.reason').hidden=!correct
      if(!correct){feedback.textContent=challenge.dataset.hint||'یک بار دیگه آزمایش کن و جواب دیگه رو امتحان کن.';return}
-     feedback.textContent='آفرین! برگ این درس رو گرفتی.'
      earn(id,feedback)
    })
  }
- window.addEventListener('storage',refresh)
  window.addEventListener('pageshow',refresh)
  if(el('answers')){
    const show=()=>{
@@ -65,8 +62,11 @@
      el('progress').textContent='برگ دوربین • چالش عکاسی رو حل کردم.'
    }
    if(has('camera'))show()
-   if(signed)el('save').textContent='ذخیره در حساب من'
-   window.addEventListener('leaf',()=>{show();earn('camera',el('save'))})
+   if(signed)el('save').textContent=has('camera')?'برگ توی حسابت ثبت شده.':'با پاسخ درست، برگ توی حسابت ثبت می‌شه.'
+   window.addEventListener('leaf',async()=>{
+     await earn('camera',el('save'))
+     if(has('camera'))show()
+   })
    el('answers').hidden=false
  }
  refresh()

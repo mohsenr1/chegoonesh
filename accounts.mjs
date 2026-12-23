@@ -2,13 +2,18 @@ import {balance} from './site/decorations.js'
 import {DatabaseSync} from 'node:sqlite'
 import {mkdirSync} from 'node:fs'
 import {join} from 'node:path'
-import {randomBytes,scrypt,timingSafeEqual} from 'node:crypto'
+import {createHash,randomBytes,scrypt,timingSafeEqual} from 'node:crypto'
 import {promisify} from 'node:util'
 import {topicIds} from './services/topics.mjs'
 
 const derive=promisify(scrypt)
 const token=()=>randomBytes(32).toString('hex')
 const ttl=8*60*60*1000
+const hash=value=>createHash('sha256').update(value).digest('hex')
+function sessionKey(req){
+ const value=req.headers.cookie?.match(/(?:^|; *)chegooneshSession=([a-f0-9]{64})(?:;|$)/)?.[1]
+ return value?hash(value):null
+}
 
 export function accountService(dir,origin,pool){
  let query
@@ -20,6 +25,10 @@ export function accountService(dir,origin,pool){
  db.exec(`CREATE TABLE IF NOT EXISTS account(
    id TEXT PRIMARY KEY,handle TEXT NOT NULL UNIQUE,salt TEXT NOT NULL,
    digest BLOB NOT NULL,contributor TEXT NOT NULL UNIQUE);
+ CREATE TABLE IF NOT EXISTS login_session(
+   token_hash TEXT PRIMARY KEY,owner TEXT NOT NULL REFERENCES account(id) ON DELETE CASCADE,
+   expires_at INTEGER NOT NULL);
+ CREATE INDEX IF NOT EXISTS login_expiry ON login_session(expires_at);
  CREATE TABLE IF NOT EXISTS garden(
    owner TEXT PRIMARY KEY REFERENCES account(id) ON DELETE CASCADE,
    items TEXT NOT NULL);
@@ -28,7 +37,12 @@ export function accountService(dir,origin,pool){
    topic TEXT NOT NULL,PRIMARY KEY(owner,topic));`)
  query=(sql,...values)=>db.prepare(sql.replace(/\$\d+/g,'?')).all(...values)
  }
- const sessions=new Map()
+ async function identify(req){
+   const key=sessionKey(req)
+   if(!key)return
+   return (await query(`SELECT a.id,a.handle,a.contributor FROM login_session s
+     JOIN account a ON a.id=s.owner WHERE s.token_hash=$1 AND s.expires_at>$2`,key,Date.now()))[0]
+ }
  const attempts=new Map()
  async function handleRequest(req,res){
    res.setHeader('Cache-Control','no-store')
@@ -36,7 +50,6 @@ export function accountService(dir,origin,pool){
    const send=(status,body={})=>{res.writeHead(status);res.end(JSON.stringify(body))}
    const fail=(status,error)=>send(status,{error})
    const now=Date.now()
-   for(const [key,value] of sessions)if(value.until<=now)sessions.delete(key)
    if(req.method!=='POST'||req.headers.origin!==origin||req.headers.host!==new URL(origin).host||req.headers['content-type']!=='application/json')return fail(403,'درخواست پذیرفته نشد.')
    let data
    try{
@@ -49,12 +62,12 @@ export function accountService(dir,origin,pool){
      data=JSON.parse(body)
      if(!data||typeof data!=='object')throw Error()
    }catch{return fail(400,'درخواست نامعتبره.')}
-   const sessionId=req.headers.cookie?.match(/(?:^|; *)chegooneshAccount=([a-f0-9]{64})(?:;|$)/)?.[1]
-   let active=sessions.get(sessionId)
-   const setCookie=value=>res.setHeader('Set-Cookie','chegooneshAccount='+value+(pool?'; Secure':'')+'; HttpOnly; SameSite=Strict; Path=/account; Max-Age='+(value?ttl/1000:0))
+   const sessionId=sessionKey(req)
+   let active=await identify(req)
+   const setCookie=value=>res.setHeader('Set-Cookie','chegooneshSession='+value+(pool?'; Secure':'')+'; HttpOnly; SameSite=Strict; Path=/; Max-Age='+(value?ttl/1000:0))
    const {action,password}=data
    if(action==='logout'){
-     sessions.delete(sessionId)
+     await query('DELETE FROM login_session WHERE token_hash=$1',sessionId)
      setCookie('')
      return send(200)
    }
@@ -73,10 +86,10 @@ export function accountService(dir,origin,pool){
        record=(await query('INSERT INTO account(id,handle,salt,digest,contributor) VALUES($1,$2,$3,$4,$5) ON CONFLICT(handle) DO NOTHING RETURNING id',token(),handle,salt,digest,token()))[0]
        if(!record)return fail(409,'این نام کاربری قبلاً انتخاب شده.')
      }else if(!record||!timingSafeEqual(record.digest,digest))return fail(401,'شناسه یا رمز درست نیست.')
-     sessions.delete(sessionId)
+     await query('DELETE FROM login_session WHERE token_hash=$1 OR expires_at<=$2',sessionId,now)
      const fresh=token()
-     active={id:record.id,until:Date.now()+ttl}
-     sessions.set(fresh,active)
+     active={id:record.id,handle}
+     await query('INSERT INTO login_session(token_hash,owner,expires_at) VALUES($1,$2,$3)',hash(fresh),active.id,Date.now()+ttl)
      setCookie(fresh)
    }
    if(!active)return action==='status'?send(200):fail(401,'دوباره وارد حسابت شو.')
@@ -97,9 +110,10 @@ export function accountService(dir,origin,pool){
      return send(200)
    }
    if(!['register','login','status'].includes(action))return fail(400,'درخواست نامعتبره.')
-   const user=(await query('SELECT handle,contributor FROM account WHERE id=$1',active.id))[0]
    const leaves=(await query('SELECT topic FROM leaf WHERE owner=$1',active.id)).map(row=>row.topic)
-   send(200,{current:active.id,leaves,decorations,...user})
+   send(200,{current:active.id,leaves,decorations,handle:active.handle})
  }
- return (req,res)=>handleRequest(req,res).catch(()=>{res.writeHead(500);res.end()})
+ const handler=(req,res)=>handleRequest(req,res).catch(()=>{res.writeHead(500);res.end()})
+ handler.identify=identify
+ return handler
 }

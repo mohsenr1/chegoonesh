@@ -28,6 +28,6 @@ The eleventh card appeared but the new category had no filter. [Catalog](../cata
 
 ## First change to approve
 
-Start with compatibility fixtures and a read-only registry adapter over existing data. Keep HTML and URLs unchanged. Replace literal totals in [home checks](../verify-home.mjs) and [search checks](../verify-search.mjs) with exact set comparisons against the release fixture, retaining independent assertions for critical URLs and leaf IDs. Test an eleventh topic in a new category, a supporting page and a private draft. An unexpected omission must still fail. Add a single local verification command and run the same checks on a clean checkout before merging.
+Start with compatibility fixtures and a read-only registry adapter over existing data. Keep HTML and URLs unchanged. Replace literal totals in [home checks](../tests/verify-home.mjs) and [search checks](../tests/verify-search.mjs) with exact set comparisons against the release fixture, retaining independent assertions for critical URLs and leaf IDs. Test an eleventh topic in a new category, a supporting page and a private draft. An unexpected omission must still fail. Add a single local verification command and run the same checks on a clean checkout before merging.
 
 Defer framework replacement, a CMS and service splitting. Reassess with evidence: time to publish a lesson, number of shared files edited, clean build time, initial transfer size, search latency and phone rendering cost. No traffic or server capacity conclusion follows from the synthetic test.

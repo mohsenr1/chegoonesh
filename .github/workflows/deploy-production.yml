@@ -28,7 +28,7 @@ jobs:
           test -s dist/index.html
           echo "$GITHUB_SHA" > dist/revision.txt
           npm ci --omit=dev --ignore-scripts
-          files=(dist site/decorations.js production.mjs accounts.mjs suggestions.mjs moderation.mjs shell.mjs catalog.mjs workshops.mjs admin.html admin.js admin.css schema.sql package.json package-lock.json node_modules)
+          files=(dist site/decorations.js production.mjs accounts.mjs suggestions.mjs moderation.mjs shell.mjs catalog.mjs workshops.mjs admin/admin.html admin/admin.js admin/admin.css schema.sql package.json package-lock.json node_modules)
           if test -f services/topics.mjs; then files+=(services/topics.mjs); fi
           tar --exclude=node_modules/.bin -czf "$RUNNER_TEMP/site.tar.gz" "${files[@]}"
       - name: Install release and verify public revision

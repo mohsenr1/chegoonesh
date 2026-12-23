@@ -22,7 +22,7 @@ Render the explanation and lightweight poster first. Defer media and libraries u
 | mcp/chegoonesh-server/ | Local authoring interface over shared tools |
 | dist/ | Generated public files only, never hand-edit |
 
-The prototype uses site/, model.js and build.mjs with plain HTML, Three.js and esbuild. Create implementation paths as needed.
+The prototype uses site/, content/camera/model.js and build.mjs with plain HTML, Three.js and esbuild. Create implementation paths as needed.
 
 ## Contracts to formalize
 
@@ -63,15 +63,15 @@ Use server-authoritative transactions, distinct balance classes, an append-only 
 
 ## Individual accounts
 
-Each account identifies one user. Parents, schools and partners can participate in activities without sharing credentials. Run the preview with Node 24. Local sign-in uses http://127.0.0.1:4173. preview.mjs routes same-origin JSON POST /account to accounts.mjs. Salted scrypt digests, opaque contribution keys and unique user/topic leaves live in .accounts/accounts.sqlite outside dist. The server derives ownership from the session. HttpOnly, SameSite=Strict sessions expire after eight hours or a server restart. Stale tabs cannot award leaves to a new login. Signed-in progress never falls back to writing the guest tree.
+Each account identifies one user. Parents, schools and partners can participate in activities without sharing credentials. Run the preview with Node 24. Local sign-in uses http://127.0.0.1:4173. preview.mjs routes same-origin JSON POST /account to accounts.mjs. Salted scrypt digests, opaque contribution keys and unique user/topic leaves live in .accounts/accounts.sqlite outside dist. The server derives ownership from the session. An HttpOnly, SameSite=Strict cookie (Secure in production) carries only a random token. The login_session table stores its SHA-256 digest, account and eight-hour expiry. Logout revokes the session. The server resolves contribution ownership from the same session and never returns the contribution key. Stale tabs cannot award leaves to a new login. Signed-in progress never falls back to writing the guest tree.
 
-Use node verify-account.mjs against the preview with fictional data. Keep this database separate from the moderation inbox. Add cycle records in content/<id>/topic.mjs; workshops.mjs renders them; site/cycle.js enhances static ordered steps. See [cycle examples](workshops.md).
+Use node tests/verify-account.mjs against the preview with fictional data. Keep this database separate from the moderation inbox. Add cycle records in content/<id>/topic.mjs; workshops.mjs renders them; site/cycle.js enhances static ordered steps. See [cycle examples](workshops.md).
 
 ## Public URLs
 
 Serve the home page at / and registered lessons at paths such as /camera. Keep the flat HTML files in the export and keep file names as contribution keys. Preview and Nginx serve these files internally. The build normalizes lesson links, canonical URLs, Open Graph metadata, structured data and sitemap entries. File browsing uses sibling HTML links via the theme script.
 
-Before releasing the clean-link build, install the route rules in [chegoonesh.nginx](../chegoonesh.nginx) on the host, validate with nginx -t and reload Nginx. The automated archive upload does not install server configuration. Apply the routing change before pushing the link migration to main. Test /camera against the existing files before shipping the new links. After release run node verify-search.mjs --live and verify that /camera.html#sensor reaches the sensor section. Keep redirects when rolling back the HTML.
+Before releasing the clean-link build, install the route rules in [chegoonesh.nginx](../chegoonesh.nginx) on the host, validate with nginx -t and reload Nginx. The automated archive upload does not install server configuration. Apply the routing change before pushing the link migration to main. Test /camera against the existing files before shipping the new links. After release run node tests/verify-search.mjs --live and verify that /camera.html#sensor reaches the sensor section. Keep redirects when rolling back the HTML.
 
 Public pages load GA4 automatically unless the browser signals Do Not Track or Global Privacy Control. Preview, admin and offline pages are excluded. The footer shows tag loading status only. Check Realtime for G-MTWNNXB3FS to confirm receipt. Automated tests intercept requests.
 
@@ -79,7 +79,7 @@ Public pages load GA4 automatically unless the browser signals Do Not Track or G
 
 On 2026-12-16 the hosted edition went live at https://chegoonesh.ir. Both chegunesh.ir and chegonesh.ir redirect there. Nginx serves only dist and proxies the three JSON endpoints to production.mjs on loopback port 14173. See [Nginx configuration](../chegoonesh.nginx). Certbot uses /var/www/chegoonesh-acme and reloads Nginx on renewal.
 
-Use Node 22.22 or newer on the host. Build locally. Copy dist, site/decorations.js, production.mjs, accounts.mjs, suggestions.mjs, moderation.mjs, services/topics.mjs, shell.mjs, admin.html, admin.js, admin.css, schema.sql and both package manifests to /opt/chegoonesh. Run npm ci --omit=dev --ignore-scripts there. Never copy preview databases or moderation credentials. A dedicated Linux user and PostgreSQL role named chegoonesh use peer authentication over the local socket. Back up the chegoonesh database before migrations. Apply [schema.sql](../schema.sql) with runuser -u chegoonesh -- psql -v ON_ERROR_STOP=1 -f schema.sql. Restart the chegoonesh systemd service and check journalctl -u chegoonesh. Restarts clear sessions. Guest progress remains browser-only.
+Use Node 22.22 or newer on the host. Build locally. Copy dist, site/decorations.js, production.mjs, accounts.mjs, suggestions.mjs, moderation.mjs, services/topics.mjs, shell.mjs, admin/admin.html, admin/admin.js, admin/admin.css, schema.sql and both package manifests to /opt/chegoonesh. Run npm ci --omit=dev --ignore-scripts there. Never copy preview databases or moderation credentials. A dedicated Linux user and PostgreSQL role named chegoonesh use peer authentication over the local socket. Back up the chegoonesh database before migrations. Apply [schema.sql](../schema.sql) with runuser -u chegoonesh -- psql -v ON_ERROR_STOP=1 -f schema.sql. Restart the chegoonesh systemd service and check journalctl -u chegoonesh. Apply the login_session schema before starting this release. Existing memory-only sessions require a fresh login once. Subsequent restarts preserve unexpired sessions. Guest previews last only for the current page.
 
 To moderate, stop the local preview if it holds port 4174. Use ssh -N -L 127.0.0.1:4174:127.0.0.1:4174 root@185.7.212.225 and visit http://127.0.0.1:4174/. The owner sets the initial password. Protect /var/lib/chegoonesh/owner.json separately. Approval awards points without publishing submissions. Password recovery, guardian controls and automated retention remain open.
 

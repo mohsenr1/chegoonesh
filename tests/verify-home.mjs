@@ -1,9 +1,12 @@
-import {topics,groupSize} from './knowledge/registry.mjs'
+import {topics,groupSize} from '../knowledge/registry.mjs'
 const visible=topics.slice(0,groupSize)
 import {chromium} from 'playwright-core'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import assert from 'node:assert/strict'
+import {randomUUID} from 'node:crypto'
+import {DatabaseSync} from 'node:sqlite'
+const demo='tree'+randomUUID().slice(0,16)
 const browser=await chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader']})
 const base='http://127.0.0.1:4173/'
 try{
@@ -31,11 +34,9 @@ try{
  await p.locator('#tree').screenshot({path:join(tmpdir(),'garden'+width+'.jpg')})
  assert.equal(await p.innerText('#coins'),'۱۰۰ سکه')
  await p.click('#take')
+ assert.equal(await p.innerText('#coins'),'۷۵ سکه')
  await p.reload()
  await p.click('#showShop')
- assert.equal(await p.innerText('#coins'),'۷۵ سکه')
- await p.click('[data-item=lamp]')
- await p.click('#take')
  assert.equal(await p.innerText('#coins'),'۱۰۰ سکه')
  assert.equal(await p.innerText('#count'),'۰')
  await p.goto(base)
@@ -95,22 +96,27 @@ try{
  assert.equal(await p.locator('.topic:visible').count(),1)
  await p.click('#surprise')
  await p.waitForURL(base+'gear')
+ const created=await p.request.post(base+'account',{headers:{Origin:base.slice(0,-1)},data:{action:'register',handle:demo+width,password:randomUUID()}})
+ assert.equal(created.status(),200)
+ await p.reload()
  await p.selectOption('.controls select','3')
  await p.click('.responses button:first-child')
  await p.click('.responses button:first-child')
+ await p.waitForFunction(()=>document.querySelector('#count').textContent==='۱')
  await p.click('.mission a')
  await p.waitForURL(base+'#tree')
- assert.equal(await p.innerText('#count'),'۱')
+ await p.waitForFunction(()=>document.querySelector('#count').textContent==='۱')
  if(width===1280){
  for(const path of topics.map(topic=>topic.id).filter(id=>!['gear','camera'].includes(id))){
  await p.goto(base+path+'.html')
  const solution=+await p.getAttribute('#quiz','data-solution')
  await p.locator('.responses button').nth(1-solution).click()
- await p.locator('.responses button').nth(solution).click()
+ await Promise.all([p.waitForResponse(r=>r.url()===base+'account'&&r.request().postDataJSON().action==='earn'),p.locator('.responses button').nth(solution).click()])
  }
  await p.goto(base+'camera.html')
- await p.click('#answers button:last-child')
+ await Promise.all([p.waitForResponse(r=>r.url()===base+'account'&&r.request().postDataJSON().action==='earn'),p.click('#answers button:last-child')])
  await p.goto(base)
+ await p.waitForFunction(n=>document.querySelector('#count').textContent===n,topics.length.toLocaleString('fa'))
  assert.equal(await p.innerText('#count'),topics.length.toLocaleString('fa'))
  assert.equal(await p.locator('.plant .earned').count(),visible.length)
  }
@@ -118,4 +124,9 @@ try{
  console.log(width,'passed')
  await p.close()
  }
-}finally{await browser.close()}
+}finally{
+ await browser.close()
+ const db=new DatabaseSync('.accounts/accounts.sqlite')
+ for(const width of [1280,375,320])db.prepare('DELETE FROM account WHERE handle=?').run(demo+width)
+ db.close()
+}

@@ -4,33 +4,27 @@
  if(!headings.length)return
  const page=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')+'.html'
  const local=!user.offline&&['http://127.0.0.1:4173','https://chegoonesh.ir'].includes(location.origin)
- let key
- if(local){
-   try{
-     key=user.contributor||localStorage.getItem('chegoonesh.contributor')
-     if(!/^[a-f0-9]{64}$/.test(key)){
-       const created=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('')
-       localStorage.setItem('chegoonesh.contributor',created)
-       key=created
-     }
-   }catch{key=undefined}
+ if(local&&user.current){
    const reward=document.createElement('div')
    reward.id='contributor'
    const host=document.getElementById('tree')||document.querySelector('main')
    host.append(reward)
    async function refresh(){
-     if(!key){reward.textContent='ذخیره‌سازی مرورگر بسته است. امتیاز مشارکت قابل ثبت نیست.';return}
      try{
-       const res=await fetch('/rewards',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})})
-       if(!res.ok)return
+       const res=await fetch('/rewards',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current:user.current})})
+       if(!res.ok)throw Error()
        const {points,level,count,remaining}=await res.json()
        const fa=n=>n.toLocaleString('fa-IR')
        reward.innerHTML='<span class="pic" aria-hidden="true"></span><div><strong></strong><p></p><progress max="30" aria-label="پیشرفت تا سطح بعدی"></progress><small></small></div>'
        reward.querySelector('strong').textContent='همیار چگونش • سطح '+fa(level)+' • '+fa(points)+' امتیاز'
        reward.querySelector('p').textContent=count?fa(count)+' پیشنهادت تأیید شده. ممنون که به بهتر شدن درس‌ها کمک کردی!':'هر پیشنهاد تأییدشده ۱۰ امتیاز داره.'
        reward.querySelector('progress').value=points%30
-       reward.querySelector('small').textContent=fa(remaining)+' امتیاز تا سطح بعدی • '+(user.current?'حساب من':'مخصوص همین مرورگر')
-     }catch{}
+       reward.querySelector('small').textContent=fa(remaining)+' امتیاز تا سطح بعدی • حساب من'
+       document.getElementById('myPoints').textContent=reward.querySelector('strong').textContent
+     }catch{
+       reward.textContent='امتیازها دریافت نشدن. اتصال و ورود به حساب رو بررسی کن.'
+       document.getElementById('myPoints').textContent=reward.textContent
+     }
    }
    refresh()
    window.addEventListener('focus',refresh)
@@ -65,7 +59,7 @@
  <small>اسم، شماره، نشانی، نام مدرسه یا اطلاعات شخصی ننویس.</small>
  </div>
  <div id="confirmSuggestion" hidden><strong id="summaryPart"></strong><p id="quote" dir="auto"></p>
- <p>${local?'این پیام فقط در صف بررسی چگونش ذخیره می‌شه. بدون بررسی منتشر نمی‌شه.'+(key?' برای هر پیشنهاد تأییدشده ۱۰ امتیاز می‌گیری.':' ذخیره‌سازی بسته است و امتیازی ثبت نمی‌شه.'):'این نسخه به صندوق بررسی وصل نیست. می‌تونی پیشنهادت رو روی دستگاه ذخیره کنی. چیزی ارسال نمی‌شه.'}</p>
+ <p>${local?'این پیام فقط در صف بررسی چگونش ذخیره می‌شه. بدون بررسی منتشر نمی‌شه.'+(user.current?' برای هر پیشنهاد تأییدشده ۱۰ امتیاز می‌گیری.':' برای گرفتن امتیاز، پیش از ارسال وارد حسابت شو.'):'این نسخه به صندوق بررسی وصل نیست. می‌تونی پیشنهادت رو روی دستگاه ذخیره کنی. چیزی ارسال نمی‌شه.'}</p>
  <button type="button" id="revise">ویرایش پیشنهاد</button></div>
  <p id="notice" role="alert"></p>
  <button id="advance">بازبینی پیشنهاد</button>
@@ -168,7 +162,7 @@
    busy=true;submit.disabled=true;get('revise').disabled=true
    try{
      if(local){
-       const res=await fetch('/suggestions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,key}),signal:AbortSignal.timeout(8000)})
+       const res=await fetch('/suggestions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,current:user.current}),signal:AbortSignal.timeout(8000)})
        if(res.status!==201)throw Error()
      }else{
        const a=document.createElement('a')

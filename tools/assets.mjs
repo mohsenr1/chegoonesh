@@ -52,14 +52,14 @@ for(const [name,size] of [['rider',480],['guide',240]]){
  await sharp(data,{raw:info}).resize(size).webp({quality:88}).toFile(directory+'/'+name+'.webp')
 }
 for(const pic of ['flight-history','flight-icons'])await sharp('assets/'+pic+'.png').webp({quality:89}).toFile(directory+'/'+pic+'.webp')
-for(const entry of ['diesel','diesel-model'])await build({entryPoints:[entry+'.js'],outfile:directory+'/'+entry+'.js',bundle:true,minify:true})
+for(const entry of ['diesel','diesel-model'])await build({entryPoints:['content/diesel/'+entry+'.js'],outfile:directory+'/'+entry+'.js',bundle:true,minify:true})
 for(let i=0;i<9;i++){
  await sharp('assets/diesel-stories.png').extract({left:i%3*418+5,top:Math.floor(i/3)*418+5,width:408,height:408}).webp({quality:89}).toFile(directory+'/engine-scene-'+i+'.webp')
 }
 for(const pic of ['sky','machines'])await sharp('assets/'+pic+'.png').webp({quality:86}).toFile(directory+'/'+pic+'.webp')
 await build({entryPoints:['content/fridge/player.mjs'],outfile:directory+'/fridge.js',bundle:true,minify:true})
 await build({entryPoints:['site/garden.js'],outfile:directory+'/garden.js',bundle:true,minify:true})
-await build({entryPoints:['aircraft.js'],outfile:directory+'/aircraft.js',bundle:true,minify:true})
+await build({entryPoints:['content/flight/aircraft.js'],outfile:directory+'/aircraft.js',bundle:true,minify:true})
 for(const [index,name] of ['diesel','fridge','watch','household'].entries()){
  await sharp('assets/workshops.png').extract({left:2+627*(index%2),top:2+627*Math.floor(index/2),width:623,height:623}).resize(name==='household'?320:540).webp({quality:82}).toFile(directory+'/'+name+'.webp')
 }
@@ -68,8 +68,8 @@ cpSync(font+'files/vazirmatn-arabic-wght-normal.woff2',directory+'/font.woff2')
 cpSync(font+'files/vazirmatn-latin-wght-normal.woff2',directory+'/latin.woff2')
 cpSync(font+'LICENSE',directory+'/font-license.txt')
 cpSync('node_modules/three/LICENSE',directory+'/three-license.txt')
-await build({entryPoints:['model.js'],outfile:directory+'/model.js',bundle:true,minify:true})
-await build({entryPoints:['scenes.js'],outfile:directory+'/scenes.js',bundle:true,minify:true})
+await build({entryPoints:['content/camera/model.js'],outfile:directory+'/model.js',bundle:true,minify:true})
+await build({entryPoints:['components/scenes.js'],outfile:directory+'/scenes.js',bundle:true,minify:true})
 for(const lib of ['world-atlas','topojson-client'])cpSync('node_modules/'+lib+'/LICENSE',directory+'/'+lib+'-license.txt')
 writeFileSync(directory+'/icons.css','.pic{background-image:url(data:image/webp;base64,'+(await sharp('assets/icons.png').webp({quality:86}).toBuffer()).toString('base64')+')}')
 }

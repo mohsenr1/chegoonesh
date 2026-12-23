@@ -1,6 +1,6 @@
-import {wingSteps,layers,ruler,partPicture} from './components/lesson-art.mjs'
+import {wingSteps,layers,ruler,partPicture} from '../../components/lesson-art.mjs'
 import {studies} from './flight-studies.mjs'
-import {question,topics} from './catalog.mjs'
+import {question,topics} from '../../catalog.mjs'
 const parts=[
  ['بدنه','ورق آلیاژ آلومینیوم و قاب‌های داخلی','بدنه جای سرنشین‌هاست و بال و دم رو به هم وصل می‌کنه. قاب‌های حلقه‌ای شکل مقطع رو حفظ می‌کنن.','ورق نازک به‌تنهایی راحت خم می‌شه. وقتی به قاب‌ها و تقویت‌کننده‌های طولی وصل بشه، بخشی از بار رو هم تحمل می‌کنه.'],
  ['پوستهٔ بال','آلیاژ آلومینیوم یا کامپوزیت','بال به جریان هوا جهت می‌ده و بین دو سطحش اختلاف فشار به وجود می‌آد. پوسته هم فرم بال رو نگه می‌داره و هم در تحمل بار نقش داره.','سطح صاف به عبور منظم هوا کمک می‌کنه. در بال فلزی، ورق شکل‌داده‌شده به اسکلت زیرش متصل می‌شه.'],

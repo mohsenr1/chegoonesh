@@ -39,8 +39,9 @@ for(const width of [1440,900,375,320]){
  await p.click('#answers button:first-child')
  assert.equal(await p.textContent('#count'),'۰')
  await p.click('#answers button:last-child')
- await p.reload()
  assert.equal(await p.textContent('#count'),'۱')
+ await p.reload()
+ assert.equal(await p.textContent('#count'),'۰')
  console.log(width,'passed')
 }
 const p=await browser.newPage({javaScriptEnabled:false})

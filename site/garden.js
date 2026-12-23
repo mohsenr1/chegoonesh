@@ -14,14 +14,7 @@ const get=id=>document.getElementById(id)
 async function openGarden(){
 const user=await window.accountReady
 const format=number=>number.toLocaleString('fa')
-const storage='chegoonesh.garden.v1'
 let items=user.decorations||[],choice,working=false
-if(!user.current&&!user.offline){
- try{
-   const saved=JSON.parse(localStorage.getItem(storage))
-   if(balance(saved)>=0)items=saved
- }catch{}
-}
 const art={}
 for(const [item,cost] of Object.entries(prices)){
  const button=document.createElement('button')
@@ -33,14 +26,9 @@ for(const [item,cost] of Object.entries(prices)){
  get('stock').append(button)
  button.onclick=()=>{if(!working){choice=item;render()}}
 }
-const bloomKey='chegoonesh.bloom.'+(user.current||'guest')
-let recent
-try{recent=sessionStorage.getItem(bloomKey);sessionStorage.removeItem(bloomKey)}catch{}
+const previous=document.referrer&&new URL(document.referrer)
+const recent=previous?.origin===location.origin?previous.pathname.slice(1).replace(/\.html$/,''):null
 const paint=orchard(art,recent)
-if(recent){
- const bud=[...document.querySelectorAll('.bud.earned')].find(node=>node.dataset.leaf===recent)
- if(bud)get('gardenGreeting').textContent='شاخهٔ '+bud.title+' شکوفه داد!'
-}
 const selection=()=>!choice?items:items.includes(choice)?items.filter(item=>item!==choice):[...items,choice]
 function render(message=''){
  const preview=selection()
@@ -79,11 +67,10 @@ get('take').onclick=async()=>{
  working=true
  try{
    if(user.current)await user.decorate(preview,items)
-   else if(!user.offline)localStorage.setItem(storage,JSON.stringify(preview))
    const message=items.includes(choice)?'سکه‌هات برگشت!':labels[choice]+' به باغت اضافه شد!'
    items=preview
    choice=null
-   render(user.offline?'این چیدمان فقط تا وقتی صفحه بازه می‌مونه.':message)
+   render(user.current?message:'این چیدمان موقته. برای ذخیره وارد حسابت شو.')
  }catch{render('چیدمان ذخیره نشد. صفحه رو تازه کن و دوباره امتحان کن.')}
  finally{working=false}
 }

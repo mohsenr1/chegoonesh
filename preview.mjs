@@ -8,7 +8,7 @@ const account=accountService('.accounts','http://127.0.0.1:4173')
 createServer(async(req,res)=>{
  if(req.url==='/account')return account(req,res)
  const path=req.url.split('?')[0]
- if(path==='/suggestions'||path==='/rewards')return receive(req,res)
+ if(req.url==='/suggestions'||req.url==='/rewards')return receive(req,res,account.identify)
  const route=path.match(/^\/([a-z0-9-]+)(\.html|\/)?$/)
  const verification=/^\/google[a-f0-9]+\.html$/.test(path)
  const id=route?.[1]||'index'

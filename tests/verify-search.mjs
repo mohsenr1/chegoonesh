@@ -1,4 +1,4 @@
-import {pages} from './knowledge/registry.mjs'
+import {pages} from '../knowledge/registry.mjs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'

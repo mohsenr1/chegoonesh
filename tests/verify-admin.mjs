@@ -1,4 +1,4 @@
-import {adminServer,digest,passage,rewards} from './moderation.mjs'
+import {adminServer,digest,passage,rewards} from '../moderation.mjs'
 import {chromium} from 'playwright-core'
 import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises'
 import {join} from 'node:path'

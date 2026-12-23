@@ -1,4 +1,4 @@
-import {state,deck,compressedK} from './content/diesel/motion.mjs'
+import {state,deck,compressedK} from './motion.mjs'
 const el=id=>document.getElementById(id)
 const n=x=>Math.round(x).toLocaleString('fa')
 const attr=(id,key,v)=>el(id).setAttribute(key,v)

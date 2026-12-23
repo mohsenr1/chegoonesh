@@ -25,6 +25,6 @@ try{
  }
  for(const test of ['check','inspect','verify-home','verify-flight','verify-scenes','verify-lessons','verify-redesign','verify-art','verify-contributions','verify-admin','verify-theme','verify-workshops','verify-diesel','verify-fridge','verify-account','verify-search','verify-playback']){
   console.log(test)
-  await run(test)
+  await run(test.startsWith('verify-')?'tests/'+test:test)
  }
 }finally{preview?.kill()}

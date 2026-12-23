@@ -68,7 +68,7 @@ export function adminServer(dir=folder,port=4174,pool){
        const assets={'/theme.js':['dist/theme.js','text/javascript'],'/shell.css':['dist/shell.css','text/css'],'/':['admin.html','text/html; charset=utf-8'],'/admin.js':['admin.js','text/javascript'],'/admin.css':['admin.css','text/css'],'/font.woff2':['dist/font.woff2','font/woff2']}
        if(!Object.hasOwn(assets,req.url))return send(404)
        const [name,type]=assets[req.url]
-       const file=await readFile(join(root,name))
+       const file=await readFile(join(root,name.startsWith('admin.')?'admin':'',name))
        return res.writeHead(200,{'Content-Type':type}).end(name==='admin.html'?frame(file.toString(),name):file)
      }
      if(req.method!=='POST'||req.headers.origin!=='http://127.0.0.1:'+port||req.headers['content-type']!=='application/json')return send(403)

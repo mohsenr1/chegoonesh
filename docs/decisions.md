@@ -70,3 +70,7 @@ Use stable topic IDs in public paths, retain the HTML export and redirect old UR
 ## Automatic public page views
 
 The owner requested removal of the per-tab checkbox. Public pages now load GA4 automatically with session cookies, browser privacy opt-outs, canonical paths and advertising features disabled. Keep the footer disclosure and review child privacy obligations separately.
+
+## Account persistence across devices
+
+Keep sessions, leaves, garden selections and contribution ownership on the server. Count approved contributions for the authenticated user. Guests can practice and submit anonymous feedback. Do not import legacy browser records automatically because different people may have shared a browser. Test with node tests/verify-account.mjs against the preview.

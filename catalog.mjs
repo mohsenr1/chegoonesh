@@ -24,7 +24,7 @@ const garden=group=>`
  <a id="nextLeaf" class="cta" href="camera.html#quiz">چالش دوربین ←</a>
  <details><summary>همهٔ برگ‌ها</summary>${group.map(topic=>'<a data-achievement="'+topic.id+'" href="'+topic.id+'.html#quiz">'+topic.name+'<span>کشف کن</span></a>').join('')}</details>
  <a class="gardenGift" href="#gift">برای دوستم کارت تشویق بسازم ←</a>
- <small id="device">برگ‌ها در همین مرورگر می‌مونن و با پاک کردن داده‌ها از بین می‌رن.</small></div>
+ <small id="device">در حالت مهمان، برگ‌ها و چیدمان فقط تا وقتی همین صفحه بازه می‌مونن.</small><button type="button" id="treeSignIn" hidden>ورود برای ذخیرهٔ پیشرفت</button></div>
  <div id="gardenShop" hidden><div class="shopTitle"><strong>باغت رو بچین</strong><span id="coins"></span></div>
  <div id="stock"></div><div id="shopPreview" hidden><p id="price"></p><button class="primary" id="take"></button> <button id="cancelTree">بی‌خیال</button></div>
  <p id="notice" role="status"></p><small>۱۰۰ سکهٔ بازی داری. هرچی رو پس بدی، همهٔ سکه‌هاش برمی‌گرده. برگ‌های دانایی خرج نمی‌شن.</small></div>
