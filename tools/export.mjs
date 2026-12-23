@@ -20,7 +20,8 @@ export function verify(directory,pages){
  }
  for(const id of pages.keys())if(!anchors.has(id+'.html'))throw Error('Missing page: '+id)
  for(const [source,link] of links){
-  const [href,hash]=link.split('#')
+  const [target,hash]=link.split('#')
+  const [href]=target.split('?')
   const path=href.startsWith('/')?(href.slice(1)||'index')+'.html':href
   if((path&&!files.has(path))||(hash&&!anchors.get(path||source)?.has(hash)))throw Error(source+' → '+link)
  }

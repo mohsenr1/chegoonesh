@@ -21,6 +21,7 @@ for(const url of urls){
  assert.equal(new URL(url).origin,origin)
  const {document:d}=parseHTML(await check(new URL(url).pathname))
  assert.equal(d.querySelector('link[rel=canonical]').href,url)
+ assert.match(d.querySelector('script[src^="measurement.js"]').getAttribute('src'),/^measurement\.js\?v=[a-f0-9]{12}$/)
  assert.doesNotMatch(d.querySelector('meta[name=robots]').content,/noindex/)
  assert.equal(JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent).url,url)
  assert.ok(d.querySelector('meta[property="og:image"]').content.startsWith(origin))

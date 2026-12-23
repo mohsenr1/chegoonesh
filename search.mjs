@@ -1,5 +1,7 @@
 import {pages} from './knowledge/registry.mjs'
-import {writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+const measurementVersion=createHash('sha256').update(readFileSync(new URL('./site/measurement.js',import.meta.url),'utf8').replaceAll('\r\n','\n')).digest('hex').slice(0,12)
 const base='https://chegoonesh.ir/'
 const releases=Object.fromEntries([...pages].map(([id,page])=>[id,page.seo]))
 const url=id=>base+(id==='index'?'':id)
@@ -25,7 +27,7 @@ export function optimize(html,file){
     .map(([key,value])=>'<meta property="og:'+key+'" content="'+value+'">'),
   '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>',
   ...(home?[]:['<script src="lesson-controls.js"></script>']),
-  '<script defer src="measurement.js"></script>'
+  `<script defer src="measurement.js?v=${measurementVersion}"></script>`
  ].join('\n')
  if(!html.includes('<meta name="robots" content="noindex">'))throw Error('Check robots tag in '+file)
  published.add(id)
