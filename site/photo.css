@@ -9,10 +9,6 @@ main.cameraPage>.firstShot{display:grid;grid-template-columns:1.25fr 1fr;align-i
 .shootControls h2{margin:5px 0}
 .shootControls p,.invite p{font-size:15px;margin:6px 0 12px}
 #speed{margin:0;display:flex;gap:6px;flex-wrap:wrap}
-#speed legend{font-size:13px;font-weight:650}
-#speed button{flex:1;font-size:17px;font-weight:800}
-#speed span{display:block;font-size:12px;font-weight:450}
-#speed button[aria-pressed=true]{background:var(--primary);color:white}
 #result{color:var(--accent);min-height:1.85em}
 .shotActions,.invite{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .shotActions>*{font-size:14px}
@@ -85,3 +81,5 @@ body main #modelTime{position:absolute;inset:auto 0 55px;z-index:3}
 #curtainReset{display:grid;place-items:center;width:44px;height:44px;padding:0}
 #curtainReset svg{width:21px;height:21px;margin:0}
 body main #curtainTime.lessonTrack{height:24px;min-height:24px;background-color:transparent;filter:drop-shadow(0 1px 2px #071628)}
+
+#photoControls .lessonChoice{margin:4px 0 4px 8px}

@@ -17,7 +17,7 @@ try{
    await page.waitForSelector('[data-machine] svg[data-running]')
    await track.press('Home')
    assert.equal(await track.inputValue(),'0')
-   await page.locator('.controls button').last().click()
+   await page.selectOption('.controls select',({'gear.html':'3','wind.html':'2','train.html':'2','light.html':'1'})[file])
    if(file==='gear.html')assert.equal(await track.inputValue(),'1000')
    if(file==='light.html')assert.equal(await page.getAttribute('#lamp','fill'),'#ffe777')
   }
@@ -28,7 +28,7 @@ try{
  await page.goto(base+'wind.html#experiment')
  const track=page.locator('.machineTime')
  const figure=page.locator('[data-machine] svg')
- await page.locator('.controls button').last().click()
+ await page.selectOption('.controls select','2')
  await figure.scrollIntoViewIfNeeded()
  await page.waitForFunction(()=>+document.querySelector('.machineTime').value>800)
  await page.waitForFunction(()=>+document.querySelector('.machineTime').value<300)

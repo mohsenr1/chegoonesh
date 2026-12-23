@@ -23,8 +23,8 @@
 <h2><span class="pic" aria-hidden="true" style="background-position:33.333% 0"></span>عکس خانوادگی شب یلدا</h2>
 <p>مادربزرگ می‌خواد لبخند همه توی عکس پیدا باشه. روی چهره‌ها یا انارهای جلوی سفره بزن. انتخاب می‌کنی کدوم فاصله واضح بیفته. اسم این کار «فوکوس»ه. چیزهایی که توی عکس جا می‌شن «کادر» عکس رو می‌سازن.</p>
 <div id="photoControls" hidden>
-<fieldset id="distance"><legend>فوکوس</legend><button>چهره‌ها</button><button>انارها</button></fieldset>
-<fieldset id="framing"><legend>کادر</legend><button>همهٔ خانواده</button><button>برش از وسط</button></fieldset>
+<label class="lessonChoice">فوکوس<select id="distance"><option>چهره‌ها</option><option>انارها</option></select></label>
+<label class="lessonChoice">کادر<select id="framing"><option>همهٔ خانواده</option><option>برش از وسط</option></select></label>
 <p role="status" id="focusHint"></p>
 <div class="shotActions"><button class="cta" id="shoot">عکس بگیر</button><button id="restart">قاب اولیه</button><a class="more" href="#inside">داخل دوربین ←</a></div>
 </div>
@@ -64,7 +64,7 @@
 <path id="gate" d="M320 54V90M320 286V250" stroke="#f4ede3" stroke-width="14"/>
 <g font-family="Vazirmatn" text-anchor="middle" fill="white" font-size="21"><text x="66" y="286">سوژه</text><text x="320" y="26">لنز</text><text x="530" y="26">حسگر</text></g></svg>
 <div><h3>دیافراگم رو تنظیم کن</h3><p>زمان شاتر ثابته. به فاصلهٔ دو تیغهٔ سفید و نور پیکان روی حسگر نگاه کن.</p>
-<div id="stops" hidden><button>f/2</button> <button>f/4</button> <button>f/8</button></div>
+<div id="stops" hidden><label class="lessonChoice">دریچه<select id="aperture" dir="ltr"><option>f/2</option><option>f/4</option><option>f/8</option></select></label></div>
 <p id="light" role="status">هرچه عدد دیافراگم بزرگ‌تر باشه، دریچه کوچک‌تر می‌شه و نور کمتری به حسگر می‌رسه.</p></div></div>
 <details><summary><span aria-hidden="true" class="pic" style="background-position:0% 33.333333333333336%"></span>چرا پیکان روی حسگر وارونه‌ست؟</summary>در این مدل ساده، نور نوک پیکان بعد از گذشتن از لنز در پایین حسگر جمع می‌شه. نور پایین پیکان هم در بالای حسگر جمع می‌شه. برای اینکه مسیرها شلوغ نشن، فقط چند پرتو از نوک پیکان رو کشیدیم. دوربین عکس رو برای نمایش به جهت درست برمی‌گردونه.</details>
 </section>
@@ -79,10 +79,7 @@
 <div class="shootControls"><small>آزمایش حرکت　 ·　 زمان نورگیری</small>
 <h2><span aria-hidden="true" class="pic" style="background-position:66.6667% 33.3333%"></span>حرکت رو متوقف کن!</h2>
 <p>درخت‌ها واضح افتادن، اما دوچرخه‌سوار تاره. به نظرت اگه زمان شاتر رو کوتاه کنی چی می‌شه؟</p>
-<fieldset id="speed" hidden><legend>زمان شاتر به ثانیه</legend>
-<button data-n="0">۱/۳۰<span>طولانی</span></button>
-<button data-n="1">۱/۱۲۵<span>متوسط</span></button>
-<button data-n="2">۱/۱۰۰۰<span>کوتاه</span></button></fieldset>
+<div id="speed" hidden><label class="lessonChoice">زمان شاتر به ثانیه<select id="shutterSpeed"><option>۱/۳۰ · طولانی</option><option>۱/۱۲۵ · متوسط</option><option>۱/۱۰۰۰ · کوتاه</option></select></label></div>
 <p id="result" aria-live="polite">در ۱/۳۰ ثانیه تصویر دوچرخه روی حسگر بیشتر جابه‌جا می‌شه و رد بلندتری می‌ندازه. در ۱/۱۰۰۰ ثانیه ردش خیلی کوتاه‌تره.</p>
 <div class="shotActions"><button id="compare" hidden aria-pressed="false">مقایسه با عکس اول</button><a href="#exposure" class="cta">حرکت پرده‌ها ↓</a></div>
 </div>

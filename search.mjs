@@ -2,11 +2,15 @@ import {pages} from './knowledge/registry.mjs'
 import {writeFileSync} from 'node:fs'
 const base='https://chegoonesh.ir/'
 const releases=Object.fromEntries([...pages].map(([id,page])=>[id,page.seo]))
-const url=id=>base+(id==='index'?'':id+'.html')
+const url=id=>base+(id==='index'?'':id)
 const published=new Set()
 export function optimize(html,file){
  const id=file.slice(0,-5)
  if(!Object.hasOwn(releases,id))return html
+ html=html.replace(/href="([a-z0-9-]+)\.html(?=["?#])/g,(link,target)=>{
+  if(!pages.has(target))throw Error('Unknown link target: '+target)
+  return 'href="/'+(target==='index'?'':target)
+ })
  const home=id==='index',canonical=url(id)
  if(releases[id])html=html.replace(/<title>.*?<\/title>/,'<title>'+releases[id]+(home?'':' | چگونش')+'</title>')
  const title=html.match(/<title>(.*?)<\/title>/)[1]
@@ -20,6 +24,7 @@ export function optimize(html,file){
   ...Object.entries({title,description,url:canonical,image,type:home?'website':'article',site_name:'چگونش',locale:'fa_IR'})
     .map(([key,value])=>'<meta property="og:'+key+'" content="'+value+'">'),
   '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>',
+  ...(home?[]:['<script src="lesson-controls.js"></script>']),
   '<script defer src="measurement.js"></script>'
  ].join('\n')
  if(!html.includes('<meta name="robots" content="noindex">'))throw Error('Check robots tag in '+file)

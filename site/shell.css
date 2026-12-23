@@ -153,3 +153,16 @@ body main .sceneOverlay .deck{padding:0}
 body main .sceneOverlay .strip{padding:0;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:thin}
 body main .sceneOverlay .strip button{flex:none;min-height:34px;padding:2px 6px}
 @media(max-width:480px){body main .sceneOverlay .strip button{font-size:12px;padding-inline:4px}}
+
+/* One setting per experiment, with the current value visible at rest. */
+main .lessonChoice{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%;font-size:14px;color:var(--sub)}
+main .lessonChoice select{font:inherit;color:var(--ink);min-height:44px;max-width:100%;min-width:0;background-color:var(--surface);padding:5px 9px}
+main .lessonChoice option{background:var(--surface);color:var(--ink)}
+main .lessonChoice:focus-within{color:var(--accent)}
+body main button.lessonReset{display:inline-grid;place-items:center;padding:0;width:44px;height:44px;min-width:44px;margin:0;vertical-align:middle}
+body main button.lessonReset svg{display:block;background:none;position:static;width:20px;height:20px;margin:0;pointer-events:none}
+body main :is(.scenePlayer,.flightDeck,.motionView) > .lessonReset{position:absolute;inset-block-start:7px;inset-inline-end:7px;z-index:2;color:white;background:#0a1e32ba;border:1px solid #ffffff55}
+body main :is(.scenePlayer,.flightDeck,.motionView) > .lessonReset:hover{background:#193b56}
+#motion .lessonChoice{grid-column:1/-1}
+
+main .lessonChoice select:not([dir=ltr]){direction:rtl}

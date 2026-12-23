@@ -2,7 +2,7 @@
  const user=await window.accountReady
  const headings=[...document.querySelectorAll('main h1,main h2,main h3,main summary')]
  if(!headings.length)return
- const page=location.pathname.split('/').pop()||'index.html'
+ const page=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')+'.html'
  const local=!user.offline&&['http://127.0.0.1:4173','https://chegoonesh.ir'].includes(location.origin)
  let key
  if(local){

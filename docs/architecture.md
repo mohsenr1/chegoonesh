@@ -67,6 +67,14 @@ Each account identifies one user. Parents, schools and partners can participate 
 
 Use node verify-account.mjs against the preview with fictional data. Keep this database separate from the moderation inbox. Add cycle records in content/<id>/topic.mjs; workshops.mjs renders them; site/cycle.js enhances static ordered steps. See [cycle examples](workshops.md).
 
+## Public URLs
+
+Serve the home page at / and registered lessons at paths such as /camera. Keep the flat HTML files in the export and keep file names as contribution keys. Preview and Nginx serve these files internally. The build normalizes lesson links, canonical URLs, Open Graph metadata, structured data and sitemap entries. File browsing uses sibling HTML links via the theme script.
+
+Before releasing the clean-link build, install the route rules in [chegoonesh.nginx](../chegoonesh.nginx) on the host, validate with nginx -t and reload Nginx. The automated archive upload does not install server configuration. Apply the routing change before pushing the link migration to main. Test /camera against the existing files before shipping the new links. After release run node verify-search.mjs --live and verify that /camera.html#sensor reaches the sensor section. Keep redirects when rolling back the HTML.
+
+The analytics footer indicates opt-in and tag loading in this tab. Neither confirms receipt by GA4. For a controlled owner check open the public home page with #analytics, opt in as an adult, visit another lesson in the same tab and inspect Realtime pages for stream G-MTWNNXB3FS. Preview, privacy opt-outs and fresh tabs without consent do not send visits. Automated analytics checks intercept network requests.
+
 ## Hosted service
 
 On 2026-12-16 the hosted edition went live at https://chegoonesh.ir. Both chegunesh.ir and chegonesh.ir redirect there. Nginx serves only dist and proxies the three JSON endpoints to production.mjs on loopback port 14173. See [Nginx configuration](../chegoonesh.nginx). Certbot uses /var/www/chegoonesh-acme and reloads Nginx on renewal.

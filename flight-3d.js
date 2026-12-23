@@ -90,7 +90,7 @@ export function startLabs(source){
   const deck=document.createElement('div')
   deck.className='flightDeck'
   panel.classList.add('inFlight')
-  deck.innerHTML='<canvas tabindex="0" role="img"></canvas><div class="flightBar"><input type="range" min="0" max="1000" dir="rtl" aria-label="زمان آزمایش"><button>بازنشانی نما و زمان</button><button>نمای شکل</button></div><small>برای مکث یا ادامه روی مدل بزن. برای چرخاندن بکش یا از کلیدهای جهت‌دار استفاده کن.</small>'
+  deck.innerHTML='<canvas tabindex="0" role="img"></canvas><div class="flightBar"><input type="range" min="0" max="1000" dir="rtl" aria-label="زمان آزمایش"><button>بازنشانی نما و زمان</button><select class="drawingMode" aria-label="نوع نمایش"><option>نمای سه‌بعدی</option><option>نمای شکل</option></select></div><small>برای مکث یا ادامه روی مدل بزن. برای چرخاندن بکش یا از کلیدهای جهت‌دار استفاده کن.</small>'
   panel.firstElementChild.after(deck)
   const speed=document.createElement('select')
   speed.setAttribute('aria-label','سرعت نمایش')
@@ -100,7 +100,8 @@ export function startLabs(source){
   deck.querySelector('.flightBar').append(speed)
   const canvas=deck.querySelector('canvas')
   const context=canvas.getContext('2d')
-  const [reset,toggle]=deck.querySelectorAll('button')
+  const reset=deck.querySelector('button'),toggle=deck.querySelector('.drawingMode')
+  deck.append(reset)
   const slider=deck.querySelector('input')
   const scene=new Three.Scene()
   scene.add(new Three.HemisphereLight(0xfffaff,0x9dc2fa,1.8))
@@ -152,13 +153,13 @@ export function startLabs(source){
    if(view)rebuild()
    timeline.restart()
   }))
+  window.lessonReset(reset)
   reset.onclick=()=>{yaw=pitch=0;speed.value='1';timeline.seek(0)}
-  toggle.onclick=()=>{
-   flat=!flat
+  toggle.onchange=()=>{
+   flat=toggle.selectedIndex===1
    speed.hidden=flat
    deck.classList.toggle('flat',flat)
    panel.classList.toggle('inFlight',!flat)
-   toggle.textContent=flat?'نمای سه‌بعدی':'نمای شکل'
    draw()
   }
   function rotate(horizontal,vertical){

@@ -40,7 +40,7 @@ try{
    assert.match(await reading.innerText(),/۲۴٫۵ درجه/)
    await time.press('End')
    assert.match(await reading.innerText(),/۲۵ درجه/)
-   await page.click('#doorChoices button:last-of-type')
+   await page.selectOption('#doorChoices select','1')
    assert.match(await reading.innerText(),/۲۴٫۵ درجه/)
    assert.match(await page.innerText('#acReading'),/۲۱ درجه/)
    await page.check('#matchPower input')
@@ -48,15 +48,15 @@ try{
    assert.match(await page.innerText('#heatCount'),/۳۰۰ وات.*۴۰۰ وات.*۱۰۰ وات/)
    await page.uncheck('#matchPower input')
    assert.match(await reading.innerText(),/۲۴٫۵ درجه/)
-   await page.click('#doorChoices button:first-of-type')
+   await page.selectOption('#doorChoices select','0')
    assert.equal(await page.isVisible('#matchPower'),false)
    assert.match(await reading.innerText(),/۲۵ درجه/)
-   await page.click('#roomControls button:nth-child(2)')
+   await page.selectOption('#roomControls select','1')
    assert.match(await reading.innerText(),/۶۰ دقیقه.*۲۴ درجه/)
    await page.click('#roomControls button:last-child')
    assert.equal(await time.inputValue(),'0')
    for(const [index,pattern] of [/هوا به لوله/,/تعادل گرمایی/,/لوله به هوا/].entries()){
-    await page.locator('#contactLab button').nth(index).click()
+    await page.selectOption('#contactLab select',String(index))
     assert.match(await page.innerText('#contactLab figure:visible'),pattern)
     const direction=await page.locator('#contactLab figure:visible path:last-of-type').evaluate(path=>{
      const start=path.getPointAtLength(0)
@@ -65,9 +65,9 @@ try{
     })
     assert.equal(direction,index-1)
    }
-   for(const button of await page.locator('#iceLab button').all()){
-    await button.click()
-    assert.equal(await button.getAttribute('aria-pressed'),'true')
+   for(let i=0;i<3;i++){
+    await page.selectOption('#iceLab select',String(i))
+    assert(await page.locator('#iceLab figure').nth(i).isVisible())
    }
    await page.locator('#crank svg').scrollIntoViewIfNeeded()
    if(width===375)await page.locator('#crank svg').tap()

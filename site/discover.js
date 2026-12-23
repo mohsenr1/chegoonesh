@@ -1,7 +1,7 @@
 (()=>{
  const oldSections=['yalda','stories','sensor','parts','history','materials','world','lab','iris','studio','questions','quiz','ccd']
  if(oldSections.includes(location.hash.slice(1))||/^#material\d+$/.test(location.hash)){
-   location.replace('camera.html'+location.hash)
+   location.replace(window.lessonURL('camera')+location.hash)
    return
  }
  const q=s=>document.querySelector(s)
@@ -34,7 +34,7 @@
    function show(){
      for(const item of matches.slice(shown,shown+12)){
        const link=document.createElement('a')
-       link.href=item.id+'.html'
+       link.href=window.lessonURL(item.id)
        link.textContent=item.title
        extra.append(link)
        shown++

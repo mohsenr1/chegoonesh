@@ -5,12 +5,13 @@ import {parseHTML} from 'linkedom'
 import {chromium} from 'playwright-core'
 const origin='https://chegoonesh.ir'
 const base=process.argv.includes('--live')?origin:'http://127.0.0.1:4173'
+const diskPath=path=>path==='/'?'/index.html':/^\/[a-z0-9-]+$/.test(path)?path+'.html':path
 async function check(path){
  const result=await fetch(base+path,{redirect:'error'})
  assert.equal(result.status,200,path)
  assert.doesNotMatch(result.headers.get('x-robots-tag')||'',/noindex/i)
  const body=await result.text()
- assert.equal(body,readFileSync('dist'+(path==='/'?'/index.html':path),'utf8'),path)
+ assert.equal(body,readFileSync('dist'+diskPath(path),'utf8'),path)
  return body
 }
 assert.ok((await check('/robots.txt')).includes('Sitemap: '+origin+'/sitemap.xml'))
@@ -23,10 +24,15 @@ for(const url of urls){
  assert.doesNotMatch(d.querySelector('meta[name=robots]').content,/noindex/)
  assert.equal(JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent).url,url)
  assert.ok(d.querySelector('meta[property="og:image"]').content.startsWith(origin))
+ for(const a of d.querySelectorAll('a[href]'))assert.doesNotMatch(a.getAttribute('href'),/^\/?[a-z0-9-]+\.html(?:[?#]|$)/)
+ const legacy=url===origin+'/'?'/index.html':new URL(url).pathname+'.html'
+ const redirect=await fetch(base+legacy+'?source=test',{redirect:'manual'})
+ assert.equal(redirect.status,308)
+ assert.equal(new URL(redirect.headers.get('location'),base).href,base+new URL(url).pathname+'?source=test')
  titles.add(d.querySelector('title').textContent)
 }
 assert.equal(titles.size,urls.length)
-assert.deepEqual(urls.slice().sort(),[...pages.keys()].map(id=>origin+'/'+(id==='index'?'':id+'.html')).sort())
+assert.deepEqual(urls.slice().sort(),[...pages.keys()].map(id=>origin+'/'+(id==='index'?'':id)).sort())
 await check('/measurement.js')
 await check('/google9bdd87789698d499.html')
 console.log(base,urls.length,'canonical pages match dist')
@@ -43,18 +49,22 @@ try{
        return route.fulfill({contentType:'text/javascript',body:''})
      }
      if(url.origin!==origin||route.request().method()!=='GET')return route.abort()
-     return route.fulfill({path:'dist'+(url.pathname==='/'?'/index.html':url.pathname)})
+     return route.fulfill({path:'dist'+diskPath(url.pathname)})
    })
    await page.goto(origin+'/?q=private#test')
    assert.equal(scripts,0)
+   assert.match(await page.innerText('.privacy summary'),/خاموش/)
    await page.click('.privacy summary')
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
    await page.check('.privacy input')
    const config=await page.evaluate(()=>Array.from(window.dataLayer.find(x=>x[0]==='config')))
+   await page.waitForFunction(()=>document.querySelector('.privacy [role=status]').textContent.includes('بارگذاری شد'))
+   assert.match(await page.innerText('.privacy summary'),/روشن در این برگه/)
    assert.equal(config[1],'G-MTWNNXB3FS')
    assert.equal(config[2].page_location,origin+'/')
-   await page.goto(origin+'/camera.html')
+   await page.goto(origin+'/camera')
    assert.equal(scripts,2)
+   assert.equal(await page.evaluate(()=>window.dataLayer.find(x=>x[0]==='config')[2].page_location),origin+'/camera')
    await page.click('.privacy summary')
    await Promise.all([page.waitForNavigation(),page.uncheck('.privacy input')])
    assert.equal(scripts,2)

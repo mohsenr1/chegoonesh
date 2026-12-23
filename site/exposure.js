@@ -1,7 +1,5 @@
 (()=>{
  const id=name=>document.getElementById(name)
- const shutters=[...document.querySelectorAll('[data-n]')]
- const apertures=[...id('stops').children]
  const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:3})
  const time=id('curtainTime')
 
@@ -32,11 +30,23 @@
   render()
  },()=>6,stage)
  function refresh(){timeline.seek(500)}
- for(const [select,buttons] of [[id('pupilChoice'),apertures],[id('timeChoice'),shutters]]){
-  buttons.forEach((b,i)=>b.addEventListener('click',()=>{select.selectedIndex=i;refresh()}))
-  select.onchange=()=>buttons[select.selectedIndex].click()
+ const pairs=[[id('pupilChoice'),id('aperture')],[id('timeChoice'),id('shutterSpeed')]]
+ for(const [select,source] of pairs){
+  source.addEventListener('change',()=>{
+   select.selectedIndex=source.selectedIndex
+   const model=document.querySelector('[data-setting="'+select.id+'"]')
+   if(model)model.selectedIndex=select.selectedIndex
+   refresh()
+  })
+  select.onchange=()=>{
+   source.selectedIndex=select.selectedIndex
+   source.dispatchEvent(new Event('change'))
+  }
  }
- id('curtainReset').onclick=()=>{apertures[0].click();shutters[0].click();time.value=0;render()}
+ id('curtainReset').onclick=()=>{
+  for(const [select] of pairs){select.selectedIndex=0;select.onchange()}
+  timeline.seek(0)
+ }
  id('curtainTools').hidden=false
  window.addEventListener('cameraReady',render)
  window.addEventListener('shutterPosition',event=>timeline.seek(event.detail))

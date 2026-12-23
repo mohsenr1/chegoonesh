@@ -30,7 +30,7 @@ window.accountReady=(async()=>{
  <button type="button" id="toggleAccount">ثبت‌نام</button>
  <small>بدون حساب هم می‌تونی همهٔ درس‌ها رو ببینی. درخت مهمان جداست.</small></form>
  <div id="myAccount" hidden><strong id="accountLabel" dir="auto"></strong>
- <p><a href="index.html#tree">درخت من</a> · <span id="myLeaves"></span></p>
+ <p><a href="${window.lessonURL('index')}#tree">درخت من</a> · <span id="myLeaves"></span></p>
  <button id="leaveAccount">خروج از حساب</button></div>
  <p role="alert" id="accountError"></p>`
  document.body.append(dialog)

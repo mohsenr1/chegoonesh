@@ -233,7 +233,7 @@ function stop(){
 }
 function update(){
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===selected+1))
- modes.forEach((b,j)=>b.setAttribute('aria-pressed',j+1===mode))
+ motion.selectedIndex=mode
  $('airTime').value=Math.round(progress*1000)
  $('airDeck').hidden=mode===0
  $('spread').value=Math.round(split*100)
@@ -268,7 +268,8 @@ const timeline=window.lessonTimeline($('airTime'),value=>{
  render()
 },()=>mode===6?8.7:mode===1?5.4:4.2,mount,canvas)
 timeline.stop()
-modes.forEach((b,i)=>b.onclick=()=>{
+const motion=window.lessonChoice(modes,'حرکت هواپیما',i=>{
+ if(i<0)return select(-1)
  stop();selected=-1;split=0;mode=i+1;zoom=1
  pitch=mode===2?.14:mode===4?pi/2:.28
  yaw=mode===2||mode===4?pi/2:mode===1?-.61:mode===3?0:mode===5?1.83:-.55
@@ -277,7 +278,7 @@ modes.forEach((b,i)=>b.onclick=()=>{
  timeline.restart()
  const bounds=mount.getBoundingClientRect()
  if(bounds.bottom<bounds.height*.55||bounds.top>innerHeight-bounds.height*.55)mount.scrollIntoView({block:'center'})
-})
+},'نمای ثابت')
 $('spread').oninput=e=>{stop();selected=-1;mode=0;split=e.target.value/100;zoom=1;update()}
 $('split').onclick=()=>{
  if(selected>=0){select(-1);return}

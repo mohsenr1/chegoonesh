@@ -37,11 +37,10 @@ for(const bar of document.querySelectorAll('.lensPlate .eBar')){
  caption.setAttribute('aria-live','polite')
  function show(index){
   plate.classList.toggle('second',index===1)
-  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
   caption.textContent=index?second[plate.dataset.plate]:question
   plate.querySelector('svg').setAttribute('aria-label',caption.textContent)
  }
- buttons.forEach((b,i)=>b.onclick=()=>show(i))
+ window.lessonChoice(buttons,'نمای شکل',show)
  show(0)
  bar.hidden=false
 }

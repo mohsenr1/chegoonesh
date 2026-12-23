@@ -27,7 +27,7 @@
    el('gardenGreeting').textContent=count===ids.length?'همهٔ شاخه‌ها شکوفه دادن!':count?'باغت داره شکوفه می‌ده!':'باغت منتظر اولین برگه!'
    el('stat').textContent=count.toLocaleString('fa')+' برگ از '+ids.length.toLocaleString('fa')
    const remaining=ids.find(id=>!has(id))
-   el('nextLeaf').href=next?.href||(remaining?remaining+'.html#quiz':'#explore')
+   el('nextLeaf').href=next?.href||(remaining?window.lessonURL(remaining)+'#quiz':'#explore')
    el('nextLeaf').textContent=next?'چالش '+next.firstChild.textContent+' ←':remaining?'چالش بعدی':'همهٔ برگ‌ها رو گرفتی! مرور درس‌ها'
    if(signed)el('device').textContent='پیشرفتت توی حساب خودت ذخیره می‌شه.'
    if(unavailable)el('device').textContent='مرورگر اجازهٔ ذخیرهٔ پیشرفت رو نداده.'
@@ -84,7 +84,7 @@
  function select(i){
    if(selected===i)return
    selected=i
-   btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+   choice.value=String(i)
    status.textContent=btns[i].dataset.out
  }
  function draw(value){
@@ -100,7 +100,7 @@
      if(mark>=0)select(mark)
      else if(selected!==-1){
        selected=-1
-       btns.forEach(b=>b.setAttribute('aria-pressed','false'))
+       choice.value=''
        status.textContent='چرخ کوچیک دو برابر چرخ بزرگ می‌چرخه و جهت چرخشش برعکسه.'
      }
    }else if(name==='wind'){
@@ -131,13 +131,14 @@
  window.timelineStage(diagram,time)
  const clock=window.lessonTimeline(time,draw,duration,diagram)
  time.hidden=lab.querySelector('.controls').hidden=false
- btns.forEach((b,i)=>b.onclick=()=>{
+ const choice=window.lessonChoice(btns,'حالت',i=>{
+   if(i<0)return clock.restart()
    if(name==='gear'||name==='light')return clock.seek(positions[i])
    select(i)
    time.hidden=name==='wind'&&i===0
    if(time.hidden)clock.seek(0)
    else clock.restart()
- })
+ },name==='gear'?'چرخش پیوسته':null)
  select(name==='wind'?1:0)
  draw(0)
 })()

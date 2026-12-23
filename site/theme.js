@@ -1,4 +1,12 @@
-(()=>{
+// Public routes stay extensionless. Local file copies use their sibling HTML files.
+window.lessonURL=id=>location.protocol==='file:'?id+'.html':'/'+(id==='index'?'':id)
+if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',()=>{
+ for(const a of document.querySelectorAll('a[href^="/"]')){
+  const match=a.getAttribute('href').match(/^\/([a-z0-9-]*)([?#].*)?$/)
+  if(match)a.setAttribute('href',window.lessonURL(match[1]||'index')+(match[2]||''))
+ }
+})
+;(()=>{
  const dark=matchMedia('(prefers-color-scheme: dark)')
  const root=document.documentElement
  function preference(){

@@ -177,17 +177,19 @@ function select(i){
  demo.hidden=i!==2&&i!==6
  if(!demo.hidden){
    const choice=get(i===2?'pupilChoice':'timeChoice')
-   for(const option of choice.options){
-     const button=document.createElement('button')
-     button.textContent=option.textContent+(i===6?' ثانیه':'')
-     button.dir=i===2?'ltr':'rtl'
-     button.onclick=()=>{
-       choice.selectedIndex=option.index
-       choice.dispatchEvent(new Event('change'))
-       if(i===6)shutterTimeline.restart()
-     }
-     demo.append(button)
+   const label=document.createElement('label')
+   label.className='lessonChoice'
+   const menu=choice.cloneNode(true)
+   menu.removeAttribute('id')
+   menu.dataset.setting=choice.id
+   menu.selectedIndex=choice.selectedIndex
+   menu.onchange=()=>{
+    choice.selectedIndex=menu.selectedIndex
+    choice.dispatchEvent(new Event('change'))
+    if(i===6)shutterTimeline.restart()
    }
+   label.append(i===2?'دریچه':'زمان شاتر به ثانیه',menu)
+   demo.append(label)
  }
  selected=i;zoom=1;angle=i<0?(amount?-.98:-.48):i===10?Math.PI-.4:-.39;tilt=.24
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i+1))

@@ -53,7 +53,7 @@
    })
    score()
    const link=document.createElement('a')
-   link.href=card.id+'.html'
+   link.href=window.lessonURL(card.id)
    link.textContent='آزمایش این سؤال ←'
    round.replaceChildren(results.join('　')+'؛ پاسخ: '+card.options[card.answer]+'؛ '+card.why+' ',link)
    number++

@@ -448,7 +448,10 @@ function init(node){
   const cuts=stages.slice(1).map(([,at])=>at).filter(at=>at>0&&at<1)
   slider.style.setProperty('--track',window.chapterTrack(cuts))
  }else{q('.deck').hidden=true;q('small').textContent='کره رو بچرخون • مکان‌ها تقریبی‌اند و مسیر تأمین یک محصول مشخص نیستن.'}
- q('.home').onclick=()=>jump(0)
+ const reset=q('.home')
+ window.lessonReset(reset)
+ q('.scenePlayer').append(reset)
+ reset.onclick=()=>jump(0)
  let prev
  canvas.onpointerdown=e=>{prev=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
  canvas.onpointermove=e=>{

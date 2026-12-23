@@ -113,8 +113,9 @@ try{
  assert.equal(await p.getAttribute('#description a','href'),'#part-'+(i-1))
  }
  await p.click('#reset')
- for(const button of await p.locator('#motion button').all()){
- await button.click()
+ assert.equal(await p.locator('#motion select option').count(),7)
+ for(let i=0;i<6;i++){
+ await p.selectOption('#motion select',String(i))
  assert.equal(await p.inputValue('#airTime'),'500')
  }
  await p.locator('#airCanvas').scrollIntoViewIfNeeded()
@@ -157,7 +158,7 @@ try{
  assert(!level.equals(await glider.screenshot()))
  await shot('early','#glider')
  await p.locator('#glider a[href="#motion"]').click()
- await p.waitForURL(base+'flight.html#motion')
+ await p.waitForURL(base+'flight#motion')
  assert(await p.isVisible('#motion'))
  await shot('airlab','#tunnel')
  assert.equal(await p.getByRole('link',{name:'آزمایش بال',exact:true}).count(),1)
@@ -179,9 +180,9 @@ try{
  const firstView=await snapshot()
  await deck.locator('canvas').press('ArrowRight')
  assert.notEqual(firstView===await snapshot(),true)
- await deck.locator('button').last().click()
+ await deck.locator('.drawingMode').selectOption({index:1})
  assert(await panel.locator('figure:visible .airDrawing').isVisible())
- await deck.locator('button').last().click()
+ await deck.locator('.drawingMode').selectOption({index:0})
  await shot('study-'+await panel.evaluate(node=>node.closest('section').id), '#' + await panel.evaluate(node=>node.closest('section').id)+' .flightDeck')
  }
  await p.locator('#power .flightDeck canvas').scrollIntoViewIfNeeded()

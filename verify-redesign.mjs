@@ -13,7 +13,7 @@ for(const width of [320,1280]){
  }
  await open('camera')
  await page.locator('#pieces button').nth(3).click()
- await page.locator('#description + .eBar button').last().click()
+ await page.selectOption('#description + .eBar select',{index:2})
  await page.selectOption('#timeChoice',{index:2})
  assert.equal(await page.getAttribute('#pupil','r'),'9.5')
  for(const id of ['opening','closing'])assert.equal(await page.getAttribute('#'+id,'height'),'51')
@@ -34,9 +34,11 @@ for(const width of [320,1280]){
  for(const id of ['gear','train','wind','watch','diesel','light','fridge']){
   await open(id)
   const root=page.locator('[data-study]')
-  const buttons=root.locator('[data-select] button'),time=root.locator('[data-time] input')
-  for(const [i,b] of (await buttons.all()).entries()){
-   await b.click()
+  const menu=root.locator('[data-select] select'),time=root.locator('[data-time] input')
+  const count=await menu.locator('option').count()
+  assert(count>1)
+  for(let i=0;i<count;i++){
+   await menu.selectOption(String(i))
    assert.equal(await root.locator('figure:visible').count(),1)
    if(!await time.isVisible())continue
    const fig=root.locator('figure:visible svg')

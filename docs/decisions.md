@@ -62,3 +62,7 @@ GA4 property 570286789 under iSupportive.com uses stream 16565530207 (G-MTWNNXB3
 ## 2026-12-18 · Registry and staged static releases — local implementation
 
 Use per-topic records and explicit release flags instead of maintaining a second URL list. Preserve the ten original leaf IDs, twelve URLs and legacy progress keys. Cap homepage groups at twelve to bound tree complexity, with global search and static pagination. Revisit grouping and index size after phone measurements. The service requires the generated ID manifest from the same release. See [architecture](architecture.md#lesson-registry). No database migration.
+
+## 2026-12-23 · Clean lesson paths and player settings
+
+Use stable topic IDs in public paths, retain the HTML export and redirect old URLs permanently. Keep experiment parameters available through labeled choices and preserve direct manipulation, timeline chapters and challenge answers. Keep GA4 consent scoped to the current tab and display loading failures separately from opt-in. These changes are local until released.

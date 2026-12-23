@@ -56,12 +56,12 @@
  function choose(i){
   index=i
   figures[i].querySelector('.timelineStage').append(bar)
-  buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);figures[j].hidden=j!==i})
+  figures.forEach((figure,j)=>figure.hidden=j!==i)
   bar.hidden=id==='watch'&&i===1||id==='light'&&i!==0
   if(!bar.hidden)timeline.restart()
   else timeline.seek(0)
  }
- buttons.forEach((b,i)=>b.onclick=()=>choose(i))
+ window.lessonChoice(buttons,'حالت آزمایش',choose)
  choose(0)
  select.hidden=false
 })()

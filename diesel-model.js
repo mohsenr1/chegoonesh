@@ -154,7 +154,7 @@ window.mountDiesel=()=>{
  controls.addEventListener('change',paint)
  get('resetView').onclick=()=>{
   controls.reset();get('explodeD').value=0;spread()
-  document.querySelector('[data-component="-1"]').click()
+  get('partSelect').selectedIndex=0;get('partSelect').dispatchEvent(new Event('change'))
   animate(pose)
  }
  new ResizeObserver(resize).observe(canvas)

@@ -59,15 +59,24 @@ const seek=value=>{
  el('cycleTime').value=value
  el('cycleTime').dispatchEvent(new Event('input'))
 }
-document.querySelectorAll('[data-seek]').forEach(b=>b.onclick=()=>seek(+b.dataset.seek))
-el('stepFrame').onclick=()=>seek(+el('cycleTime').value===400?0:+el('cycleTime').value+1)
+for(const bar of document.querySelectorAll('.dBar:has([data-seek])')){
+ const positions=[...bar.querySelectorAll('[data-seek]')]
+ const menu=window.lessonChoice(positions,'نمایش',index=>{
+  if(index<0)return
+  const position=positions[index].dataset.seek
+  seek(position==='next'?(Number(el('cycleTime').value)+1)%401:Number(position))
+  menu.selectedIndex=0
+ },'انتخاب لحظه')
+ menu.id=bar.querySelector('#speedFactor')?'strokeMoment':'cylinderMoment'
+}
 for(const scrub of document.querySelectorAll('[data-crank]'))scrub.oninput=()=>seek(+scrub.value)
 const parts=[...document.querySelectorAll('[data-component]')]
-for(const b of parts)b.onclick=()=>{
- parts.forEach(item=>item.setAttribute('aria-pressed',String(item===b)))
+const partSelect=window.lessonChoice(parts,'قطعهٔ موتور',index=>{
+ const b=parts[index]
  el('partHint').textContent=b.dataset.component==='-1'?'حرکت پیستون رو تا چرخ طیار دنبال کن.':el('piece-'+b.dataset.component).querySelector('figcaption').textContent
  window.showDieselPart?.(+b.dataset.component)
-}
+})
+partSelect.id='partSelect'
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting)return

@@ -23,7 +23,9 @@
 .roomPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
 .roomPair output{display:block;color:var(--accent);font-weight:bold}
 #roomControls{margin:12px 0;padding:10px;background:var(--muted);border-radius:6px}
-#roomControls label{display:block;margin-top:8px}
+#roomControls:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+#roomControls label:not(.lessonChoice){grid-column:1/-1;display:block}
+#roomControls .lessonReset{grid-column:2;grid-row:1}
 @media(max-width:480px){.roomPair{font-size:14px}.roomPair output{line-height:1.7}}
 
 #doorChoices{text-align:center;margin:10px auto}

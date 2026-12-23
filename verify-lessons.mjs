@@ -13,13 +13,13 @@ async function verifyLensArt(page,interactive){
    const plate=bar.locator('..')
    const caption=plate.locator('figcaption')
    const before=await caption.innerText()
-   await bar.locator('button').last().click()
+   await bar.locator('select').selectOption('1')
    assert.notEqual(await caption.innerText(),before)
    assert(await plate.locator('.clear,.slide').evaluate(node=>{
     // A horizontal SVG ray has a zero-height geometric bounding box.
     return getComputedStyle(node).display!=='none'&&node.getBBox().width>0
    }))
-   await bar.locator('button').first().click()
+   await bar.locator('select').selectOption('0')
    assert.equal(await caption.innerText(),before)
   }
  }
@@ -96,15 +96,15 @@ for(const width of [375,1280]){
  assert.match(await page.innerText('#output'),/۲، ۸، ۴، ۹، ۳/)
  await page.click('#again')
  assert(await page.isEnabled('#shift'))
- await page.click('.chapters a[href="lens.html"]')
- await page.waitForURL(base+'lens.html')
+ await page.click('.chapters a[href="/lens"]')
+ await page.waitForURL(base+'lens')
  }else{
  await verifyLensArt(page,true)
  await page.locator('#curve').press('Home')
  for(let i=0;i<4;i++)await page.locator('#curve').press('ArrowRight')
  assert.match(await page.innerText('#focus'),/درسته/)
  await page.click('.cta')
- await page.waitForURL(base+'camera.html#sensor')
+ await page.waitForURL(base+'camera#sensor')
  }
  assert.deepEqual(errors,[])
  }

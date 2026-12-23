@@ -4,7 +4,7 @@
 
 A Persian interactive encyclopedia where children look inside machines, change how they work and explain what they discover. A child who arrives wondering how a camera works might leave wondering why the pupil of an eye changes size.
 
-**[Live site](https://chegoonesh.ir/) · [Deployment](docs/architecture.md#hosted-service).** Run `npm ci`, `node build.mjs` and `node preview.mjs` for the [homepage](http://127.0.0.1:4173/) and [camera lesson](http://127.0.0.1:4173/camera.html). Use Node 24 for the local SQLite preview. Try ورود → ثبت‌نام with a fictional username and password. Each person has their own account and tree on this computer. Guest progress stays in the browser. Start with [AGENTS.md](AGENTS.md) and [the roadmap](ROADMAP.md).
+**[Live site](https://chegoonesh.ir/) · [Deployment](docs/architecture.md#hosted-service).** Run `npm ci`, `node build.mjs` and `node preview.mjs` for the [homepage](http://127.0.0.1:4173/) and [camera lesson](http://127.0.0.1:4173/camera). Use Node 24 for the local SQLite preview. Try ورود → ثبت‌نام with a fictional username and password. Each person has their own account and tree on this computer. Guest progress stays in the browser. Start with [AGENTS.md](AGENTS.md) and [the roadmap](ROADMAP.md).
 
 | Handbook | Purpose |
 |---|---|
