@@ -1,6 +1,30 @@
 import sharp from 'sharp'
 import {build} from 'esbuild'
-import {cpSync,writeFileSync,readdirSync} from 'node:fs'
+import {cpSync,writeFileSync,readdirSync,readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+
+// Hash the finished export, including versions of dependencies loaded later.
+export function versionAssets(directory){
+ const files=new Set(readdirSync(directory).filter(name=>/\.(js|css)$/.test(name)))
+ const versions=new Map(),pending=new Set()
+ function version(name){
+  if(versions.has(name))return versions.get(name)
+  if(pending.has(name))throw Error('Circular asset reference: '+name)
+  pending.add(name)
+  const path=directory+'/'+name
+  const original=readFileSync(path,'utf8')
+  const source=original.replaceAll('\r\n','\n').replace(/(["'`])((?:\.\/)?)([\w-]+\.(?:js|css))\1/g,
+   (match,quote,prefix,child)=>files.has(child)?quote+prefix+version(child)+quote:match)
+  if(source!==original)writeFileSync(path,source)
+  const hash=createHash('sha256').update(source).digest('hex').slice(0,12)
+  pending.delete(name)
+  versions.set(name,name+'?v='+hash)
+  return versions.get(name)
+ }
+ for(const name of files)version(name)
+ return html=>html.replace(/((?:src|href)=["'](?:\.\/|\/)?)([\w-]+\.(?:js|css))(?=["'])/g,
+  (_,prefix,name)=>prefix+version(name))
+}
 export async function assets(directory){
 for(const file of readdirSync('site')){
  if(/\.(css|js)$/.test(file)||/^google[a-f0-9]+\.html$/.test(file))cpSync('site/'+file,directory+'/'+file)

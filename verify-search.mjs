@@ -1,4 +1,5 @@
 import {pages} from './knowledge/registry.mjs'
+import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {parseHTML} from 'linkedom'
@@ -17,11 +18,23 @@ async function check(path){
 assert.ok((await check('/robots.txt')).includes('Sitemap: '+origin+'/sitemap.xml'))
 const urls=[...(await check('/sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const titles=new Set()
+const assets=new Set()
+function checkAsset(src){
+ if(assets.has(src))return
+ const name=src.split('?')[0]
+ const body=readFileSync('dist/'+name)
+ assert.equal(src,name+'?v='+createHash('sha256').update(body).digest('hex').slice(0,12))
+ assets.add(src)
+}
 for(const url of urls){
  assert.equal(new URL(url).origin,origin)
  const {document:d}=parseHTML(await check(new URL(url).pathname))
  assert.equal(d.querySelector('link[rel=canonical]').href,url)
- assert.match(d.querySelector('script[src^="measurement.js"]').getAttribute('src'),/^measurement\.js\?v=[a-f0-9]{12}$/)
+ assert.ok(d.querySelector('script[src^="measurement.js"]'))
+ for(const node of d.querySelectorAll('script[src],link[rel=stylesheet]')){
+  const src=node.getAttribute('src')||node.getAttribute('href')
+  if(!/^https?:/.test(src))checkAsset(src)
+ }
  assert.doesNotMatch(d.querySelector('meta[name=robots]').content,/noindex/)
  assert.equal(JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent).url,url)
  assert.ok(d.querySelector('meta[property="og:image"]').content.startsWith(origin))
@@ -34,7 +47,13 @@ for(const url of urls){
 }
 assert.equal(titles.size,urls.length)
 assert.deepEqual(urls.slice().sort(),[...pages.keys()].map(id=>origin+'/'+(id==='index'?'':id)).sort())
-await check('/measurement.js')
+checkAsset(readFileSync('dist/discover.js','utf8').match(/script\.src='([^']+)'/)[1])
+for(const src of assets){
+ const response=await fetch(base+'/'+src,{redirect:'error'})
+ assert.equal(response.status,200,src)
+ assert.equal(createHash('sha256').update(await response.text()).digest('hex').slice(0,12),src.split('?v=')[1],src)
+}
+console.log(assets.size,'versioned assets verified')
 await check('/google9bdd87789698d499.html')
 console.log(base,urls.length,'canonical pages match dist')
 // Run a synthetic production origin with no outbound requests or real events.

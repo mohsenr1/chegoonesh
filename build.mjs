@@ -8,7 +8,7 @@ import {pages} from './knowledge/registry.mjs'
 import {workshopPage} from './workshops.mjs'
 import {frame} from './shell.mjs'
 import {optimize,discovery} from './search.mjs'
-import {assets} from './tools/assets.mjs'
+import {assets,versionAssets} from './tools/assets.mjs'
 import {stage,verify} from './tools/export.mjs'
 
 const renderers={
@@ -30,6 +30,7 @@ await stage(async directory=>{
  writeFileSync(directory+'/topic-ids.js','window.chegooneshTopics='+JSON.stringify(ids))
  const index=topics.map(({id,cat,title,tags})=>({id,cat,title,tags}))
  writeFileSync(directory+'/library-index.js','window.chegooneshIndex='+JSON.stringify(index))
+ const version=versionAssets(directory)
  for(const [id,page] of pages){
   const file=id+'.html'
   const source=renderers[page.kind]({...page,id})
@@ -37,7 +38,7 @@ await stage(async directory=>{
   const scripts=['topic-ids','account','growth','contribute']
   if(page.kind==='home')scripts.push('garden')
   const shared='<link rel="stylesheet" href="contribute.css">'+scripts.map(name=>'<script defer src="'+name+'.js"></script>').join('')
-  writeFileSync(directory+'/'+file,html.replace('</html>',shared+'</html>'))
+  writeFileSync(directory+'/'+file,version(html.replace('</html>',shared+'</html>')))
  }
  discovery(directory)
  verify(directory,pages)
