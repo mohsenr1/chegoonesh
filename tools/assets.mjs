@@ -56,6 +56,11 @@ for(const entry of ['diesel','diesel-model'])await build({entryPoints:['content/
 for(let i=0;i<9;i++){
  await sharp('assets/diesel-stories.png').extract({left:i%3*418+5,top:Math.floor(i/3)*418+5,width:408,height:408}).webp({quality:89}).toFile(directory+'/engine-scene-'+i+'.webp')
 }
+for(const [set,name] of ['kinds','history','people','modern'].entries())for(let i=0;i<9;i++){
+ await sharp('assets/ships-'+name+'.png').extract({left:i%3*418+5,top:Math.floor(i/3)*418+5,width:408,height:408}).webp({quality:82}).toFile(directory+'/ship-'+'abcd'[set]+i+'.webp')
+}
+await sharp('assets/ships-hero.png').resize(1200).webp({quality:82}).toFile(directory+'/ships-hero.webp')
+await build({entryPoints:['content/ships/ships.js'],outfile:directory+'/ships.js',bundle:true,minify:true})
 for(const pic of ['sky','machines'])await sharp('assets/'+pic+'.png').webp({quality:86}).toFile(directory+'/'+pic+'.webp')
 await build({entryPoints:['content/fridge/player.mjs'],outfile:directory+'/fridge.js',bundle:true,minify:true})
 await build({entryPoints:['site/garden.js'],outfile:directory+'/garden.js',bundle:true,minify:true})

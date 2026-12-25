@@ -11,6 +11,7 @@ A Persian interactive encyclopedia where children look inside machines, change h
 | [Product](docs/product.md) | Audience, learning experience, subject map, art and sound |
 | [Knowledge tree](docs/tree.md) | Challenges, certificates, sharing, requests and proposed economy |
 | [Cycle workshops](docs/workshops.md) | Diesel, refrigerator and watch drafts, assets and open reviews |
+| [Ships](docs/ships.md) | Lesson brief, evidence, assets and open reviews |
 | [Publishing](docs/publishing.md) | Persian editorial workflow, evidence, discovery, SEO and review |
 | [Architecture](docs/architecture.md) | Portable delivery, content contracts, reusable tools and MCP |
 | [Decisions](docs/decisions.md) | Commitments, hypotheses and unresolved questions |

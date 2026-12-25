@@ -14,6 +14,8 @@ Exit when the team can explain the product promise, public/private boundary and 
 
 [Diesel](docs/diesel.md) now has a local cutaway, illustrated engineering history and comparison experiments. Independent technical and family comprehension review remain open.
 
+[Ships](docs/ships.md) is a local lesson with five experiments, Iranian and world seafaring history and navigation. Source, language and family review remain open.
+
 ## 1 · Editorial and visual prototype
 
 - [ ] Choose contemporary interests through a small, guardian-supported discovery study. Include children with different reading levels and device access. Use anonymous notes.

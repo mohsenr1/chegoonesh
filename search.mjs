@@ -15,7 +15,7 @@ export function optimize(html,file){
  if(releases[id])html=html.replace(/<title>.*?<\/title>/,'<title>'+releases[id]+(home?'':' | چگونش')+'</title>')
  const title=html.match(/<title>(.*?)<\/title>/)[1]
  const description=html.match(/<meta name="description" content="([^"]+)"/)[1]
- const image=base+({camera:'yalda',lens:'yalda',flight:'sky',wing:'sky',watch:'watch',diesel:'diesel',fridge:'fridge'}[id]||'park')+'.webp'
+ const image=base+({camera:'yalda',lens:'yalda',flight:'sky',wing:'sky',watch:'watch',diesel:'diesel',fridge:'fridge',ships:'ships-hero'}[id]||'park')+'.webp'
  const schema={'@context':'https://schema.org','@type':home?'WebSite':'LearningResource',url:canonical,
    name:home?'چگونش':title,description,inLanguage:'fa',image}
  const meta=[

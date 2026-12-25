@@ -94,7 +94,7 @@ export function homepage({index=0}={},collection=topics){
  <div class="discovery" id="explore">
  <div class="library"><div class="libraryTop"><h2>چی رو کشف کنیم؟</h2><div id="filters" hidden>${categories.map((name,i)=>'<button aria-pressed="'+(i===0)+'">'+name+'</button>').join('')}</div></div>
  <div id="matches" role="status"></div><button hidden id="clearSearch">نمایش همهٔ موضوع‌ها</button>
- ${navigation}<div id="otherResults" hidden></div><div class="shelf">${group.map(t=>`<a class="topic" data-topic="${t.id}" data-cat="${t.cat}" data-terms="${t.tags}" href="${t.id}.html">${picture(t)}<div class="summary"><small>${t.cat}　·　${t.steps?'کارگاه تازه':t.kind==='short'?'آزمایش کوتاه':'درس سه‌بعدی'}</small><h3>${t.title}</h3></div></a>`).join('')}</div></div>
+ ${navigation}<div id="otherResults" hidden></div><div class="shelf">${group.map(t=>`<a class="topic" data-topic="${t.id}" data-cat="${t.cat}" data-terms="${t.tags}" href="${t.id}.html">${picture(t)}<div class="summary"><small>${t.cat}　·　${t.steps?'کارگاه تازه':t.kind==='short'?'آزمایش کوتاه':t.format||'درس سه‌بعدی'}</small><h3>${t.title}</h3></div></a>`).join('')}</div></div>
  </div>${family}</main>
  <script id="rounds" type="application/json">${JSON.stringify(rounds.map(({id,quiz,options,answer,why})=>({id,quiz,options,answer,why})))}</script>
  <script src="club.js"></script><script src="discover.js"></script></html>`

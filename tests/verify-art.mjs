@@ -7,7 +7,7 @@ try{
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
   page.setDefaultTimeout(7500)
-  for(const id of ['wing','flight','camera','gear','light','wind','train','fridge','watch','diesel']){
+  for(const id of ['wing','flight','camera','gear','light','wind','train','fridge','watch','diesel','ships']){
    await page.goto('http://127.0.0.1:4173/'+id+'.html')
    await page.evaluate(()=>document.fonts.ready)
    if(javaScriptEnabled&&id==='wing'){

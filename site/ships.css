@@ -1,0 +1,46 @@
+.shipCue{width:32px;height:32px;color:var(--accent);flex:none;vertical-align:middle;margin-inline-end:9px}
+#ships h2{display:flex;align-items:center}
+#ships summary .shipCue{width:26px;height:26px}
+#ships .chapters .shipCue{width:28px;height:28px;margin:0}
+.shipIntro{display:grid;grid-template-columns:1.5fr 1fr;gap:12px 26px;align-items:center;margin:12px 0 22px}
+.shipIntro img{display:block;width:100%;height:auto;border-radius:7px}
+.shipIntro p{margin:0;font-size:17px}
+.shipPlate{margin:14px auto 22px;max-width:480px;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--surface)}
+.shipPlate>svg,.shipLab>svg{display:block;width:100%;height:auto;background:#132d42;font-family:Vazirmatn,sans-serif;font-weight:600}
+.shipPlate img{display:block;width:100%;height:auto}
+.shipPlate figcaption{padding:10px 15px;font-size:15px;line-height:1.9}
+.shipScene{max-width:400px}
+.shipLab{margin:16px auto 22px;max-width:620px}
+.shipLab>svg{border-radius:7px}
+.shipLabControls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;margin:12px 0}
+.shipLabControls[hidden]{display:none}
+.shipLabControls label{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.shipLabControls input{width:170px;min-width:80px}
+.shipLabControls output{color:var(--accent);font-weight:700;min-width:62px}
+.shipLabControls :is(select,button){min-height:44px;font:inherit;font-size:15px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:inherit}
+.shipLabControls button{cursor:pointer}
+.shipLab [role=status]{border-inline-start:4px solid var(--accent);padding-inline-start:12px;min-height:4em}
+#ships .shipFacts{font-size:14px;text-align:center}
+.shipKinds{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 20px;margin:20px 0}
+.shipKinds .shipPlate{margin:0 0 10px;max-width:none}
+#ships .shipKinds h3{margin:0;font-size:17px}
+.shipKinds p{margin:2px 0;line-height:1.85;font-size:15px}
+.shipStory{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:center;padding:18px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.shipStory small{display:block}
+.shipStory .shipPlate{margin:0}
+#ships .shipStory h3{margin:0 0 4px}
+.shipStory p{margin:0}
+#ships .formula{text-align:center;font-size:20px;font-weight:700;color:var(--text,inherit)}
+#ships details{scroll-margin:20px}
+@media(max-width:700px){
+ .shipIntro{grid-template-columns:1fr}
+ .shipKinds{grid-template-columns:1fr 1fr;gap:20px 12px}
+ .shipStory{grid-template-columns:1fr;gap:10px}
+ .shipStory .shipPlate{max-width:340px;width:100%;margin:auto}
+}
+@media(max-width:480px){
+ .shipKinds{grid-template-columns:1fr}
+ .shipKinds .shipPlate{max-width:340px;margin-inline:auto}
+ .shipLabControls label{width:100%;justify-content:center;flex-wrap:wrap}
+}
+#ships p a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}

@@ -1,5 +1,6 @@
 import {dieselPage} from './content/diesel/page.mjs'
 import {illustrateShort,illustrateFlight,illustrateCamera} from './components/lesson-art.mjs'
+import {illustrateShips} from './content/ships/art.mjs'
 import {comparison} from './experiments.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {flight,wing} from './content/flight/flight-pages.mjs'
@@ -20,7 +21,8 @@ const renderers={
  article:topic=>{
   const html=readFileSync('content/'+topic.id+'/article.html','utf8')
   if(topic.id==='camera')return illustrateCamera(html)
-  return topic.challenge?html.replace('</main>',question(topic.challenge)+'</main>'):html
+  const page=topic.challenge?html.replace('</main>',()=>question(topic.challenge)+'</main>'):html
+  return topic.id==='ships'?illustrateShips(page):page
  }
 }
 await stage(async directory=>{

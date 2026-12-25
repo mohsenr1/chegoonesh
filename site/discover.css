@@ -142,6 +142,7 @@
 .picture.diesel{background:center/cover url(diesel.webp)}
 .picture.fridge{background:center 44%/cover url(fridge.webp)}
 .picture.watch{background:center/cover url(watch.webp)}
+.picture.ships{background:62% center/cover url(ships-hero.webp)}
 .cyclePage{max-width:1020px;padding-top:20px}
 .cyclePage>a,.cyclePage #continue a{color:var(--accent)}
 .cyclePage h1{margin-top:10px}
