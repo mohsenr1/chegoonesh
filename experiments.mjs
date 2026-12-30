@@ -1,3 +1,4 @@
+import {escapement} from './content/watch/mechanism.mjs'
 // Topic-specific comparison cards. Controls progressively enhance the static pair.
 const fa=n=>n.toLocaleString('fa-IR')
 const text=(x,y,t,c='#fff')=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="15">${t}</text>`
@@ -78,8 +79,8 @@ const cards={
   title:'اگه مهار چرخ رو رها نکنه چی؟',
   ask:'رها و مادربزرگش علامت سفید رو دنبال می‌کنن. آیا کوک داشتن ساعت برای حرکت عقربه کافیه؟',
   choices:['مهار کار می‌کنه','مهار گیر کرده'],
-  art:i=>rim(113,99,58,12,'escape')+`<g id="pallet" transform="rotate(${i?0:15} 208 95)"><path d="M163 76L208 95L163 114M208 95H265" stroke="#8fe7dd" stroke-width="9" stroke-linejoin="round" fill="none"/><circle cx="208" cy="95" r="7" fill="#fff"/></g><circle cx="312" cy="95" r="44" stroke="#89a5c1" stroke-width="6" fill="none"/><path id="beat" d="M312 55V135" stroke="#ff9254" stroke-width="5"/>`+text(110,187,'چرخ دنگ')+text(208,149,'مهار')+text(312,171,'تعادل'),
-  results:['در این نمایش با چهار رها شدن، چرخ چهار گام جلو می‌ره. بین گام‌ها مهار جلوی حرکت رو می‌گیره.','فنر هنوز انرژی داره، ولی مهار راه چرخ رو بسته. در این حالت بعد از فروکش کردن نوسان، عقربه جلو نمی‌ره.'],
+  art:i=>escapement(i?0:4,true,Boolean(i)),
+  results:['در این نمایش با چهار رها شدن، چرخ چهار گام جلو می‌ره. بین گام‌ها مهار جلوی حرکت رو می‌گیره.','فنر هنوز انرژی داره. مهار گیر کرده و جلوی چرخ رو گرفته. اینجا لحظه‌ای رو می‌بینی که تاب خوردن هم تموم شده.'],
   why:'فنر اصلی انرژی می‌ده. چرخ تعادل و فنر ظریفش آهنگ کار رو تعیین می‌کنن. مهار هم چرخ رو به نوبت نگه می‌داره و آزاد می‌کنه. شکل اتصال‌ها و فاصلهٔ گام‌ها نمادینه و از روی اون نمی‌شه زمان واقعی رو خوند.',
   link:['gear','چرا چرخ کوچیک دور بیشتری می‌زنه؟']
  }

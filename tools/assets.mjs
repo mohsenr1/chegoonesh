@@ -62,6 +62,7 @@ for(const [set,name] of ['kinds','history','people','modern'].entries())for(let 
 await sharp('assets/ships-hero.png').resize(1200).webp({quality:82}).toFile(directory+'/ships-hero.webp')
 await build({entryPoints:['content/ships/ships.js'],outfile:directory+'/ships.js',bundle:true,minify:true})
 for(const pic of ['sky','machines'])await sharp('assets/'+pic+'.png').webp({quality:86}).toFile(directory+'/'+pic+'.webp')
+await build({entryPoints:['content/watch/player.mjs'],outfile:directory+'/watch.js',bundle:true,minify:true})
 await build({entryPoints:['content/fridge/player.mjs'],outfile:directory+'/fridge.js',bundle:true,minify:true})
 await build({entryPoints:['site/garden.js'],outfile:directory+'/garden.js',bundle:true,minify:true})
 await build({entryPoints:['content/flight/aircraft.js'],outfile:directory+'/aircraft.js',bundle:true,minify:true})

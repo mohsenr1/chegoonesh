@@ -6,13 +6,13 @@ Three short Persian lessons for children to explore with a relative. These are n
 |---|---|---|
 | diesel.html · موتور دیزلی چطور کار می‌کند؟ | A diesel requires a spark. Compare both downward strokes in a grandfather’s tractor, then identify which is powered by hot gas. | Explain a bus starting poorly with insufficient compression. Link to fridge via compression. |
 | fridge.html · یخچال چطور خنک می‌کند؟ | A fridge creates cold. Follow a refrigerant sample past the Yalda watermelon and point to where heat enters and leaves. | Predict what an open fridge does in a closed kitchen. Link to diesel via compression. |
-| watch.html · ساعت کوکی چطور کار می‌کند؟ | A spring alone keeps time. Count the steps on grandmother’s watch, contrasting the turning wheel with the oscillating balance. | Predict the effect of stopping the gear train despite stored energy. Link to gear via tooth ratios. |
+| watch.html · ساعت کوکی چطور کار می‌کند؟ | A spring alone keeps time. Count the steps on grandmother’s watch, contrasting the turning wheel with the oscillating balance. | Predict elapsed dial time at half the beat rate with unchanged gearing. Link to gear via tooth ratios. |
 
 ## Mechanisms and vocabulary
 
 - Diesel: پیستون (piston), میل‌لنگ (crankshaft), تراکم (compression). Trace intake → compression → power → exhaust. Two shaft turns per cycle; valve overlap, fuel timing and temperature colors are schematic.
 - Fridge: مبرد (refrigerant), کمپرسور (compressor), تبخیر (evaporation). Trace heat absorption → compression → heat rejection → throttling. Arrows represent heat, the white dot represents fluid. No scale or measured temperatures.
-- Watch: فنر اصلی (mainspring), چرخ تعادل (balance), چرخ‌دنگ (escapement). Each alternating swing releases a step. Gearing is conceptual, with exaggerated steps and no claim that one tick lasts a second.
+- Watch: فنر اصلی (mainspring), چرخ تعادل (balance), چرخ‌دنگ (escapement). Each alternating swing releases a step. [Watch models and sources](watch.md) use two alternating stops per pitch, eight beats per second and 16 escape turns per minute. Test with `node tests/verify-watch.mjs`.
 
 ## Source review queue
 

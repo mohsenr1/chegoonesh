@@ -40,12 +40,7 @@
    figures[index].querySelectorAll('[data-energy]').forEach(n=>n.setAttribute('opacity',t>=[0,.33,.66][n.dataset.energy]?1:.14))
    value=t<.33?(index?'۳ واحد گرما از اتاق':'۳ واحد گرما از خوراکی‌ها'):t<.66?'۳ واحد گرما و ۱ واحد کار':index?'۴ واحد برگشت به اتاق • افزایش خالص ۱ واحد':'۴ واحد گرمای خروجی'
   }else if(id==='watch'){
-   const beat=index?0:4*t,phase=beat%1
-   const ticks=Math.floor(beat)+Math.min(1,phase*4)
-   turn('escape',30*ticks)
-   turn('beat',65*Math.sin(Math.PI*beat),'312 95')
-   turn('pallet',index?0:13*Math.cos(Math.PI*ticks),'208 95')
-   value=fa(Math.floor(ticks))+' گام کامل • '+(phase<.25&&!index&&t<1?'رها':'قفل')
+   value=window.watchBeat(figures[index],index?0:4*t,Boolean(index))
   }
   slider.setAttribute('aria-valuetext',value)
   report.textContent=value

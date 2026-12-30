@@ -1,0 +1,39 @@
+﻿[data-cycle=watch] .motionView svg,.timeArt{direction:ltr;background:#11283e}
+.timeArt{display:block;width:100%;border-radius:7px;max-width:460px;margin:auto}
+.timeNav,.timeInputs:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px auto}
+.timeNav a,.timeInputs button{border:1px solid var(--line);border-radius:6px;background:var(--muted);padding:6px 10px;color:var(--accent)}
+.timeInputs button[aria-pressed=true]{background:#125273;color:white;box-shadow:inset 0 -3px #68dfd6}
+.cyclePage .timeChapter{max-width:none;margin:26px auto;line-height:1.95}
+.timeChapter h2{display:flex;gap:10px;align-items:center;font-size:1.22em}
+.timeBadge{flex:none;width:70px}
+.timeChapter h2 .timeArt{width:100%;height:auto}
+.timeChapter .timeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin:14px 0}
+.timeChapter .timeCard{min-width:0;padding:14px;border:1px solid var(--line);border-radius:7px;background:var(--muted);scroll-margin-top:85px}
+.timeChapter .timeCard h3{font-size:1.06em;line-height:1.75;margin:0 0 10px}
+.timeCard p,.timeCard figure{margin:8px 0}
+.timeCard figcaption{padding:9px 0 0;line-height:2}
+.timeLab figcaption,.timeRef{color:var(--accent);font-weight:bold}
+.timeRef{display:inline-block;margin-top:8px;font-size:.92em}
+.timeInputs label{display:block;flex:1 1 200px;min-width:0}
+.timeInputs input{display:block;width:100%;height:34px;accent-color:var(--accent);margin:0;cursor:pointer}
+.timeChapter [hidden]{display:none}
+#water.timeChapter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#water.timeChapter h2{grid-column:1/-1}
+@media(max-width:720px){.timeChapter .timeGrid,#water.timeChapter{grid-template-columns:minmax(0,1fr)}.timeChapter .timeCard{padding:10px}.timeChapter h2{font-size:1.08em}.timeCard .timeArt{max-width:390px}}
+
+
+body main [data-cycle=watch] .motionView>.cycleTools,
+body main [data-study=watch] .timelineStage>.eBar{position:relative;inset:auto;background:#11283e;padding:5px 8px;box-sizing:border-box}
+[data-cycle=watch] .motionView svg,.timeArt{background:radial-gradient(ellipse at 42% 33%,#244b61,#102539)}
+.timeChapter .timeCard h3{display:flex;align-items:center;gap:8px}
+#bench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;align-items:center}
+#bench h3{grid-column:1/-1}
+#bench>figure:first-of-type{grid-column:1;grid-row:2/5}
+#bench .timeInputs label{flex-basis:100%}
+@media(max-width:720px){#bench{display:block}}
+.timeMore{border:1px solid var(--line);border-radius:7px;margin:12px auto;padding:10px}
+.timeMore summary{display:flex;align-items:center;gap:10px;color:var(--accent);cursor:pointer;font-weight:bold}
+.timeMore summary::after{content:'＋';margin-inline-start:auto}
+.timeMore[open] summary::after{content:'−'}
+.timeMore figure{margin:12px 0}
+.timeMore figcaption{margin-top:12px}

@@ -33,14 +33,10 @@
      get('packet').setAttribute('cx',point.x)
      get('packet').setAttribute('cy',point.y)
    }else{
-     const ticks=phase+Math.min(1,part*4)
-     measure.textContent=fa(Math.floor(ticks))+' گام کامل • '+(part<.25?'رها شدن چرخ':'قفل تا ضربهٔ بعد')
-     move('fork','rotate('+13*Math.cos(Math.PI*ticks)+' 217 123)')
-     move('wheel','translate(154 123) rotate('+ticks*30+')')
-     move('balanceWheel','translate(263 107) rotate('+Math.sin(value*Math.PI/100)*65+')')
-     move('hand','rotate('+ticks*12+' 390 124)')
+     measure.textContent=window.watchBeat(lab,value/100)
    }
  }
+ const chapter=index=>index*100+(lab.dataset.cycle==='watch'?80:50)
  const {seek,changeRate,attach}=lessonTimeline(slider,draw,()=>28/(window.dieselLab?.rate()||1))
  if(get('speedFactor'))get('speedFactor').onchange=changeRate
  if(modelSteps){
@@ -52,11 +48,11 @@
    attach(scrub,stage)
   }
  }
- for(const group of groups)group.forEach((button,index)=>button.onclick=()=>seek(index*100+50))
+ for(const group of groups)group.forEach((button,index)=>button.onclick=()=>seek(chapter(index)))
  const find=get('findStep')
  const answers=[...find.querySelectorAll('button')]
  answers.forEach((button,index)=>button.onclick=()=>{
-   seek(index*100+50)
+   seek(chapter(index))
    answers.forEach(choice=>choice.setAttribute('aria-pressed',choice===button))
    const result=find.querySelector('[role=status]')
    result.textContent=(index===Number(find.dataset.target)?'درست پیداش کردی! ':'دوباره به مدل نگاه کن. ')+notes[index].textContent

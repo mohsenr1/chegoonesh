@@ -28,7 +28,7 @@ try{
      assert.match(await page.innerText('#findStep [role=status]'),/دوباره/)
      await page.locator('#findStep button').nth(id==='fridge'?0:2).click()
      assert.match(await page.innerText('#findStep [role=status]'),/درست/)
-     if(id==='watch')assert.match(await page.getAttribute('#wheel','transform'),/rotate\(90\)/)
+     if(id==='watch')assert.match(await page.getAttribute('#wheel','transform'),/rotate\(36\)/)
      await page.press('#cycleTime','Home')
      assert.equal(await page.inputValue('#cycleTime'),'0')
      if(id==='diesel'){

@@ -1,3 +1,4 @@
+import {watchLabs,watchHistory} from './content/watch/article.mjs'
 import {studies,history} from './content/fridge/studies.mjs'
 export function workshopPage(topic,question,study=''){
  const {id,title,lead,steps,out}=topic
@@ -12,6 +13,7 @@ export function workshopPage(topic,question,study=''){
 
  <p role="status" id="cycleNote">${out[0]}</p><div id="measurement"></div><small>نمای ساده‌شده · زمان و اندازه‌ها واقعی نیستن.</small></div></section>
  ${id==='fridge'?studies():''}
+ ${id==='watch'?watchLabs():''}
  ${study}
  <section id="findStep" hidden data-target="${topic.target}"><h2><span class="pic" aria-hidden="true" style="background-position:100% 100%"></span>پیداش کن!</h2>
  <p>${topic.find}</p><div>${steps.map((step,index)=>'<button>'+(id==='watch'?(index+1).toLocaleString('fa')+' گام':step)+'</button>').join(' ')}</div><p role="status"></p></section>
@@ -19,6 +21,7 @@ export function workshopPage(topic,question,study=''){
  <details><summary><img class="workIcon" src="household.webp" alt="">با خانواده امتحان کن</summary><p>${topic.together}</p></details></section>
  ${question(topic)}
  ${id==='fridge'?history()+'<script defer src="fridge.js"></script>':''}
+ ${id==='watch'?watchHistory()+'<script src="watch.js"></script>':''}
  <section id="continue"><a href="${topic.next}.html">${topic.link} ←</a></section></main>
  <script src="timeline.js"></script><script src="cycle.js"></script></html>`
 }
