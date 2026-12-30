@@ -60,6 +60,8 @@ After each subject note what was new, reused, confusing or expensive. Example â€
 Plan a navigable deep dive alongside the short experiment. Connect each selectable assembly to a material, property and engineering tradeoff. Trace one signal or transformation in detail. Explain how early designs solved the same problem and identify specific inventors, companies and sites with dated sources. Separate mineral production, processing, component manufacturing and final assembly. Never infer a supplier from a producing country. Give complex subsystems their own linked lesson with a testable model, quality checks and a return path. Check both directions after rebuilding. Camera and lens are the first example.
 ## Visual storytelling checklist
 
+Read just the default path aloud before reviewing the optional material. At each transition, name the question the preceding observation raises. Move a detour to an illustrated expandable path if the next step can be understood without it. In [Mechanical Watch](watch.md), a child first sees the spring held back and then counts steps on the same dial. The quartz comparison comes later. Run `node tests/verify-watch.mjs` to check the order, a direct link to a closed path and the expanded static illustrations.
+
 Use this for every subject, from photography to diesel engines. Include it in future creation skills and MCP validation.
 
 1. **Start with discovery.** Let children see a mechanism or change a variable before asking them to read a chapter. Pair each visible action with a short Persian explanation. Keep deeper science, dates, pioneers and sources in semantic HTML under descriptive expandable headings. Preserve direct links and a path with scripts disabled.

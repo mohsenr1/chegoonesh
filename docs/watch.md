@@ -2,6 +2,12 @@
 
 Keep the workshop and tree ID watch. Ages 8–12. Search focus ساعت مکانیکی چگونه کار می‌کند؟ ساعت آبی، آفتابی، کوارتز و اتمی. A wound spring supplies energy but cannot count seconds on its own. Follow grandmother’s watch, predict the third stop, then decide what happens with half as many beats and unchanged gearing. Compare a repeatable event, its counter and the display across cultures. Original inline SVG diagrams and reconstructions, no archival likeness claims. Specialist, family and Persian editorial review pending.
 
+## Reading order
+
+Start with رها listening to her grandmother’s watch. Winding explains the source of energy. The spring raises the next question of why the hands do not race. The moving stops show how release works, the two springs explain the rhythm and the stuck comparison tests the causal link. Count eight steps on the same watch before considering a slower watch. The model uses eight steps per second as one example.
+
+Keep the eleven related studies in seven independent, illustrated paths after the challenge. Readers can open them in any order. The pendulum belongs with the history of the clock. Quartz belongs with the battery watch. Do not require either to explain a mechanical second. Preserve existing fragment IDs, including links inside closed paths.
+
 ## Evidence and bounds
 
 The [Science Museum catalogue](https://collection.sciencemuseumgroup.org.uk/objects/co454/egyptian-water-clock) identifies the Karnak vessel. The [US Naval Observatory](https://aa.usno.navy.mil/faq/eqtime) distinguishes apparent and mean solar time. The [BIPM resolution](https://www.bipm.org/en/cgpm-2026/resolution-4) describes a proposal for 2030. Recheck its status before changing the cesium definition.
@@ -20,6 +26,7 @@ Each manual study has a reset and renders a second state in static HTML. The sha
 | Study | Change and prediction | Regression |
 | --- | --- | --- |
 | Escapement and stuck comparison | Change the beat phase or block release. The balance swings between releases. | Sample 30 beats, check slight recoil before each impulse, opposite locks and 360 degrees in total. The stones share one pivot. |
+| One second | Advance one beat at a time. Compare the hand with its enlarged track. | Four steps reach the midpoint and eight steps reach one second. A static pair shows both ends. |
 | Gear and counter | Turn the 20-tooth driver. The 40-tooth wheel turns backwards at half speed. | Eight beats produce six degrees of hand movement. The illustration uses a separate gear pair. |
 | Dial and bench | Advance from 3 o’clock or halve the rate at fixed gearing. | At 3:30 the hour hand reaches 105 degrees. At four beats per second the watch gains only 30 seconds in a real minute. |
 | Pendulums | Compare 25 cm and 100 cm at a fixed small release angle. | The ideal periods differ by a factor of two. |

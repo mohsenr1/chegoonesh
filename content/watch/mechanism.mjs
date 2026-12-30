@@ -55,5 +55,5 @@ export function update(root,t,jammed=false){
  move('fork','translate(0 -92) rotate('+s.lift*10+')')
  move('balanceWheel','translate(295 104) rotate('+s.balance+')')
  by('hair').setAttribute('d',coil(49,4,s.balance))
- return fa(s.steps)+' گام کامل • '+s.label
+ return fa(s.steps)+' قدم کامل • '+s.label
 }

@@ -9,6 +9,8 @@
   groups.push([...modelSteps.children])
  }
  const notes=[...get('sequence').querySelectorAll('li')]
+ const watch=lab.dataset.cycle==='watch'
+ const caption=i=>watch?notes[i].querySelector('figcaption').textContent:notes[i].textContent
  const slider=get('cycleTime')
  const move=(id,transform)=>get(id).setAttribute('transform',transform)
  let previous=-1
@@ -18,7 +20,7 @@
    if(previous!==phase){
      previous=phase
      for(const group of groups)group.forEach((button,index)=>button.setAttribute('aria-pressed',index===phase))
-     get('cycleNote').textContent=notes[phase].textContent
+     if(!watch)get('cycleNote').textContent=caption(phase)
      slider.setAttribute('aria-valuetext',steps[phase].textContent)
    }
    const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:1})
@@ -33,10 +35,14 @@
      get('packet').setAttribute('cx',point.x)
      get('packet').setAttribute('cy',point.y)
    }else{
-     measure.textContent=window.watchBeat(lab,value/100)
+     const tick=window.watchBeat(lab,value/100)
+     measure.textContent=tick
+     const note=get('cycleNote')
+     const spoken=part<.54?(phase?'تا وقتی بازوی سفید دوباره تکون نخوره، چرخ زرد منتظر می‌مونه.':'چرخ سبز راه افتاد. چرخ زرد هنوز سر جاشه.'):caption(phase)
+     if(note.textContent!==spoken)note.textContent=spoken
    }
  }
- const chapter=index=>index*100+(lab.dataset.cycle==='watch'?80:50)
+ const chapter=index=>index*100+(watch?80:50)
  const {seek,changeRate,attach}=lessonTimeline(slider,draw,()=>28/(window.dieselLab?.rate()||1))
  if(get('speedFactor'))get('speedFactor').onchange=changeRate
  if(modelSteps){
@@ -55,7 +61,10 @@
    seek(chapter(index))
    answers.forEach(choice=>choice.setAttribute('aria-pressed',choice===button))
    const result=find.querySelector('[role=status]')
-   result.textContent=(index===Number(find.dataset.target)?'درست پیداش کردی! ':'دوباره به مدل نگاه کن. ')+notes[index].textContent
+   const correct=index===Number(find.dataset.target)
+   result.textContent=watch
+    ?(correct?'درسته! سه صدا، سه قدم.':'دوباره بشمار. برای هر تیک یا تاک، یکی از انگشت‌هات رو باز کن.')
+    :(correct?'درست پیداش کردی! ':'دوباره به مدل نگاه کن. ')+caption(index)
  })
  find.hidden=false
  document.querySelector('.cycleTools').hidden=false

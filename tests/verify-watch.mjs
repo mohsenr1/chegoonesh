@@ -48,11 +48,29 @@ try{
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(7500)
+  await p.goto('http://127.0.0.1:4173/watch.html')
+  assert.equal(await p.locator('.watchPath[open]').count(),0)
+  assert.deepEqual(await p.locator('[data-clock]:visible').evaluateAll(nodes=>nodes.map(n=>n.id)),['ticks'])
+  assert.deepEqual(await p.locator('#works,#experiment,#compareMechanism,#oneSecond,#quiz,.watchPaths').evaluateAll(nodes=>nodes.map(n=>n.id)),['works','experiment','compareMechanism','oneSecond','quiz',''])
+  if(js){
+   assert.match(await p.innerText('#cycleNote'),/هنوز سر جاشه/)
+   await p.locator('#cycleSteps button').first().click()
+   assert.match(await p.innerText('#cycleNote'),/^تیک!/)
+   for(let i=1;i<=8;i++){
+    await p.locator('#ticks [data-advance]').click()
+    assert.equal(await p.locator('#ticks figcaption').first().innerText(),labs.ticks.draw(i)[1])
+   }
+   assert(await p.locator('#ticks [data-advance]').isDisabled())
+   await p.click('#ticks [data-reset]')
+  }
   await p.goto('http://127.0.0.1:4173/watch.html#sun')
+  await p.locator('#sun').waitFor({state:'visible'})
+  assert.equal(await p.locator('.watchPath[open]').count(),1)
+  await p.evaluate(()=>document.querySelectorAll('.watchPath').forEach(el=>el.open=true))
   await p.evaluate(()=>document.fonts.ready)
   assert.equal(await p.locator('#history article svg:visible').count(),14)
   assert.equal(await p.locator('[data-clock] figure:visible').count(),Object.keys(labs).length*(js?1:2))
-  assert(await p.evaluate(()=>[...document.querySelectorAll('.timeNav a')].every(a=>document.querySelectorAll(a.hash).length===1 && document.querySelector(a.hash).closest('main'))))
+  assert(await p.evaluate(()=>[...document.querySelectorAll('main [id]')].every(el=>document.querySelectorAll('[id="'+el.id+'"]').length===1)))
   if(js){
    for(const [id,l] of Object.entries(labs)){
     const root=p.locator('#'+id+'[data-clock]')
@@ -69,9 +87,9 @@ try{
     }
     if(id==='bench'){
      await root.locator('[data-mode="1"]').click()
-     assert.match(await reading.innerText(),/رها ۳۰ ثانیه/)
+     assert.match(await reading.innerText(),/مادربزرگ ۳۰ ثانیه/)
      await root.locator('[data-mode="2"]').click()
-     assert.match(await reading.innerText(),/رها ۰ ثانیه/)
+     assert.match(await reading.innerText(),/مادربزرگ ۰ ثانیه/)
     }
     await root.locator('[data-reset]').click()
     assert.equal(await reading.innerText(),l.draw(l.start)[1])
