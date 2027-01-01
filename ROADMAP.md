@@ -63,7 +63,7 @@ Exit when a new session can find the right materials, produce a second reviewed 
 ## 5 · Public collection and search
 
 - [x] Publish canonical metadata, sitemap, robots.txt and optional GA4 controls for the initial collection.
-- [ ] Review Search Console indexing, queries and actual clicks after Google processes the pages.
+- [x] Review Search Console indexing, queries and actual clicks after Google processes the pages. [January 1 review](docs/search-review.md): expected legacy redirects, healthy sitemap and small early query sample. Favicon and metadata improvements are local; release and recrawl remain next.
 
 - [x] Local illustrated homepage with search, four categories, ten topics and ten leaves for guests or signed-in users. Short demonstrations remain distinct from the full flagship lesson backlog.
 

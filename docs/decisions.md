@@ -74,3 +74,7 @@ The owner requested removal of the per-tab checkbox. Public pages now load GA4 a
 ## Account persistence across devices
 
 Keep sessions, leaves, garden selections and contribution ownership on the server. Count approved contributions for the authenticated user. Guests can practice and submit anonymous feedback. Do not import legacy browser records automatically because different people may have shared a browser. Test with node tests/verify-account.mjs against the preview.
+
+## 2027-01-01 · Stable search identity — local implementation
+
+Reuse the existing six-part brand mark for generated PNG, ICO and Apple icons at stable URLs. Keep hashed versions for ordinary assets. Add matching visible and structured article breadcrumbs and strengthen shared social/discovery metadata without changing lesson URLs or progress IDs. Search Console's four redirect exclusions are intentional `.html` migration aliases; preserve them. See the [evidence, asset record and release follow-up](search-review.md). No deployment or indexing guarantee is implied. Revisit after the approved release and Google's recrawl.

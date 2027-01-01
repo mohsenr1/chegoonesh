@@ -3,7 +3,7 @@ import {adminServer} from './moderation.mjs'
 import {createServer} from 'node:http'
 import {receive} from './suggestions.mjs'
 import {readFile} from 'node:fs/promises'
-const mime={webp:'image/webp',png:'image/png',html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',woff2:'font/woff2',txt:'text/plain'}
+const mime={webp:'image/webp',png:'image/png',ico:'image/x-icon',html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',woff2:'font/woff2',txt:'text/plain'}
 const account=accountService('.accounts','http://127.0.0.1:4173')
 createServer(async(req,res)=>{
  if(req.url==='/account')return account(req,res)
@@ -14,7 +14,7 @@ createServer(async(req,res)=>{
  const id=route?.[1]||'index'
  const file=path==='/'||route&&!verification?id+'.html':path.slice(1)
  if(file==='sitemap.xml')mime.xml='application/xml; charset=utf-8'
- else if(!/^[a-z0-9-]+\.(html|webp|css|js|woff2|png|txt)$/.test(file))return res.writeHead(404).end()
+ else if(!/^[a-z0-9-]+\.(html|webp|css|js|woff2|png|ico|txt)$/.test(file))return res.writeHead(404).end()
  try{
  const data=await readFile(new URL('./dist/'+file,import.meta.url))
  if(route&&!verification&&(route[2]||id==='index')){

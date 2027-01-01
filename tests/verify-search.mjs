@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {parseHTML} from 'linkedom'
 import {chromium} from 'playwright-core'
+import sharp from 'sharp'
 const origin='https://chegoonesh.ir'
 const base=process.argv.includes('--live')?origin:'http://127.0.0.1:4173'
 const diskPath=path=>path==='/'?'/index.html':/^\/[a-z0-9-]+$/.test(path)?path+'.html':path
@@ -18,6 +19,19 @@ async function check(path){
 assert.ok((await check('/robots.txt')).includes('Sitemap: '+origin+'/sitemap.xml'))
 const urls=[...(await check('/sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const titles=new Set()
+const descriptions=new Set()
+for(const [name,size] of [['favicon.png',96],['apple-touch-icon.png',180]]){
+ const response=await fetch(base+'/'+name,{redirect:'error'})
+ assert.equal(response.status,200,name)
+ assert.match(response.headers.get('content-type'),/image\/png/)
+ const metadata=await sharp(Buffer.from(await response.arrayBuffer())).metadata()
+ assert.equal(metadata.width,size,name);assert.equal(metadata.height,size,name)
+}
+const ico=await fetch(base+'/favicon.ico',{redirect:'error'})
+assert.equal(ico.status,200)
+const icoBytes=Buffer.from(await ico.arrayBuffer())
+assert.equal(icoBytes.readUInt16LE(2),1)
+assert.equal(icoBytes.readUInt32LE(18),22)
 const assets=new Set()
 function checkAsset(src){
  if(assets.has(src))return
@@ -33,6 +47,21 @@ for(const url of urls){
  assert.equal(new URL(url).origin,origin)
  const {document:d}=parseHTML(await check(new URL(url).pathname))
  assert.equal(d.querySelector('link[rel=canonical]').href,url)
+ assert.equal(d.documentElement.lang,'fa')
+ assert.equal(d.documentElement.dir,'rtl')
+ assert.equal(d.querySelectorAll('h1').length,1)
+ assert.equal(d.querySelector('link[rel=icon][type="image/png"]').href,'favicon.png')
+ assert.equal(d.querySelector('link[rel=apple-touch-icon]').href,'apple-touch-icon.png')
+ const description=d.querySelector('meta[name=description]').content
+ assert.ok(description.length>40)
+ descriptions.add(description)
+ assert.equal(d.querySelector('meta[name="twitter:description"]').content,description)
+ if(url!==origin+'/'){
+  const breadcrumb=JSON.parse(d.querySelectorAll('script[type="application/ld+json"]')[1].textContent)
+  assert.equal(breadcrumb['@type'],'BreadcrumbList')
+  assert.equal(breadcrumb.itemListElement[1].item,url)
+  assert.equal(d.querySelector('.breadcrumbs [aria-current=page]').textContent,breadcrumb.itemListElement[1].name)
+ }
  assert.ok(d.querySelector('script[src^="measurement.js"]'))
  for(const node of d.querySelectorAll('script[src],link[rel=stylesheet],img[src],image[href]')){
   const src=node.getAttribute('src')||node.getAttribute('href')
@@ -52,6 +81,7 @@ for(const url of urls){
  titles.add(d.querySelector('title').textContent)
 }
 assert.equal(titles.size,urls.length)
+assert.equal(descriptions.size,urls.length)
 assert.deepEqual(urls.slice().sort(),[...pages.keys()].map(id=>origin+'/'+(id==='index'?'':id)).sort())
 checkAsset(readFileSync('dist/discover.js','utf8').match(/script\.src='([^']+)'/)[1])
 for(const src of assets){

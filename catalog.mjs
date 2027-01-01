@@ -78,13 +78,13 @@ export function homepage({index=0}={},collection=topics){
  const categories=['همه',...new Set(collection.map(topic=>topic.cat))]
  return `<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>چگونش | دانشنامهٔ تعاملی کودکان، دنیا چطور کار می‌کنه؟</title>
- <meta name="description" content="با مدل سه‌بعدی، آزمایش و چالش، طرز کار هواپیما، دوربین، قطار و ماشین‌های روزمره رو کشف کن."><meta name="robots" content="noindex">
+ <meta name="description" content="چگونش، دانشنامهٔ فارسی علوم برای کودکان و نوجوانان؛ طرز کار دوربین، هواپیما، یخچال و موتور را با تصویر، مدل سه‌بعدی و آزمایش‌های تعاملی کشف کن."><meta name="robots" content="noindex">
  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="discover.css"><link rel="stylesheet" href="icons.css"><link rel="stylesheet" href="garden.css"><header></header>
  <main id="home">
  <div class="welcome">
  <div class="welcomeText"><small>دانشنامهٔ تعاملی چگونش</small>
  <h1>دنیا چطور <em>کار می‌کنه؟</em></h1>
- <p>روی علامت‌های عکس بزن، آزمایش کن یا با دوستت مسابقه بده.</p>
+ <p>توی دانشنامهٔ فارسی چگونش، طرز کار وسایل و پدیده‌های علمی رو با تصویر و آزمایش کشف کن. روی علامت‌های عکس بزن، یک چیز رو تغییر بده و ببین چه اتفاقی می‌افته.</p>
  <form id="lookup" hidden><input type="search" aria-label="جست‌وجو در دانشنامه" placeholder="دنبال چی می‌گردی؟ مثلاً چرخ‌دنده..." id="search"><button class="primary" aria-label="جست‌وجو"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button></form>
  <button id="surprise" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h4c5 0 7 14 12 14h4m-4-4 4 4-4 4M2 19h4c5 0 7-14 12-14h4m-4-4 4 4-4 4"/></svg>یه کشف اتفاقی</button></div>
  <div class="sky"><img src="sky.webp" width="1536" height="1024" alt="هواپیمای نارنجی بالای قطار و توربین‌های بادی"><a class="hot air" href="flight.html" aria-label="هواپیما"><span>هواپیما</span></a><a class="hot rail" href="train.html" aria-label="قطار"><span>قطار</span></a><a class="hot fan" href="wind.html" aria-label="توربین بادی"><span>توربین بادی</span></a></div>

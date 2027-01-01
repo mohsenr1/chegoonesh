@@ -165,3 +165,4 @@ body main :is(.scenePlayer,.flightDeck,.motionView) > .lessonReset:hover{backgro
 #motion .lessonChoice{grid-column:1/-1}
 
 main .lessonChoice select:not([dir=ltr]){direction:rtl}
+.breadcrumbs{font-size:.85rem;margin-block:0 1rem;color:var(--sub);line-height:1.8}.breadcrumbs a{color:inherit;text-decoration:underline;text-underline-offset:3px}

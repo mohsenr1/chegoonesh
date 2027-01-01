@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto'
 
 // Hash the finished export, including versions of dependencies loaded later.
 export function versionAssets(directory){
- const files=new Set(readdirSync(directory).filter(name=>!name.endsWith('.html')))
+ const files=new Set(readdirSync(directory).filter(name=>!name.endsWith('.html')&&!/^(favicon\.|apple-touch-icon\.)/.test(name)))
  const versions=new Map(),pending=new Set()
  function rewrite(text){
   // Local quoted URLs (including SVG and metadata) and unquoted CSS url().
@@ -32,6 +32,16 @@ export function versionAssets(directory){
  return rewrite
 }
 export async function assets(directory){
+// Keep discovery icon URLs stable across releases, as required by Google Search.
+await sharp('assets/favicon.svg').resize(96,96).png().toFile(directory+'/favicon.png')
+await sharp('assets/favicon.svg').resize(180,180).png().toFile(directory+'/apple-touch-icon.png')
+// ICO supports PNG frames; provide a conventional fallback for browsers requesting /favicon.ico.
+const icon=await sharp('assets/favicon.svg').resize(48,48).png().toBuffer()
+const header=Buffer.alloc(22)
+header.writeUInt16LE(1,2);header.writeUInt16LE(1,4)
+header[6]=48;header[7]=48;header.writeUInt16LE(1,10);header.writeUInt16LE(32,12)
+header.writeUInt32LE(icon.length,14);header.writeUInt32LE(22,18)
+writeFileSync(directory+'/favicon.ico',Buffer.concat([header,icon]))
 for(const file of readdirSync('site')){
  if(/\.(css|js)$/.test(file)||/^google[a-f0-9]+\.html$/.test(file))cpSync('site/'+file,directory+'/'+file)
 }

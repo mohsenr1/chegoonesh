@@ -6,7 +6,7 @@ export function verify(directory,pages){
  const anchors=new Map()
  const links=[]
  for(const name of files){
-  if(!/^[\w-]+\.(?:html|css|js|json|webp|woff2|txt|xml)$/.test(name))throw Error('Unexpected export: '+name)
+  if(!/^[\w-]+\.(?:html|css|js|json|webp|png|ico|woff2|txt|xml)$/.test(name))throw Error('Unexpected export: '+name)
   if(!name.endsWith('.html')||/^google[a-f0-9]+\.html$/.test(name))continue
   if(!pages.has(name.slice(0,-5)))throw Error('Unregistered page: '+name)
   const markup=readFileSync(directory+'/'+name,'utf8')

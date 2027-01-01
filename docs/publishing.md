@@ -35,6 +35,8 @@ Example route /camera/ with title «دوربین عکاسی چگونه کار م
 - Link camera to lens, refraction and eye. Add separate aperture, shutter, autofocus and sensor pages only when each offers unique value. Link back from related published topics. Never link to an empty placeholder.
 - After launch review indexing, queries, clicks, page performance and content gaps. Compare landing-page usefulness and transfer success alongside traffic. Revise articles based on evidence. Preserve URLs or redirect deliberately.
 
+Keep a site's favicon URL stable even when other assets use content hashes. For example, the generated `favicon.png` stays unversioned while lesson scripts keep their `?v=` hashes. `node tests/verify-search.mjs` checks the icon links, decoded sizes and metadata across every released page. Treat deliberate legacy-URL redirects as expected exclusions after verifying their destinations; see the [Search Console review](search-review.md).
+
 ## 4. Acceptance matrix
 
 | Review | Pass condition |
